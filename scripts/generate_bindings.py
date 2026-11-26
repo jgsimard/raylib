@@ -104,9 +104,12 @@ class Header:
             if not match:
                 raise ValueError(f'Unparsed function: {line}')
             result, name, args, doc = match.groups()
+            doc = (doc or name).rstrip()
+            if not doc.endswith('.'):
+                doc += '.'
             variadic = '...' in args
             fields = [self.declarator(x) for x in args.split(',') if x.strip() not in ('void', '...', '')]
-            self.functions.append(Function(normalize(result), name, fields, variadic, doc or name))
+            self.functions.append(Function(normalize(result), name, fields, variadic, doc))
         if len(self.functions) != len(re.findall(r'^RLAPI ', text, re.M)):
             raise ValueError('Incomplete API parse')
         # Fail on unknown C types rather than silently generating a wrong ABI.

@@ -77,337 +77,337 @@ struct Raylib:
         self.handle = OwnedDLHandle(path)
 
     def InitWindow(self, width: c_int, height: c_int, title: UInt) raises:
-        """Initialize window and OpenGL context"""
+        """Initialize window and OpenGL context."""
         self.handle.get_function[NoneType]("InitWindow")(width, height, title)
 
     def InitWindow(self, width: c_int, height: c_int, var title: String) raises:
-        """Initialize window and OpenGL context"""
+        """Initialize window and OpenGL context."""
         self.InitWindow(
             width, height, UInt(Int(title.as_c_string_span().ptr()))
         )
 
     def CloseWindow(self) raises:
-        """Close window and unload OpenGL context"""
+        """Close window and unload OpenGL context."""
         self.handle.get_function[NoneType]("CloseWindow")()
 
     def WindowShouldClose(self) raises -> Bool:
-        """Check if application should close (KEY_ESCAPE pressed or windows close icon clicked)
+        """Check if application should close (KEY_ESCAPE pressed or windows close icon clicked).
         """
         return self.handle.get_function[Bool]("WindowShouldClose")()
 
     def IsWindowReady(self) raises -> Bool:
-        """Check if window has been initialized successfully"""
+        """Check if window has been initialized successfully."""
         return self.handle.get_function[Bool]("IsWindowReady")()
 
     def IsWindowFullscreen(self) raises -> Bool:
-        """Check if window is currently fullscreen"""
+        """Check if window is currently fullscreen."""
         return self.handle.get_function[Bool]("IsWindowFullscreen")()
 
     def IsWindowHidden(self) raises -> Bool:
-        """Check if window is currently hidden"""
+        """Check if window is currently hidden."""
         return self.handle.get_function[Bool]("IsWindowHidden")()
 
     def IsWindowMinimized(self) raises -> Bool:
-        """Check if window is currently minimized"""
+        """Check if window is currently minimized."""
         return self.handle.get_function[Bool]("IsWindowMinimized")()
 
     def IsWindowMaximized(self) raises -> Bool:
-        """Check if window is currently maximized"""
+        """Check if window is currently maximized."""
         return self.handle.get_function[Bool]("IsWindowMaximized")()
 
     def IsWindowFocused(self) raises -> Bool:
-        """Check if window is currently focused"""
+        """Check if window is currently focused."""
         return self.handle.get_function[Bool]("IsWindowFocused")()
 
     def IsWindowResized(self) raises -> Bool:
-        """Check if window has been resized last frame"""
+        """Check if window has been resized last frame."""
         return self.handle.get_function[Bool]("IsWindowResized")()
 
     def IsWindowState(self, flag: c_uint) raises -> Bool:
-        """Check if one specific window flag is enabled"""
+        """Check if one specific window flag is enabled."""
         return self.handle.get_function[Bool]("IsWindowState")(flag)
 
     def SetWindowState(self, flags: c_uint) raises:
-        """Set window configuration state using flags"""
+        """Set window configuration state using flags."""
         self.handle.get_function[NoneType]("SetWindowState")(flags)
 
     def ClearWindowState(self, flags: c_uint) raises:
-        """Clear window configuration state flags"""
+        """Clear window configuration state flags."""
         self.handle.get_function[NoneType]("ClearWindowState")(flags)
 
     def ToggleFullscreen(self) raises:
-        """Toggle window state: fullscreen/windowed, resizes monitor to match window resolution
+        """Toggle window state: fullscreen/windowed, resizes monitor to match window resolution.
         """
         self.handle.get_function[NoneType]("ToggleFullscreen")()
 
     def ToggleBorderlessWindowed(self) raises:
-        """Toggle window state: borderless windowed, resizes window to match monitor resolution
+        """Toggle window state: borderless windowed, resizes window to match monitor resolution.
         """
         self.handle.get_function[NoneType]("ToggleBorderlessWindowed")()
 
     def MaximizeWindow(self) raises:
-        """Set window state: maximized, if resizable"""
+        """Set window state: maximized, if resizable."""
         self.handle.get_function[NoneType]("MaximizeWindow")()
 
     def MinimizeWindow(self) raises:
-        """Set window state: minimized, if resizable"""
+        """Set window state: minimized, if resizable."""
         self.handle.get_function[NoneType]("MinimizeWindow")()
 
     def RestoreWindow(self) raises:
-        """Restore window from being minimized/maximized"""
+        """Restore window from being minimized/maximized."""
         self.handle.get_function[NoneType]("RestoreWindow")()
 
     def SetWindowIcon(self, image: Image) raises:
-        """Set icon for window (single image, RGBA 32bit)"""
+        """Set icon for window (single image, RGBA 32bit)."""
         self.handle.get_function[NoneType]("SetWindowIcon")(image)
 
     def SetWindowIcons(self, images: UInt, count: c_int) raises:
-        """Set icon for window (multiple images, RGBA 32bit)"""
+        """Set icon for window (multiple images, RGBA 32bit)."""
         self.handle.get_function[NoneType]("SetWindowIcons")(images, count)
 
     def SetWindowTitle(self, title: UInt) raises:
-        """Set title for window"""
+        """Set title for window."""
         self.handle.get_function[NoneType]("SetWindowTitle")(title)
 
     def SetWindowTitle(self, var title: String) raises:
-        """Set title for window"""
+        """Set title for window."""
         self.SetWindowTitle(UInt(Int(title.as_c_string_span().ptr())))
 
     def SetWindowPosition(self, x: c_int, y: c_int) raises:
-        """Set window position on screen"""
+        """Set window position on screen."""
         self.handle.get_function[NoneType]("SetWindowPosition")(x, y)
 
     def SetWindowMonitor(self, monitor: c_int) raises:
-        """Set monitor for the current window"""
+        """Set monitor for the current window."""
         self.handle.get_function[NoneType]("SetWindowMonitor")(monitor)
 
     def SetWindowMinSize(self, width: c_int, height: c_int) raises:
-        """Set window minimum dimensions (for FLAG_WINDOW_RESIZABLE)"""
+        """Set window minimum dimensions (for FLAG_WINDOW_RESIZABLE)."""
         self.handle.get_function[NoneType]("SetWindowMinSize")(width, height)
 
     def SetWindowMaxSize(self, width: c_int, height: c_int) raises:
-        """Set window maximum dimensions (for FLAG_WINDOW_RESIZABLE)"""
+        """Set window maximum dimensions (for FLAG_WINDOW_RESIZABLE)."""
         self.handle.get_function[NoneType]("SetWindowMaxSize")(width, height)
 
     def SetWindowSize(self, width: c_int, height: c_int) raises:
-        """Set window dimensions"""
+        """Set window dimensions."""
         self.handle.get_function[NoneType]("SetWindowSize")(width, height)
 
     def SetWindowOpacity(self, opacity: Float32) raises:
-        """Set window opacity [0.0f..1.0f]"""
+        """Set window opacity [0.0f..1.0f]."""
         self.handle.get_function[NoneType]("SetWindowOpacity")(opacity)
 
     def SetWindowFocused(self) raises:
-        """Set window focused"""
+        """Set window focused."""
         self.handle.get_function[NoneType]("SetWindowFocused")()
 
     def GetWindowHandle(self) raises -> UInt:
-        """Get native window handle"""
+        """Get native window handle."""
         return self.handle.get_function[UInt]("GetWindowHandle")()
 
     def GetScreenWidth(self) raises -> c_int:
-        """Get current screen width"""
+        """Get current screen width."""
         return self.handle.get_function[c_int]("GetScreenWidth")()
 
     def GetScreenHeight(self) raises -> c_int:
-        """Get current screen height"""
+        """Get current screen height."""
         return self.handle.get_function[c_int]("GetScreenHeight")()
 
     def GetRenderWidth(self) raises -> c_int:
-        """Get current render width (it considers HiDPI)"""
+        """Get current render width (it considers HiDPI)."""
         return self.handle.get_function[c_int]("GetRenderWidth")()
 
     def GetRenderHeight(self) raises -> c_int:
-        """Get current render height (it considers HiDPI)"""
+        """Get current render height (it considers HiDPI)."""
         return self.handle.get_function[c_int]("GetRenderHeight")()
 
     def GetMonitorCount(self) raises -> c_int:
-        """Get number of connected monitors"""
+        """Get number of connected monitors."""
         return self.handle.get_function[c_int]("GetMonitorCount")()
 
     def GetCurrentMonitor(self) raises -> c_int:
-        """Get current monitor where window is placed"""
+        """Get current monitor where window is placed."""
         return self.handle.get_function[c_int]("GetCurrentMonitor")()
 
     def GetMonitorPosition(self, monitor: c_int) raises -> Vector2:
-        """Get specified monitor position"""
+        """Get specified monitor position."""
         return self.handle.get_function[Vector2]("GetMonitorPosition")(monitor)
 
     def GetMonitorWidth(self, monitor: c_int) raises -> c_int:
-        """Get specified monitor width (current video mode used by monitor)"""
+        """Get specified monitor width (current video mode used by monitor)."""
         return self.handle.get_function[c_int]("GetMonitorWidth")(monitor)
 
     def GetMonitorHeight(self, monitor: c_int) raises -> c_int:
-        """Get specified monitor height (current video mode used by monitor)"""
+        """Get specified monitor height (current video mode used by monitor)."""
         return self.handle.get_function[c_int]("GetMonitorHeight")(monitor)
 
     def GetMonitorPhysicalWidth(self, monitor: c_int) raises -> c_int:
-        """Get specified monitor physical width in millimetres"""
+        """Get specified monitor physical width in millimetres."""
         return self.handle.get_function[c_int]("GetMonitorPhysicalWidth")(
             monitor
         )
 
     def GetMonitorPhysicalHeight(self, monitor: c_int) raises -> c_int:
-        """Get specified monitor physical height in millimetres"""
+        """Get specified monitor physical height in millimetres."""
         return self.handle.get_function[c_int]("GetMonitorPhysicalHeight")(
             monitor
         )
 
     def GetMonitorRefreshRate(self, monitor: c_int) raises -> c_int:
-        """Get specified monitor refresh rate"""
+        """Get specified monitor refresh rate."""
         return self.handle.get_function[c_int]("GetMonitorRefreshRate")(monitor)
 
     def GetWindowPosition(self) raises -> Vector2:
-        """Get window position XY on monitor"""
+        """Get window position XY on monitor."""
         return self.handle.get_function[Vector2]("GetWindowPosition")()
 
     def GetWindowScaleDPI(self) raises -> Vector2:
-        """Get window scale DPI factor"""
+        """Get window scale DPI factor."""
         return self.handle.get_function[Vector2]("GetWindowScaleDPI")()
 
     def GetMonitorName(self, monitor: c_int) raises -> UInt:
-        """Get the human-readable, UTF-8 encoded name of the specified monitor
+        """Get the human-readable, UTF-8 encoded name of the specified monitor.
         """
         return self.handle.get_function[UInt]("GetMonitorName")(monitor)
 
     def SetClipboardText(self, text: UInt) raises:
-        """Set clipboard text content"""
+        """Set clipboard text content."""
         self.handle.get_function[NoneType]("SetClipboardText")(text)
 
     def SetClipboardText(self, var text: String) raises:
-        """Set clipboard text content"""
+        """Set clipboard text content."""
         self.SetClipboardText(UInt(Int(text.as_c_string_span().ptr())))
 
     def GetClipboardText(self) raises -> UInt:
-        """Get clipboard text content"""
+        """Get clipboard text content."""
         return self.handle.get_function[UInt]("GetClipboardText")()
 
     def GetClipboardImage(self) raises -> Image:
-        """Get clipboard image content"""
+        """Get clipboard image content."""
         return self.handle.get_function[Image]("GetClipboardImage")()
 
     def EnableEventWaiting(self) raises:
-        """Enable waiting for events on EndDrawing(), no automatic event polling
+        """Enable waiting for events on EndDrawing(), no automatic event polling.
         """
         self.handle.get_function[NoneType]("EnableEventWaiting")()
 
     def DisableEventWaiting(self) raises:
-        """Disable waiting for events on EndDrawing(), automatic events polling
+        """Disable waiting for events on EndDrawing(), automatic events polling.
         """
         self.handle.get_function[NoneType]("DisableEventWaiting")()
 
     def ShowCursor(self) raises:
-        """Show cursor"""
+        """Show cursor."""
         self.handle.get_function[NoneType]("ShowCursor")()
 
     def HideCursor(self) raises:
-        """Hide cursor"""
+        """Hide cursor."""
         self.handle.get_function[NoneType]("HideCursor")()
 
     def IsCursorHidden(self) raises -> Bool:
-        """Check if cursor is not visible"""
+        """Check if cursor is not visible."""
         return self.handle.get_function[Bool]("IsCursorHidden")()
 
     def EnableCursor(self) raises:
-        """Enable cursor (unlock cursor)"""
+        """Enable cursor (unlock cursor)."""
         self.handle.get_function[NoneType]("EnableCursor")()
 
     def DisableCursor(self) raises:
-        """Disable cursor (lock cursor)"""
+        """Disable cursor (lock cursor)."""
         self.handle.get_function[NoneType]("DisableCursor")()
 
     def IsCursorOnScreen(self) raises -> Bool:
-        """Check if cursor is on the screen"""
+        """Check if cursor is on the screen."""
         return self.handle.get_function[Bool]("IsCursorOnScreen")()
 
     def ClearBackground(self, color: Color) raises:
-        """Clear background (framebuffer) to color"""
+        """Clear background (framebuffer) to color."""
         self.handle.get_function[NoneType]("ClearBackground")(color)
 
     def BeginDrawing(self) raises:
-        """Begin canvas (framebuffer) drawing"""
+        """Begin canvas (framebuffer) drawing."""
         self.handle.get_function[NoneType]("BeginDrawing")()
 
     def EndDrawing(self) raises:
-        """End canvas (framebuffer) drawing and swap buffers (double buffering)
+        """End canvas (framebuffer) drawing and swap buffers (double buffering).
         """
         self.handle.get_function[NoneType]("EndDrawing")()
 
     def BeginMode2D(self, camera: Camera2D) raises:
-        """Begin 2D mode with custom camera (2D)"""
+        """Begin 2D mode with custom camera (2D)."""
         self.handle.get_function[NoneType]("BeginMode2D")(camera)
 
     def EndMode2D(self) raises:
-        """End 2D mode with custom camera"""
+        """End 2D mode with custom camera."""
         self.handle.get_function[NoneType]("EndMode2D")()
 
     def BeginMode3D(self, camera: Camera3D) raises:
-        """Begin 3D mode with custom camera (3D)"""
+        """Begin 3D mode with custom camera (3D)."""
         self.handle.get_function[NoneType]("BeginMode3D")(camera)
 
     def EndMode3D(self) raises:
-        """End 3D mode and returns to default 2D orthographic mode"""
+        """End 3D mode and returns to default 2D orthographic mode."""
         self.handle.get_function[NoneType]("EndMode3D")()
 
     def BeginTextureMode(self, target: RenderTexture) raises:
-        """Begin drawing to render texture"""
+        """Begin drawing to render texture."""
         self.handle.get_function[NoneType]("BeginTextureMode")(target)
 
     def EndTextureMode(self) raises:
-        """End drawing to render texture"""
+        """End drawing to render texture."""
         self.handle.get_function[NoneType]("EndTextureMode")()
 
     def BeginShaderMode(self, shader: Shader) raises:
-        """Begin custom shader drawing"""
+        """Begin custom shader drawing."""
         self.handle.get_function[NoneType]("BeginShaderMode")(shader)
 
     def EndShaderMode(self) raises:
-        """End custom shader drawing (use default shader)"""
+        """End custom shader drawing (use default shader)."""
         self.handle.get_function[NoneType]("EndShaderMode")()
 
     def BeginBlendMode(self, mode: c_int) raises:
-        """Begin blending mode (alpha, additive, multiplied, subtract, custom)
+        """Begin blending mode (alpha, additive, multiplied, subtract, custom).
         """
         self.handle.get_function[NoneType]("BeginBlendMode")(mode)
 
     def EndBlendMode(self) raises:
-        """End blending mode (reset to default: alpha blending)"""
+        """End blending mode (reset to default: alpha blending)."""
         self.handle.get_function[NoneType]("EndBlendMode")()
 
     def BeginScissorMode(
         self, x: c_int, y: c_int, width: c_int, height: c_int
     ) raises:
-        """Begin scissor mode (define screen area for following drawing)"""
+        """Begin scissor mode (define screen area for following drawing)."""
         self.handle.get_function[NoneType]("BeginScissorMode")(
             x, y, width, height
         )
 
     def EndScissorMode(self) raises:
-        """End scissor mode"""
+        """End scissor mode."""
         self.handle.get_function[NoneType]("EndScissorMode")()
 
     def BeginVrStereoMode(self, config: VrStereoConfig) raises:
-        """Begin stereo rendering (requires VR simulator)"""
+        """Begin stereo rendering (requires VR simulator)."""
         self.handle.get_function[NoneType]("BeginVrStereoMode")(config)
 
     def EndVrStereoMode(self) raises:
-        """End stereo rendering (requires VR simulator)"""
+        """End stereo rendering (requires VR simulator)."""
         self.handle.get_function[NoneType]("EndVrStereoMode")()
 
     def LoadVrStereoConfig(self, device: VrDeviceInfo) raises -> VrStereoConfig:
-        """Load VR stereo config for VR simulator device parameters"""
+        """Load VR stereo config for VR simulator device parameters."""
         return self.handle.get_function[VrStereoConfig]("LoadVrStereoConfig")(
             device
         )
 
     def UnloadVrStereoConfig(self, config: VrStereoConfig) raises:
-        """Unload VR stereo config"""
+        """Unload VR stereo config."""
         self.handle.get_function[NoneType]("UnloadVrStereoConfig")(config)
 
     def LoadShader(
         self, vs_file_name: UInt, fs_file_name: UInt
     ) raises -> Shader:
-        """Load shader from files and bind default locations"""
+        """Load shader from files and bind default locations."""
         return self.handle.get_function[Shader]("LoadShader")(
             vs_file_name, fs_file_name
         )
@@ -415,7 +415,7 @@ struct Raylib:
     def LoadShader(
         self, var vs_file_name: String, var fs_file_name: String
     ) raises -> Shader:
-        """Load shader from files and bind default locations"""
+        """Load shader from files and bind default locations."""
         return self.LoadShader(
             UInt(Int(vs_file_name.as_c_string_span().ptr())),
             UInt(Int(fs_file_name.as_c_string_span().ptr())),
@@ -424,7 +424,7 @@ struct Raylib:
     def LoadShaderFromMemory(
         self, vs_code: UInt, fs_code: UInt
     ) raises -> Shader:
-        """Load shader from code strings and bind default locations"""
+        """Load shader from code strings and bind default locations."""
         return self.handle.get_function[Shader]("LoadShaderFromMemory")(
             vs_code, fs_code
         )
@@ -432,20 +432,20 @@ struct Raylib:
     def LoadShaderFromMemory(
         self, var vs_code: String, var fs_code: String
     ) raises -> Shader:
-        """Load shader from code strings and bind default locations"""
+        """Load shader from code strings and bind default locations."""
         return self.LoadShaderFromMemory(
             UInt(Int(vs_code.as_c_string_span().ptr())),
             UInt(Int(fs_code.as_c_string_span().ptr())),
         )
 
     def IsShaderValid(self, shader: Shader) raises -> Bool:
-        """Check if shader is valid (loaded on GPU)"""
+        """Check if shader is valid (loaded on GPU)."""
         return self.handle.get_function[Bool]("IsShaderValid")(shader)
 
     def GetShaderLocation(
         self, shader: Shader, uniform_name: UInt
     ) raises -> c_int:
-        """Get shader uniform location"""
+        """Get shader uniform location."""
         return self.handle.get_function[c_int]("GetShaderLocation")(
             shader, uniform_name
         )
@@ -453,7 +453,7 @@ struct Raylib:
     def GetShaderLocation(
         self, shader: Shader, var uniform_name: String
     ) raises -> c_int:
-        """Get shader uniform location"""
+        """Get shader uniform location."""
         return self.GetShaderLocation(
             shader, UInt(Int(uniform_name.as_c_string_span().ptr()))
         )
@@ -461,7 +461,7 @@ struct Raylib:
     def GetShaderLocationAttrib(
         self, shader: Shader, attrib_name: UInt
     ) raises -> c_int:
-        """Get shader attribute location"""
+        """Get shader attribute location."""
         return self.handle.get_function[c_int]("GetShaderLocationAttrib")(
             shader, attrib_name
         )
@@ -469,7 +469,7 @@ struct Raylib:
     def GetShaderLocationAttrib(
         self, shader: Shader, var attrib_name: String
     ) raises -> c_int:
-        """Get shader attribute location"""
+        """Get shader attribute location."""
         return self.GetShaderLocationAttrib(
             shader, UInt(Int(attrib_name.as_c_string_span().ptr()))
         )
@@ -477,7 +477,7 @@ struct Raylib:
     def SetShaderValue(
         self, shader: Shader, loc_index: c_int, value: UInt, uniform_type: c_int
     ) raises:
-        """Set shader uniform value"""
+        """Set shader uniform value."""
         self.handle.get_function[NoneType]("SetShaderValue")(
             shader, loc_index, value, uniform_type
         )
@@ -490,7 +490,7 @@ struct Raylib:
         uniform_type: c_int,
         count: c_int,
     ) raises:
-        """Set shader uniform value vector"""
+        """Set shader uniform value vector."""
         self.handle.get_function[NoneType]("SetShaderValueV")(
             shader, loc_index, value, uniform_type, count
         )
@@ -498,7 +498,7 @@ struct Raylib:
     def SetShaderValueMatrix(
         self, shader: Shader, loc_index: c_int, mat: Matrix
     ) raises:
-        """Set shader uniform value (matrix 4x4)"""
+        """Set shader uniform value (matrix 4x4)."""
         self.handle.get_function[NoneType]("SetShaderValueMatrix")(
             shader, loc_index, mat
         )
@@ -506,19 +506,19 @@ struct Raylib:
     def SetShaderValueTexture(
         self, shader: Shader, loc_index: c_int, texture: Texture
     ) raises:
-        """Set shader uniform value and bind the texture (sampler2d)"""
+        """Set shader uniform value and bind the texture (sampler2d)."""
         self.handle.get_function[NoneType]("SetShaderValueTexture")(
             shader, loc_index, texture
         )
 
     def UnloadShader(self, shader: Shader) raises:
-        """Unload shader from GPU memory (VRAM)"""
+        """Unload shader from GPU memory (VRAM)."""
         self.handle.get_function[NoneType]("UnloadShader")(shader)
 
     def GetScreenToWorldRay(
         self, position: Vector2, camera: Camera3D
     ) raises -> Ray:
-        """Get a ray trace from screen position (i.e mouse)"""
+        """Get a ray trace from screen position (i.e mouse)."""
         return self.handle.get_function[Ray]("GetScreenToWorldRay")(
             position, camera
         )
@@ -526,7 +526,7 @@ struct Raylib:
     def GetScreenToWorldRayEx(
         self, position: Vector2, camera: Camera3D, width: c_int, height: c_int
     ) raises -> Ray:
-        """Get a ray trace from screen position (i.e mouse) in a viewport"""
+        """Get a ray trace from screen position (i.e mouse) in a viewport."""
         return self.handle.get_function[Ray]("GetScreenToWorldRayEx")(
             position, camera, width, height
         )
@@ -534,7 +534,7 @@ struct Raylib:
     def GetWorldToScreen(
         self, position: Vector3, camera: Camera3D
     ) raises -> Vector2:
-        """Get screen space position for a 3d world space position"""
+        """Get screen space position for a 3d world space position."""
         return self.handle.get_function[Vector2]("GetWorldToScreen")(
             position, camera
         )
@@ -542,7 +542,7 @@ struct Raylib:
     def GetWorldToScreenEx(
         self, position: Vector3, camera: Camera3D, width: c_int, height: c_int
     ) raises -> Vector2:
-        """Get sized screen space position for a 3d world space position"""
+        """Get sized screen space position for a 3d world space position."""
         return self.handle.get_function[Vector2]("GetWorldToScreenEx")(
             position, camera, width, height
         )
@@ -550,7 +550,7 @@ struct Raylib:
     def GetWorldToScreen2D(
         self, position: Vector2, camera: Camera2D
     ) raises -> Vector2:
-        """Get screen space position for a 2d camera world space position"""
+        """Get screen space position for a 2d camera world space position."""
         return self.handle.get_function[Vector2]("GetWorldToScreen2D")(
             position, camera
         )
@@ -558,97 +558,97 @@ struct Raylib:
     def GetScreenToWorld2D(
         self, position: Vector2, camera: Camera2D
     ) raises -> Vector2:
-        """Get world space position for a 2d camera screen space position"""
+        """Get world space position for a 2d camera screen space position."""
         return self.handle.get_function[Vector2]("GetScreenToWorld2D")(
             position, camera
         )
 
     def GetCameraMatrix(self, camera: Camera3D) raises -> Matrix:
-        """Get camera transform matrix (view matrix)"""
+        """Get camera transform matrix (view matrix)."""
         return self.handle.get_function[Matrix]("GetCameraMatrix")(camera)
 
     def GetCameraMatrix2D(self, camera: Camera2D) raises -> Matrix:
-        """Get camera 2d transform matrix"""
+        """Get camera 2d transform matrix."""
         return self.handle.get_function[Matrix]("GetCameraMatrix2D")(camera)
 
     def SetTargetFPS(self, fps: c_int) raises:
-        """Set target FPS (maximum)"""
+        """Set target FPS (maximum)."""
         self.handle.get_function[NoneType]("SetTargetFPS")(fps)
 
     def GetFrameTime(self) raises -> Float32:
-        """Get time in seconds for last frame drawn (delta time)"""
+        """Get time in seconds for last frame drawn (delta time)."""
         return self.handle.get_function[Float32]("GetFrameTime")()
 
     def GetTime(self) raises -> Float64:
-        """Get elapsed time in seconds since InitWindow()"""
+        """Get elapsed time in seconds since InitWindow()."""
         return self.handle.get_function[Float64]("GetTime")()
 
     def GetFPS(self) raises -> c_int:
-        """Get current FPS"""
+        """Get current FPS."""
         return self.handle.get_function[c_int]("GetFPS")()
 
     def SwapScreenBuffer(self) raises:
-        """Swap back buffer with front buffer (screen drawing)"""
+        """Swap back buffer with front buffer (screen drawing)."""
         self.handle.get_function[NoneType]("SwapScreenBuffer")()
 
     def PollInputEvents(self) raises:
-        """Register all input events"""
+        """Register all input events."""
         self.handle.get_function[NoneType]("PollInputEvents")()
 
     def WaitTime(self, seconds: Float64) raises:
-        """Wait for some time (halt program execution)"""
+        """Wait for some time (halt program execution)."""
         self.handle.get_function[NoneType]("WaitTime")(seconds)
 
     def SetRandomSeed(self, seed: c_uint) raises:
-        """Set the seed for the random number generator"""
+        """Set the seed for the random number generator."""
         self.handle.get_function[NoneType]("SetRandomSeed")(seed)
 
     def GetRandomValue(self, min: c_int, max: c_int) raises -> c_int:
-        """Get a random value between min and max (both included)"""
+        """Get a random value between min and max (both included)."""
         return self.handle.get_function[c_int]("GetRandomValue")(min, max)
 
     def LoadRandomSequence(
         self, count: c_uint, min: c_int, max: c_int
     ) raises -> UInt:
-        """Load random values sequence, no values repeated"""
+        """Load random values sequence, no values repeated."""
         return self.handle.get_function[UInt]("LoadRandomSequence")(
             count, min, max
         )
 
     def UnloadRandomSequence(self, sequence: UInt) raises:
-        """Unload random values sequence"""
+        """Unload random values sequence."""
         self.handle.get_function[NoneType]("UnloadRandomSequence")(sequence)
 
     def TakeScreenshot(self, file_name: UInt) raises:
-        """Takes a screenshot of current screen (filename extension defines format)
+        """Takes a screenshot of current screen (filename extension defines format).
         """
         self.handle.get_function[NoneType]("TakeScreenshot")(file_name)
 
     def TakeScreenshot(self, var file_name: String) raises:
-        """Takes a screenshot of current screen (filename extension defines format)
+        """Takes a screenshot of current screen (filename extension defines format).
         """
         self.TakeScreenshot(UInt(Int(file_name.as_c_string_span().ptr())))
 
     def SetConfigFlags(self, flags: c_uint) raises:
-        """Set init configuration flags (view FLAGS)"""
+        """Set init configuration flags (view FLAGS)."""
         self.handle.get_function[NoneType]("SetConfigFlags")(flags)
 
     def OpenURL(self, url: UInt) raises:
-        """Open URL with default system browser (if available)"""
+        """Open URL with default system browser (if available)."""
         self.handle.get_function[NoneType]("OpenURL")(url)
 
     def OpenURL(self, var url: String) raises:
-        """Open URL with default system browser (if available)"""
+        """Open URL with default system browser (if available)."""
         self.OpenURL(UInt(Int(url.as_c_string_span().ptr())))
 
     def SetTraceLogLevel(self, log_level: c_int) raises:
-        """Set the current threshold (minimum) log level"""
+        """Set the current threshold (minimum) log level."""
         self.handle.get_function[NoneType]("SetTraceLogLevel")(log_level)
 
     def TraceLog[
         *Args: RegisterPassable
     ](self, log_level: c_int, text: UInt, *args: *Args) raises:
-        """Show trace log messages (LOG_DEBUG, LOG_INFO, LOG_WARNING, LOG_ERROR...)
+        """Show trace log messages (LOG_DEBUG, LOG_INFO, LOG_WARNING, LOG_ERROR...).
         """
         var buffer = _format(text, *args)
         var format_string = String("%s")
@@ -659,30 +659,30 @@ struct Raylib:
     def TraceLog[
         *Args: RegisterPassable
     ](self, log_level: c_int, var text: String, *args: *Args) raises:
-        """Show trace log messages (LOG_DEBUG, LOG_INFO, LOG_WARNING, LOG_ERROR...)
+        """Show trace log messages (LOG_DEBUG, LOG_INFO, LOG_WARNING, LOG_ERROR...).
         """
         self.TraceLog(
             log_level, UInt(Int(text.as_c_string_span().ptr())), *args
         )
 
     def SetTraceLogCallback(self, callback: UInt) raises:
-        """Set custom trace log"""
+        """Set custom trace log."""
         self.handle.get_function[NoneType]("SetTraceLogCallback")(callback)
 
     def MemAlloc(self, size: c_uint) raises -> UInt:
-        """Internal memory allocator"""
+        """Internal memory allocator."""
         return self.handle.get_function[UInt]("MemAlloc")(size)
 
     def MemRealloc(self, ptr: UInt, size: c_uint) raises -> UInt:
-        """Internal memory reallocator"""
+        """Internal memory reallocator."""
         return self.handle.get_function[UInt]("MemRealloc")(ptr, size)
 
     def MemFree(self, ptr: UInt) raises:
-        """Internal memory free"""
+        """Internal memory free."""
         self.handle.get_function[NoneType]("MemFree")(ptr)
 
     def LoadFileData(self, file_name: UInt, data_size: UInt) raises -> UInt:
-        """Load file data as byte array (read)"""
+        """Load file data as byte array (read)."""
         return self.handle.get_function[UInt]("LoadFileData")(
             file_name, data_size
         )
@@ -690,19 +690,19 @@ struct Raylib:
     def LoadFileData(
         self, var file_name: String, data_size: UInt
     ) raises -> UInt:
-        """Load file data as byte array (read)"""
+        """Load file data as byte array (read)."""
         return self.LoadFileData(
             UInt(Int(file_name.as_c_string_span().ptr())), data_size
         )
 
     def UnloadFileData(self, data: UInt) raises:
-        """Unload file data allocated by LoadFileData()"""
+        """Unload file data allocated by LoadFileData()."""
         self.handle.get_function[NoneType]("UnloadFileData")(data)
 
     def SaveFileData(
         self, file_name: UInt, data: UInt, data_size: c_int
     ) raises -> Bool:
-        """Save data to file from byte array (write), returns true on success"""
+        """Save data to file from byte array (write), returns true on success."""
         return self.handle.get_function[Bool]("SaveFileData")(
             file_name, data, data_size
         )
@@ -710,7 +710,7 @@ struct Raylib:
     def SaveFileData(
         self, var file_name: String, data: UInt, data_size: c_int
     ) raises -> Bool:
-        """Save data to file from byte array (write), returns true on success"""
+        """Save data to file from byte array (write), returns true on success."""
         return self.SaveFileData(
             UInt(Int(file_name.as_c_string_span().ptr())), data, data_size
         )
@@ -718,7 +718,7 @@ struct Raylib:
     def ExportDataAsCode(
         self, data: UInt, data_size: c_int, file_name: UInt
     ) raises -> Bool:
-        """Export data to code (.h), returns true on success"""
+        """Export data to code (.h), returns true on success."""
         return self.handle.get_function[Bool]("ExportDataAsCode")(
             data, data_size, file_name
         )
@@ -726,32 +726,32 @@ struct Raylib:
     def ExportDataAsCode(
         self, data: UInt, data_size: c_int, var file_name: String
     ) raises -> Bool:
-        """Export data to code (.h), returns true on success"""
+        """Export data to code (.h), returns true on success."""
         return self.ExportDataAsCode(
             data, data_size, UInt(Int(file_name.as_c_string_span().ptr()))
         )
 
     def LoadFileText(self, file_name: UInt) raises -> UInt:
-        """Load text data from file (read), returns a '\0' terminated string"""
+        """Load text data from file (read), returns a '\0' terminated string."""
         return self.handle.get_function[UInt]("LoadFileText")(file_name)
 
     def LoadFileText(self, var file_name: String) raises -> UInt:
-        """Load text data from file (read), returns a '\0' terminated string"""
+        """Load text data from file (read), returns a '\0' terminated string."""
         return self.LoadFileText(UInt(Int(file_name.as_c_string_span().ptr())))
 
     def UnloadFileText(self, text: UInt) raises:
-        """Unload file text data allocated by LoadFileText()"""
+        """Unload file text data allocated by LoadFileText()."""
         self.handle.get_function[NoneType]("UnloadFileText")(text)
 
     def SaveFileText(self, file_name: UInt, text: UInt) raises -> Bool:
-        """Save text data to file (write), string must be '\0' terminated, returns true on success
+        """Save text data to file (write), string must be '\0' terminated, returns true on success.
         """
         return self.handle.get_function[Bool]("SaveFileText")(file_name, text)
 
     def SaveFileText(
         self, var file_name: String, var text: String
     ) raises -> Bool:
-        """Save text data to file (write), string must be '\0' terminated, returns true on success
+        """Save text data to file (write), string must be '\0' terminated, returns true on success.
         """
         return self.SaveFileText(
             UInt(Int(file_name.as_c_string_span().ptr())),
@@ -759,23 +759,23 @@ struct Raylib:
         )
 
     def SetLoadFileDataCallback(self, callback: UInt) raises:
-        """Set custom file binary data loader"""
+        """Set custom file binary data loader."""
         self.handle.get_function[NoneType]("SetLoadFileDataCallback")(callback)
 
     def SetSaveFileDataCallback(self, callback: UInt) raises:
-        """Set custom file binary data saver"""
+        """Set custom file binary data saver."""
         self.handle.get_function[NoneType]("SetSaveFileDataCallback")(callback)
 
     def SetLoadFileTextCallback(self, callback: UInt) raises:
-        """Set custom file text data loader"""
+        """Set custom file text data loader."""
         self.handle.get_function[NoneType]("SetLoadFileTextCallback")(callback)
 
     def SetSaveFileTextCallback(self, callback: UInt) raises:
-        """Set custom file text data saver"""
+        """Set custom file text data saver."""
         self.handle.get_function[NoneType]("SetSaveFileTextCallback")(callback)
 
     def FileRename(self, file_name: UInt, file_rename: UInt) raises -> c_int:
-        """Rename file (if exists), returns 0 on success"""
+        """Rename file (if exists), returns 0 on success."""
         return self.handle.get_function[c_int]("FileRename")(
             file_name, file_rename
         )
@@ -783,29 +783,29 @@ struct Raylib:
     def FileRename(
         self, var file_name: String, var file_rename: String
     ) raises -> c_int:
-        """Rename file (if exists), returns 0 on success"""
+        """Rename file (if exists), returns 0 on success."""
         return self.FileRename(
             UInt(Int(file_name.as_c_string_span().ptr())),
             UInt(Int(file_rename.as_c_string_span().ptr())),
         )
 
     def FileRemove(self, file_name: UInt) raises -> c_int:
-        """Remove file (if exists), returns 0 on success"""
+        """Remove file (if exists), returns 0 on success."""
         return self.handle.get_function[c_int]("FileRemove")(file_name)
 
     def FileRemove(self, var file_name: String) raises -> c_int:
-        """Remove file (if exists), returns 0 on success"""
+        """Remove file (if exists), returns 0 on success."""
         return self.FileRemove(UInt(Int(file_name.as_c_string_span().ptr())))
 
     def FileCopy(self, src_path: UInt, dst_path: UInt) raises -> c_int:
-        """Copy file from one path to another, dstPath created if it doesn't exist, returns 0 on success
+        """Copy file from one path to another, dstPath created if it doesn't exist, returns 0 on success.
         """
         return self.handle.get_function[c_int]("FileCopy")(src_path, dst_path)
 
     def FileCopy(
         self, var src_path: String, var dst_path: String
     ) raises -> c_int:
-        """Copy file from one path to another, dstPath created if it doesn't exist, returns 0 on success
+        """Copy file from one path to another, dstPath created if it doesn't exist, returns 0 on success.
         """
         return self.FileCopy(
             UInt(Int(src_path.as_c_string_span().ptr())),
@@ -813,14 +813,14 @@ struct Raylib:
         )
 
     def FileMove(self, src_path: UInt, dst_path: UInt) raises -> c_int:
-        """Move file from one directory to another, dstPath created if it doesn't exist, returns 0 on success
+        """Move file from one directory to another, dstPath created if it doesn't exist, returns 0 on success.
         """
         return self.handle.get_function[c_int]("FileMove")(src_path, dst_path)
 
     def FileMove(
         self, var src_path: String, var dst_path: String
     ) raises -> c_int:
-        """Move file from one directory to another, dstPath created if it doesn't exist, returns 0 on success
+        """Move file from one directory to another, dstPath created if it doesn't exist, returns 0 on success.
         """
         return self.FileMove(
             UInt(Int(src_path.as_c_string_span().ptr())),
@@ -830,7 +830,7 @@ struct Raylib:
     def FileTextReplace(
         self, file_name: UInt, search: UInt, replacement: UInt
     ) raises -> c_int:
-        """Replace text in an existing file, returns 0 on success"""
+        """Replace text in an existing file, returns 0 on success."""
         return self.handle.get_function[c_int]("FileTextReplace")(
             file_name, search, replacement
         )
@@ -838,7 +838,7 @@ struct Raylib:
     def FileTextReplace(
         self, var file_name: String, var search: String, var replacement: String
     ) raises -> c_int:
-        """Replace text in an existing file, returns 0 on success"""
+        """Replace text in an existing file, returns 0 on success."""
         return self.FileTextReplace(
             UInt(Int(file_name.as_c_string_span().ptr())),
             UInt(Int(search.as_c_string_span().ptr())),
@@ -846,7 +846,7 @@ struct Raylib:
         )
 
     def FileTextFindIndex(self, file_name: UInt, search: UInt) raises -> c_int:
-        """Find text in existing file, returns -1 if index not found or index otherwise
+        """Find text in existing file, returns -1 if index not found or index otherwise.
         """
         return self.handle.get_function[c_int]("FileTextFindIndex")(
             file_name, search
@@ -855,7 +855,7 @@ struct Raylib:
     def FileTextFindIndex(
         self, var file_name: String, var search: String
     ) raises -> c_int:
-        """Find text in existing file, returns -1 if index not found or index otherwise
+        """Find text in existing file, returns -1 if index not found or index otherwise.
         """
         return self.FileTextFindIndex(
             UInt(Int(file_name.as_c_string_span().ptr())),
@@ -863,94 +863,94 @@ struct Raylib:
         )
 
     def FileExists(self, file_name: UInt) raises -> Bool:
-        """Check if file exists"""
+        """Check if file exists."""
         return self.handle.get_function[Bool]("FileExists")(file_name)
 
     def FileExists(self, var file_name: String) raises -> Bool:
-        """Check if file exists"""
+        """Check if file exists."""
         return self.FileExists(UInt(Int(file_name.as_c_string_span().ptr())))
 
     def DirectoryExists(self, dir_path: UInt) raises -> Bool:
-        """Check if directory path exists"""
+        """Check if directory path exists."""
         return self.handle.get_function[Bool]("DirectoryExists")(dir_path)
 
     def DirectoryExists(self, var dir_path: String) raises -> Bool:
-        """Check if directory path exists"""
+        """Check if directory path exists."""
         return self.DirectoryExists(
             UInt(Int(dir_path.as_c_string_span().ptr()))
         )
 
     def IsFileExtension(self, file_name: UInt, ext: UInt) raises -> Bool:
-        """Check file extension (recommended include point: .png, .wav)"""
+        """Check file extension (recommended include point: .png, .wav)."""
         return self.handle.get_function[Bool]("IsFileExtension")(file_name, ext)
 
     def IsFileExtension(
         self, var file_name: String, var ext: String
     ) raises -> Bool:
-        """Check file extension (recommended include point: .png, .wav)"""
+        """Check file extension (recommended include point: .png, .wav)."""
         return self.IsFileExtension(
             UInt(Int(file_name.as_c_string_span().ptr())),
             UInt(Int(ext.as_c_string_span().ptr())),
         )
 
     def IsFileHidden(self, file_path: UInt) raises -> Bool:
-        """Check if file path (file or directory) is hidden by OS"""
+        """Check if file path (file or directory) is hidden by OS."""
         return self.handle.get_function[Bool]("IsFileHidden")(file_path)
 
     def IsFileHidden(self, var file_path: String) raises -> Bool:
-        """Check if file path (file or directory) is hidden by OS"""
+        """Check if file path (file or directory) is hidden by OS."""
         return self.IsFileHidden(UInt(Int(file_path.as_c_string_span().ptr())))
 
     def GetFileLength(self, file_name: UInt) raises -> c_int:
-        """Get file length in bytes (NOTE: GetFileSize() conflicts with windows.h)
+        """Get file length in bytes (NOTE: GetFileSize() conflicts with windows.h).
         """
         return self.handle.get_function[c_int]("GetFileLength")(file_name)
 
     def GetFileLength(self, var file_name: String) raises -> c_int:
-        """Get file length in bytes (NOTE: GetFileSize() conflicts with windows.h)
+        """Get file length in bytes (NOTE: GetFileSize() conflicts with windows.h).
         """
         return self.GetFileLength(UInt(Int(file_name.as_c_string_span().ptr())))
 
     def GetFileModTime(self, file_name: UInt) raises -> c_long:
-        """Get file modification time (last write time)"""
+        """Get file modification time (last write time)."""
         return self.handle.get_function[c_long]("GetFileModTime")(file_name)
 
     def GetFileModTime(self, var file_name: String) raises -> c_long:
-        """Get file modification time (last write time)"""
+        """Get file modification time (last write time)."""
         return self.GetFileModTime(
             UInt(Int(file_name.as_c_string_span().ptr()))
         )
 
     def GetFileExtension(self, file_name: UInt) raises -> UInt:
-        """Get pointer to extension for a filename string (includes dot: '.png')
+        """Get pointer to extension for a filename string (includes dot: '.png').
         """
         return self.handle.get_function[UInt]("GetFileExtension")(file_name)
 
     def GetFileExtension(self, var file_name: String) raises -> String:
-        """Get pointer to extension for a filename string (includes dot: '.png')
+        """Get pointer to extension for a filename string (includes dot: '.png').
         """
         return _copy_c_string(
             self.GetFileExtension(UInt(Int(file_name.as_c_string_span().ptr())))
         )
 
     def GetFileName(self, file_path: UInt) raises -> UInt:
-        """Get pointer to filename for a path string"""
+        """Get pointer to filename for a path string."""
         return self.handle.get_function[UInt]("GetFileName")(file_path)
 
     def GetFileName(self, var file_path: String) raises -> String:
-        """Get pointer to filename for a path string"""
+        """Get pointer to filename for a path string."""
         return _copy_c_string(
             self.GetFileName(UInt(Int(file_path.as_c_string_span().ptr())))
         )
 
     def GetFileNameWithoutExt(self, file_path: UInt) raises -> UInt:
-        """Get filename string without extension (uses static string)"""
+        """Get filename string without extension (uses static string)."""
         return self.handle.get_function[UInt]("GetFileNameWithoutExt")(
             file_path
         )
 
     def GetFileNameWithoutExt(self, var file_path: String) raises -> String:
-        """Get filename string without extension (uses static string)"""
+        """Get filename string without extension (uses static string)."""
         return _copy_c_string(
             self.GetFileNameWithoutExt(
                 UInt(Int(file_path.as_c_string_span().ptr()))
@@ -958,24 +958,24 @@ struct Raylib:
         )
 
     def GetDirectoryPath(self, file_path: UInt) raises -> UInt:
-        """Get full path for a provided fileName with path (uses static string)
+        """Get full path for a provided fileName with path (uses static string).
         """
         return self.handle.get_function[UInt]("GetDirectoryPath")(file_path)
 
     def GetDirectoryPath(self, var file_path: String) raises -> String:
-        """Get full path for a provided fileName with path (uses static string)
+        """Get full path for a provided fileName with path (uses static string).
         """
         return _copy_c_string(
             self.GetDirectoryPath(UInt(Int(file_path.as_c_string_span().ptr())))
         )
 
     def GetPrevDirectoryPath(self, dir_path: UInt) raises -> UInt:
-        """Get previous directory path for a provided path (uses static string)
+        """Get previous directory path for a provided path (uses static string).
         """
         return self.handle.get_function[UInt]("GetPrevDirectoryPath")(dir_path)
 
     def GetPrevDirectoryPath(self, var dir_path: String) raises -> String:
-        """Get previous directory path for a provided path (uses static string)
+        """Get previous directory path for a provided path (uses static string).
         """
         return _copy_c_string(
             self.GetPrevDirectoryPath(
@@ -984,75 +984,75 @@ struct Raylib:
         )
 
     def GetWorkingDirectory(self) raises -> UInt:
-        """Get current working directory (uses static string)"""
+        """Get current working directory (uses static string)."""
         return self.handle.get_function[UInt]("GetWorkingDirectory")()
 
     def GetApplicationDirectory(self) raises -> UInt:
-        """Get the directory of the running application (uses static string)"""
+        """Get the directory of the running application (uses static string)."""
         return self.handle.get_function[UInt]("GetApplicationDirectory")()
 
     def MakeDirectory(self, dir_path: UInt) raises -> c_int:
-        """Create directories (including full path requested), returns 0 on success
+        """Create directories (including full path requested), returns 0 on success.
         """
         return self.handle.get_function[c_int]("MakeDirectory")(dir_path)
 
     def MakeDirectory(self, var dir_path: String) raises -> c_int:
-        """Create directories (including full path requested), returns 0 on success
+        """Create directories (including full path requested), returns 0 on success.
         """
         return self.MakeDirectory(UInt(Int(dir_path.as_c_string_span().ptr())))
 
     def ChangeDirectory(self, dir_path: UInt) raises -> c_int:
-        """Change working directory, returns 0 on success"""
+        """Change working directory, returns 0 on success."""
         return self.handle.get_function[c_int]("ChangeDirectory")(dir_path)
 
     def ChangeDirectory(self, var dir_path: String) raises -> c_int:
-        """Change working directory, returns 0 on success"""
+        """Change working directory, returns 0 on success."""
         return self.ChangeDirectory(
             UInt(Int(dir_path.as_c_string_span().ptr()))
         )
 
     def IsPathFile(self, path: UInt) raises -> Bool:
-        """Check if provided path points to a file"""
+        """Check if provided path points to a file."""
         return self.handle.get_function[Bool]("IsPathFile")(path)
 
     def IsPathFile(self, var path: String) raises -> Bool:
-        """Check if provided path points to a file"""
+        """Check if provided path points to a file."""
         return self.IsPathFile(UInt(Int(path.as_c_string_span().ptr())))
 
     def IsPathDirectory(self, path: UInt) raises -> Bool:
-        """Check if provided path points to a directory"""
+        """Check if provided path points to a directory."""
         return self.handle.get_function[Bool]("IsPathDirectory")(path)
 
     def IsPathDirectory(self, var path: String) raises -> Bool:
-        """Check if provided path points to a directory"""
+        """Check if provided path points to a directory."""
         return self.IsPathDirectory(UInt(Int(path.as_c_string_span().ptr())))
 
     def IsPathAbsolute(self, path: UInt) raises -> Bool:
-        """Check if provided path is an absolute path"""
+        """Check if provided path is an absolute path."""
         return self.handle.get_function[Bool]("IsPathAbsolute")(path)
 
     def IsPathAbsolute(self, var path: String) raises -> Bool:
-        """Check if provided path is an absolute path"""
+        """Check if provided path is an absolute path."""
         return self.IsPathAbsolute(UInt(Int(path.as_c_string_span().ptr())))
 
     def IsFileNameValid(self, file_name: UInt) raises -> Bool:
-        """Check if fileName is valid for the platform/OS"""
+        """Check if fileName is valid for the platform/OS."""
         return self.handle.get_function[Bool]("IsFileNameValid")(file_name)
 
     def IsFileNameValid(self, var file_name: String) raises -> Bool:
-        """Check if fileName is valid for the platform/OS"""
+        """Check if fileName is valid for the platform/OS."""
         return self.IsFileNameValid(
             UInt(Int(file_name.as_c_string_span().ptr()))
         )
 
     def LoadDirectoryFiles(self, dir_path: UInt) raises -> FilePathList:
-        """Load directory filepaths, files and directories, no subdirs scan"""
+        """Load directory filepaths, files and directories, no subdirs scan."""
         return self.handle.get_function[FilePathList]("LoadDirectoryFiles")(
             dir_path
         )
 
     def LoadDirectoryFiles(self, var dir_path: String) raises -> FilePathList:
-        """Load directory filepaths, files and directories, no subdirs scan"""
+        """Load directory filepaths, files and directories, no subdirs scan."""
         return self.LoadDirectoryFiles(
             UInt(Int(dir_path.as_c_string_span().ptr()))
         )
@@ -1060,7 +1060,7 @@ struct Raylib:
     def LoadDirectoryFilesEx(
         self, base_path: UInt, filter: UInt, scan_subdirs: Bool
     ) raises -> FilePathList:
-        """Load directory filepaths with extension filtering and subdir scan; some filters available: '*.*','FILES*','DIRS*'
+        """Load directory filepaths with extension filtering and subdir scan; some filters available: '*.*','FILES*','DIRS*'.
         """
         return self.handle.get_function[FilePathList]("LoadDirectoryFilesEx")(
             base_path, filter, scan_subdirs
@@ -1069,7 +1069,7 @@ struct Raylib:
     def LoadDirectoryFilesEx(
         self, var base_path: String, var filter: String, scan_subdirs: Bool
     ) raises -> FilePathList:
-        """Load directory filepaths with extension filtering and subdir scan; some filters available: '*.*','FILES*','DIRS*'
+        """Load directory filepaths with extension filtering and subdir scan; some filters available: '*.*','FILES*','DIRS*'.
         """
         return self.LoadDirectoryFilesEx(
             UInt(Int(base_path.as_c_string_span().ptr())),
@@ -1078,29 +1078,29 @@ struct Raylib:
         )
 
     def UnloadDirectoryFiles(self, files: FilePathList) raises:
-        """Unload filepaths"""
+        """Unload filepaths."""
         self.handle.get_function[NoneType]("UnloadDirectoryFiles")(files)
 
     def IsFileDropped(self) raises -> Bool:
-        """Check if file has been dropped into window"""
+        """Check if file has been dropped into window."""
         return self.handle.get_function[Bool]("IsFileDropped")()
 
     def LoadDroppedFiles(self) raises -> FilePathList:
-        """Load dropped filepaths"""
+        """Load dropped filepaths."""
         return self.handle.get_function[FilePathList]("LoadDroppedFiles")()
 
     def UnloadDroppedFiles(self, files: FilePathList) raises:
-        """Unload dropped filepaths"""
+        """Unload dropped filepaths."""
         self.handle.get_function[NoneType]("UnloadDroppedFiles")(files)
 
     def GetDirectoryFileCount(self, dir_path: UInt) raises -> c_uint:
-        """Get the file count in a directory"""
+        """Get the file count in a directory."""
         return self.handle.get_function[c_uint]("GetDirectoryFileCount")(
             dir_path
         )
 
     def GetDirectoryFileCount(self, var dir_path: String) raises -> c_uint:
-        """Get the file count in a directory"""
+        """Get the file count in a directory."""
         return self.GetDirectoryFileCount(
             UInt(Int(dir_path.as_c_string_span().ptr()))
         )
@@ -1108,7 +1108,7 @@ struct Raylib:
     def GetDirectoryFileCountEx(
         self, base_path: UInt, filter: UInt, scan_subdirs: Bool
     ) raises -> c_uint:
-        """Get the file count in a directory with extension filtering and recursive directory scan. Use 'DIR' in the filter string to include directories in the result
+        """Get the file count in a directory with extension filtering and recursive directory scan. Use 'DIR' in the filter string to include directories in the result.
         """
         return self.handle.get_function[c_uint]("GetDirectoryFileCountEx")(
             base_path, filter, scan_subdirs
@@ -1117,7 +1117,7 @@ struct Raylib:
     def GetDirectoryFileCountEx(
         self, var base_path: String, var filter: String, scan_subdirs: Bool
     ) raises -> c_uint:
-        """Get the file count in a directory with extension filtering and recursive directory scan. Use 'DIR' in the filter string to include directories in the result
+        """Get the file count in a directory with extension filtering and recursive directory scan. Use 'DIR' in the filter string to include directories in the result.
         """
         return self.GetDirectoryFileCountEx(
             UInt(Int(base_path.as_c_string_span().ptr())),
@@ -1128,7 +1128,7 @@ struct Raylib:
     def CompressData(
         self, data: UInt, data_size: c_int, comp_data_size: UInt
     ) raises -> UInt:
-        """Compress data (DEFLATE algorithm), memory must be MemFree()"""
+        """Compress data (DEFLATE algorithm), memory must be MemFree()."""
         return self.handle.get_function[UInt]("CompressData")(
             data, data_size, comp_data_size
         )
@@ -1136,7 +1136,7 @@ struct Raylib:
     def DecompressData(
         self, comp_data: UInt, comp_data_size: c_int, data_size: UInt
     ) raises -> UInt:
-        """Decompress data (DEFLATE algorithm), memory must be MemFree()"""
+        """Decompress data (DEFLATE algorithm), memory must be MemFree()."""
         return self.handle.get_function[UInt]("DecompressData")(
             comp_data, comp_data_size, data_size
         )
@@ -1144,14 +1144,14 @@ struct Raylib:
     def EncodeDataBase64(
         self, data: UInt, data_size: c_int, output_size: UInt
     ) raises -> UInt:
-        """Encode data to Base64 string (includes NULL terminator), memory must be MemFree()
+        """Encode data to Base64 string (includes NULL terminator), memory must be MemFree().
         """
         return self.handle.get_function[UInt]("EncodeDataBase64")(
             data, data_size, output_size
         )
 
     def DecodeDataBase64(self, text: UInt, output_size: UInt) raises -> UInt:
-        """Decode Base64 string (expected NULL terminated), memory must be MemFree()
+        """Decode Base64 string (expected NULL terminated), memory must be MemFree().
         """
         return self.handle.get_function[UInt]("DecodeDataBase64")(
             text, output_size
@@ -1160,32 +1160,32 @@ struct Raylib:
     def DecodeDataBase64(
         self, var text: String, output_size: UInt
     ) raises -> UInt:
-        """Decode Base64 string (expected NULL terminated), memory must be MemFree()
+        """Decode Base64 string (expected NULL terminated), memory must be MemFree().
         """
         return self.DecodeDataBase64(
             UInt(Int(text.as_c_string_span().ptr())), output_size
         )
 
     def ComputeCRC32(self, data: UInt, data_size: c_int) raises -> c_uint:
-        """Compute CRC32 hash code"""
+        """Compute CRC32 hash code."""
         return self.handle.get_function[c_uint]("ComputeCRC32")(data, data_size)
 
     def ComputeMD5(self, data: UInt, data_size: c_int) raises -> UInt:
-        """Compute MD5 hash code, returns static int[4] (16 bytes)"""
+        """Compute MD5 hash code, returns static int[4] (16 bytes)."""
         return self.handle.get_function[UInt]("ComputeMD5")(data, data_size)
 
     def ComputeSHA1(self, data: UInt, data_size: c_int) raises -> UInt:
-        """Compute SHA1 hash code, returns static int[5] (20 bytes)"""
+        """Compute SHA1 hash code, returns static int[5] (20 bytes)."""
         return self.handle.get_function[UInt]("ComputeSHA1")(data, data_size)
 
     def ComputeSHA256(self, data: UInt, data_size: c_int) raises -> UInt:
-        """Compute SHA256 hash code, returns static int[8] (32 bytes)"""
+        """Compute SHA256 hash code, returns static int[8] (32 bytes)."""
         return self.handle.get_function[UInt]("ComputeSHA256")(data, data_size)
 
     def LoadAutomationEventList(
         self, file_name: UInt
     ) raises -> AutomationEventList:
-        """Load automation events list from file, NULL for empty list, capacity = MAX_AUTOMATION_EVENTS
+        """Load automation events list from file, NULL for empty list, capacity = MAX_AUTOMATION_EVENTS.
         """
         return self.handle.get_function[AutomationEventList](
             "LoadAutomationEventList"
@@ -1194,20 +1194,20 @@ struct Raylib:
     def LoadAutomationEventList(
         self, var file_name: String
     ) raises -> AutomationEventList:
-        """Load automation events list from file, NULL for empty list, capacity = MAX_AUTOMATION_EVENTS
+        """Load automation events list from file, NULL for empty list, capacity = MAX_AUTOMATION_EVENTS.
         """
         return self.LoadAutomationEventList(
             UInt(Int(file_name.as_c_string_span().ptr()))
         )
 
     def UnloadAutomationEventList(self, list: AutomationEventList) raises:
-        """Unload automation events list from file"""
+        """Unload automation events list from file."""
         self.handle.get_function[NoneType]("UnloadAutomationEventList")(list)
 
     def ExportAutomationEventList(
         self, list: AutomationEventList, file_name: UInt
     ) raises -> Bool:
-        """Export automation events list as text file"""
+        """Export automation events list as text file."""
         return self.handle.get_function[Bool]("ExportAutomationEventList")(
             list, file_name
         )
@@ -1215,89 +1215,89 @@ struct Raylib:
     def ExportAutomationEventList(
         self, list: AutomationEventList, var file_name: String
     ) raises -> Bool:
-        """Export automation events list as text file"""
+        """Export automation events list as text file."""
         return self.ExportAutomationEventList(
             list, UInt(Int(file_name.as_c_string_span().ptr()))
         )
 
     def SetAutomationEventList(self, list: UInt) raises:
-        """Set automation event list to record to"""
+        """Set automation event list to record to."""
         self.handle.get_function[NoneType]("SetAutomationEventList")(list)
 
     def SetAutomationEventBaseFrame(self, frame: c_int) raises:
-        """Set automation event internal base frame to start recording"""
+        """Set automation event internal base frame to start recording."""
         self.handle.get_function[NoneType]("SetAutomationEventBaseFrame")(frame)
 
     def StartAutomationEventRecording(self) raises:
-        """Start recording automation events (AutomationEventList must be set)
+        """Start recording automation events (AutomationEventList must be set).
         """
         self.handle.get_function[NoneType]("StartAutomationEventRecording")()
 
     def StopAutomationEventRecording(self) raises:
-        """Stop recording automation events"""
+        """Stop recording automation events."""
         self.handle.get_function[NoneType]("StopAutomationEventRecording")()
 
     def PlayAutomationEvent(self, event: AutomationEvent) raises:
-        """Play a recorded automation event"""
+        """Play a recorded automation event."""
         self.handle.get_function[NoneType]("PlayAutomationEvent")(event)
 
     def IsKeyPressed(self, key: c_int) raises -> Bool:
-        """Check if key has been pressed once"""
+        """Check if key has been pressed once."""
         return self.handle.get_function[Bool]("IsKeyPressed")(key)
 
     def IsKeyPressedRepeat(self, key: c_int) raises -> Bool:
-        """Check if key has been pressed again"""
+        """Check if key has been pressed again."""
         return self.handle.get_function[Bool]("IsKeyPressedRepeat")(key)
 
     def IsKeyDown(self, key: c_int) raises -> Bool:
-        """Check if key is being pressed"""
+        """Check if key is being pressed."""
         return self.handle.get_function[Bool]("IsKeyDown")(key)
 
     def IsKeyReleased(self, key: c_int) raises -> Bool:
-        """Check if key has been released once"""
+        """Check if key has been released once."""
         return self.handle.get_function[Bool]("IsKeyReleased")(key)
 
     def IsKeyUp(self, key: c_int) raises -> Bool:
-        """Check if key is NOT being pressed"""
+        """Check if key is NOT being pressed."""
         return self.handle.get_function[Bool]("IsKeyUp")(key)
 
     def GetKeyPressed(self) raises -> c_int:
-        """Get key pressed (keycode), call it multiple times for keys queued, returns 0 when the queue is empty
+        """Get key pressed (keycode), call it multiple times for keys queued, returns 0 when the queue is empty.
         """
         return self.handle.get_function[c_int]("GetKeyPressed")()
 
     def GetCharPressed(self) raises -> c_int:
-        """Get char pressed (unicode), call it multiple times for chars queued, returns 0 when the queue is empty
+        """Get char pressed (unicode), call it multiple times for chars queued, returns 0 when the queue is empty.
         """
         return self.handle.get_function[c_int]("GetCharPressed")()
 
     def GetKeyName(self, key: c_int) raises -> UInt:
-        """Get name of a QWERTY key on the current keyboard layout (eg returns string 'q' for KEY_A on an AZERTY keyboard)
+        """Get name of a QWERTY key on the current keyboard layout (eg returns string 'q' for KEY_A on an AZERTY keyboard).
         """
         return self.handle.get_function[UInt]("GetKeyName")(key)
 
     def SetExitKey(self, key: c_int) raises:
-        """Set a custom key to exit program (default is ESC)"""
+        """Set a custom key to exit program (default is ESC)."""
         self.handle.get_function[NoneType]("SetExitKey")(key)
 
     def IsGamepadAvailable(self, gamepad: c_int) raises -> Bool:
-        """Check if gamepad is available"""
+        """Check if gamepad is available."""
         return self.handle.get_function[Bool]("IsGamepadAvailable")(gamepad)
 
     def GetGamepadName(self, gamepad: c_int) raises -> UInt:
-        """Get gamepad internal name id"""
+        """Get gamepad internal name id."""
         return self.handle.get_function[UInt]("GetGamepadName")(gamepad)
 
     def IsGamepadButtonPressed(
         self, gamepad: c_int, button: c_int
     ) raises -> Bool:
-        """Check if gamepad button has been pressed once"""
+        """Check if gamepad button has been pressed once."""
         return self.handle.get_function[Bool]("IsGamepadButtonPressed")(
             gamepad, button
         )
 
     def IsGamepadButtonDown(self, gamepad: c_int, button: c_int) raises -> Bool:
-        """Check if gamepad button is being pressed"""
+        """Check if gamepad button is being pressed."""
         return self.handle.get_function[Bool]("IsGamepadButtonDown")(
             gamepad, button
         )
@@ -1305,39 +1305,39 @@ struct Raylib:
     def IsGamepadButtonReleased(
         self, gamepad: c_int, button: c_int
     ) raises -> Bool:
-        """Check if gamepad button has been released once"""
+        """Check if gamepad button has been released once."""
         return self.handle.get_function[Bool]("IsGamepadButtonReleased")(
             gamepad, button
         )
 
     def IsGamepadButtonUp(self, gamepad: c_int, button: c_int) raises -> Bool:
-        """Check if gamepad button is NOT being pressed"""
+        """Check if gamepad button is NOT being pressed."""
         return self.handle.get_function[Bool]("IsGamepadButtonUp")(
             gamepad, button
         )
 
     def GetGamepadButtonPressed(self) raises -> c_int:
-        """Get the last gamepad button pressed"""
+        """Get the last gamepad button pressed."""
         return self.handle.get_function[c_int]("GetGamepadButtonPressed")()
 
     def GetGamepadAxisCount(self, gamepad: c_int) raises -> c_int:
-        """Get axis count for a gamepad"""
+        """Get axis count for a gamepad."""
         return self.handle.get_function[c_int]("GetGamepadAxisCount")(gamepad)
 
     def GetGamepadAxisMovement(
         self, gamepad: c_int, axis: c_int
     ) raises -> Float32:
-        """Get movement value for a gamepad axis"""
+        """Get movement value for a gamepad axis."""
         return self.handle.get_function[Float32]("GetGamepadAxisMovement")(
             gamepad, axis
         )
 
     def SetGamepadMappings(self, mappings: UInt) raises -> c_int:
-        """Set internal gamepad mappings (SDL_GameControllerDB)"""
+        """Set internal gamepad mappings (SDL_GameControllerDB)."""
         return self.handle.get_function[c_int]("SetGamepadMappings")(mappings)
 
     def SetGamepadMappings(self, var mappings: String) raises -> c_int:
-        """Set internal gamepad mappings (SDL_GameControllerDB)"""
+        """Set internal gamepad mappings (SDL_GameControllerDB)."""
         return self.SetGamepadMappings(
             UInt(Int(mappings.as_c_string_span().ptr()))
         )
@@ -1349,152 +1349,152 @@ struct Raylib:
         right_motor: Float32,
         duration: Float32,
     ) raises:
-        """Set gamepad vibration for both motors (duration in seconds)"""
+        """Set gamepad vibration for both motors (duration in seconds)."""
         self.handle.get_function[NoneType]("SetGamepadVibration")(
             gamepad, left_motor, right_motor, duration
         )
 
     def IsMouseButtonPressed(self, button: c_int) raises -> Bool:
-        """Check if mouse button has been pressed once"""
+        """Check if mouse button has been pressed once."""
         return self.handle.get_function[Bool]("IsMouseButtonPressed")(button)
 
     def IsMouseButtonDown(self, button: c_int) raises -> Bool:
-        """Check if mouse button is being pressed"""
+        """Check if mouse button is being pressed."""
         return self.handle.get_function[Bool]("IsMouseButtonDown")(button)
 
     def IsMouseButtonReleased(self, button: c_int) raises -> Bool:
-        """Check if mouse button has been released once"""
+        """Check if mouse button has been released once."""
         return self.handle.get_function[Bool]("IsMouseButtonReleased")(button)
 
     def IsMouseButtonUp(self, button: c_int) raises -> Bool:
-        """Check if mouse button is NOT being pressed"""
+        """Check if mouse button is NOT being pressed."""
         return self.handle.get_function[Bool]("IsMouseButtonUp")(button)
 
     def GetMouseX(self) raises -> c_int:
-        """Get mouse position X"""
+        """Get mouse position X."""
         return self.handle.get_function[c_int]("GetMouseX")()
 
     def GetMouseY(self) raises -> c_int:
-        """Get mouse position Y"""
+        """Get mouse position Y."""
         return self.handle.get_function[c_int]("GetMouseY")()
 
     def GetMousePosition(self) raises -> Vector2:
-        """Get mouse position XY"""
+        """Get mouse position XY."""
         return self.handle.get_function[Vector2]("GetMousePosition")()
 
     def GetMouseDelta(self) raises -> Vector2:
-        """Get mouse delta between frames"""
+        """Get mouse delta between frames."""
         return self.handle.get_function[Vector2]("GetMouseDelta")()
 
     def SetMousePosition(self, x: c_int, y: c_int) raises:
-        """Set mouse position XY"""
+        """Set mouse position XY."""
         self.handle.get_function[NoneType]("SetMousePosition")(x, y)
 
     def SetMouseOffset(self, offset_x: c_int, offset_y: c_int) raises:
-        """Set mouse offset"""
+        """Set mouse offset."""
         self.handle.get_function[NoneType]("SetMouseOffset")(offset_x, offset_y)
 
     def SetMouseScale(self, scale_x: Float32, scale_y: Float32) raises:
-        """Set mouse scaling"""
+        """Set mouse scaling."""
         self.handle.get_function[NoneType]("SetMouseScale")(scale_x, scale_y)
 
     def GetMouseWheelMove(self) raises -> Float32:
-        """Get mouse wheel movement for X or Y, whichever is larger"""
+        """Get mouse wheel movement for X or Y, whichever is larger."""
         return self.handle.get_function[Float32]("GetMouseWheelMove")()
 
     def GetMouseWheelMoveV(self) raises -> Vector2:
-        """Get mouse wheel movement for both X and Y"""
+        """Get mouse wheel movement for both X and Y."""
         return self.handle.get_function[Vector2]("GetMouseWheelMoveV")()
 
     def SetMouseCursor(self, cursor: c_int) raises:
-        """Set mouse cursor"""
+        """Set mouse cursor."""
         self.handle.get_function[NoneType]("SetMouseCursor")(cursor)
 
     def GetTouchX(self) raises -> c_int:
-        """Get touch position X for touch point 0 (relative to screen size)"""
+        """Get touch position X for touch point 0 (relative to screen size)."""
         return self.handle.get_function[c_int]("GetTouchX")()
 
     def GetTouchY(self) raises -> c_int:
-        """Get touch position Y for touch point 0 (relative to screen size)"""
+        """Get touch position Y for touch point 0 (relative to screen size)."""
         return self.handle.get_function[c_int]("GetTouchY")()
 
     def GetTouchPosition(self, index: c_int) raises -> Vector2:
-        """Get touch position XY for a touch point index (relative to screen size)
+        """Get touch position XY for a touch point index (relative to screen size).
         """
         return self.handle.get_function[Vector2]("GetTouchPosition")(index)
 
     def GetTouchPointId(self, index: c_int) raises -> c_int:
-        """Get touch point identifier for provided index"""
+        """Get touch point identifier for provided index."""
         return self.handle.get_function[c_int]("GetTouchPointId")(index)
 
     def GetTouchPointCount(self) raises -> c_int:
-        """Get number of touch points"""
+        """Get number of touch points."""
         return self.handle.get_function[c_int]("GetTouchPointCount")()
 
     def SetGesturesEnabled(self, flags: c_uint) raises:
-        """Enable a set of gestures using flags"""
+        """Enable a set of gestures using flags."""
         self.handle.get_function[NoneType]("SetGesturesEnabled")(flags)
 
     def IsGestureDetected(self, gesture: c_uint) raises -> Bool:
-        """Check if gesture has been detected"""
+        """Check if gesture has been detected."""
         return self.handle.get_function[Bool]("IsGestureDetected")(gesture)
 
     def GetGestureDetected(self) raises -> c_int:
-        """Get latest detected gesture"""
+        """Get latest detected gesture."""
         return self.handle.get_function[c_int]("GetGestureDetected")()
 
     def GetGestureHoldDuration(self) raises -> Float32:
-        """Get gesture hold time in seconds"""
+        """Get gesture hold time in seconds."""
         return self.handle.get_function[Float32]("GetGestureHoldDuration")()
 
     def GetGestureDragVector(self) raises -> Vector2:
-        """Get gesture drag vector"""
+        """Get gesture drag vector."""
         return self.handle.get_function[Vector2]("GetGestureDragVector")()
 
     def GetGestureDragAngle(self) raises -> Float32:
-        """Get gesture drag angle"""
+        """Get gesture drag angle."""
         return self.handle.get_function[Float32]("GetGestureDragAngle")()
 
     def GetGesturePinchVector(self) raises -> Vector2:
-        """Get gesture pinch delta"""
+        """Get gesture pinch delta."""
         return self.handle.get_function[Vector2]("GetGesturePinchVector")()
 
     def GetGesturePinchAngle(self) raises -> Float32:
-        """Get gesture pinch angle"""
+        """Get gesture pinch angle."""
         return self.handle.get_function[Float32]("GetGesturePinchAngle")()
 
     def UpdateCamera(self, camera: UInt, mode: c_int) raises:
-        """Update camera position for selected mode"""
+        """Update camera position for selected mode."""
         self.handle.get_function[NoneType]("UpdateCamera")(camera, mode)
 
     def UpdateCameraPro(
         self, camera: UInt, movement: Vector3, rotation: Vector3, zoom: Float32
     ) raises:
-        """Update camera movement/rotation"""
+        """Update camera movement/rotation."""
         self.handle.get_function[NoneType]("UpdateCameraPro")(
             camera, movement, rotation, zoom
         )
 
     def SetShapesTexture(self, texture: Texture, rec: Rectangle) raises:
-        """Set texture and rectangle to be used on shapes drawing"""
+        """Set texture and rectangle to be used on shapes drawing."""
         self.handle.get_function[NoneType]("SetShapesTexture")(texture, rec)
 
     def GetShapesTexture(self) raises -> Texture:
-        """Get texture that is used for shapes drawing"""
+        """Get texture that is used for shapes drawing."""
         return self.handle.get_function[Texture]("GetShapesTexture")()
 
     def GetShapesTextureRectangle(self) raises -> Rectangle:
-        """Get texture source rectangle that is used for shapes drawing"""
+        """Get texture source rectangle that is used for shapes drawing."""
         return self.handle.get_function[Rectangle](
             "GetShapesTextureRectangle"
         )()
 
     def DrawPixel(self, pos_x: c_int, pos_y: c_int, color: Color) raises:
-        """Draw a pixel using geometry [Can be slow, use with care]"""
+        """Draw a pixel using geometry [Can be slow, use with care]."""
         self.handle.get_function[NoneType]("DrawPixel")(pos_x, pos_y, color)
 
     def DrawPixelV(self, position: Vector2, color: Color) raises:
-        """Draw a pixel using geometry (Vector version) [Can be slow, use with care]
+        """Draw a pixel using geometry (Vector version) [Can be slow, use with care].
         """
         self.handle.get_function[NoneType]("DrawPixelV")(position, color)
 
@@ -1506,7 +1506,7 @@ struct Raylib:
         end_pos_y: c_int,
         color: Color,
     ) raises:
-        """Draw a line"""
+        """Draw a line."""
         self.handle.get_function[NoneType]("DrawLine")(
             start_pos_x, start_pos_y, end_pos_x, end_pos_y, color
         )
@@ -1514,7 +1514,7 @@ struct Raylib:
     def DrawLineV(
         self, start_pos: Vector2, end_pos: Vector2, color: Color
     ) raises:
-        """Draw a line (using gl lines)"""
+        """Draw a line (using gl lines)."""
         self.handle.get_function[NoneType]("DrawLineV")(
             start_pos, end_pos, color
         )
@@ -1522,7 +1522,7 @@ struct Raylib:
     def DrawLineEx(
         self, start_pos: Vector2, end_pos: Vector2, thick: Float32, color: Color
     ) raises:
-        """Draw a line (using triangles/quads)"""
+        """Draw a line (using triangles/quads)."""
         self.handle.get_function[NoneType]("DrawLineEx")(
             start_pos, end_pos, thick, color
         )
@@ -1530,7 +1530,7 @@ struct Raylib:
     def DrawLineStrip(
         self, points: UInt, point_count: c_int, color: Color
     ) raises:
-        """Draw lines sequence (using gl lines)"""
+        """Draw lines sequence (using gl lines)."""
         self.handle.get_function[NoneType]("DrawLineStrip")(
             points, point_count, color
         )
@@ -1538,7 +1538,7 @@ struct Raylib:
     def DrawLineBezier(
         self, start_pos: Vector2, end_pos: Vector2, thick: Float32, color: Color
     ) raises:
-        """Draw line segment cubic-bezier in-out interpolation"""
+        """Draw line segment cubic-bezier in-out interpolation."""
         self.handle.get_function[NoneType]("DrawLineBezier")(
             start_pos, end_pos, thick, color
         )
@@ -1551,7 +1551,7 @@ struct Raylib:
         space_size: c_int,
         color: Color,
     ) raises:
-        """Draw a dashed line"""
+        """Draw a dashed line."""
         self.handle.get_function[NoneType]("DrawLineDashed")(
             start_pos, end_pos, dash_size, space_size, color
         )
@@ -1559,7 +1559,7 @@ struct Raylib:
     def DrawTriangle(
         self, v1: Vector2, v2: Vector2, v3: Vector2, color: Color
     ) raises:
-        """Draw a color-filled triangle, counter-clockwise vertex order"""
+        """Draw a color-filled triangle, counter-clockwise vertex order."""
         self.handle.get_function[NoneType]("DrawTriangle")(v1, v2, v3, color)
 
     def DrawTriangleGradient(
@@ -1571,7 +1571,7 @@ struct Raylib:
         c2: Color,
         c3: Color,
     ) raises:
-        """Draw triangle with interpolated colors, counter-clockwise vertex/color order
+        """Draw triangle with interpolated colors, counter-clockwise vertex/color order.
         """
         self.handle.get_function[NoneType]("DrawTriangleGradient")(
             v1, v2, v3, c1, c2, c3
@@ -1580,7 +1580,7 @@ struct Raylib:
     def DrawTriangleLines(
         self, v1: Vector2, v2: Vector2, v3: Vector2, color: Color
     ) raises:
-        """Draw triangle outline, counter-clockwise vertex order"""
+        """Draw triangle outline, counter-clockwise vertex order."""
         self.handle.get_function[NoneType]("DrawTriangleLines")(
             v1, v2, v3, color
         )
@@ -1593,7 +1593,7 @@ struct Raylib:
         thick: Float32,
         color: Color,
     ) raises:
-        """Draw triangle outline with line thickness, counter-clockwise vertex order
+        """Draw triangle outline with line thickness, counter-clockwise vertex order.
         """
         self.handle.get_function[NoneType]("DrawTriangleLinesEx")(
             v1, v2, v3, thick, color
@@ -1602,7 +1602,7 @@ struct Raylib:
     def DrawTriangleFan(
         self, points: UInt, point_count: c_int, color: Color
     ) raises:
-        """Draw a triangle fan defined by points (first vertex is the center)"""
+        """Draw a triangle fan defined by points (first vertex is the center)."""
         self.handle.get_function[NoneType]("DrawTriangleFan")(
             points, point_count, color
         )
@@ -1610,7 +1610,7 @@ struct Raylib:
     def DrawTriangleStrip(
         self, points: UInt, point_count: c_int, color: Color
     ) raises:
-        """Draw a triangle strip defined by points"""
+        """Draw a triangle strip defined by points."""
         self.handle.get_function[NoneType]("DrawTriangleStrip")(
             points, point_count, color
         )
@@ -1623,7 +1623,7 @@ struct Raylib:
         height: c_int,
         color: Color,
     ) raises:
-        """Draw a color-filled rectangle"""
+        """Draw a color-filled rectangle."""
         self.handle.get_function[NoneType]("DrawRectangle")(
             pos_x, pos_y, width, height, color
         )
@@ -1631,19 +1631,19 @@ struct Raylib:
     def DrawRectangleV(
         self, position: Vector2, size: Vector2, color: Color
     ) raises:
-        """Draw a color-filled rectangle (Vector version)"""
+        """Draw a color-filled rectangle (Vector version)."""
         self.handle.get_function[NoneType]("DrawRectangleV")(
             position, size, color
         )
 
     def DrawRectangleRec(self, rec: Rectangle, color: Color) raises:
-        """Draw a color-filled rectangle"""
+        """Draw a color-filled rectangle."""
         self.handle.get_function[NoneType]("DrawRectangleRec")(rec, color)
 
     def DrawRectanglePro(
         self, rec: Rectangle, origin: Vector2, rotation: Float32, color: Color
     ) raises:
-        """Draw a color-filled rectangle with pro parameters"""
+        """Draw a color-filled rectangle with pro parameters."""
         self.handle.get_function[NoneType]("DrawRectanglePro")(
             rec, origin, rotation, color
         )
@@ -1657,7 +1657,7 @@ struct Raylib:
         top: Color,
         bottom: Color,
     ) raises:
-        """Draw a vertical-gradient-filled rectangle"""
+        """Draw a vertical-gradient-filled rectangle."""
         self.handle.get_function[NoneType]("DrawRectangleGradientV")(
             pos_x, pos_y, width, height, top, bottom
         )
@@ -1671,7 +1671,7 @@ struct Raylib:
         left: Color,
         right: Color,
     ) raises:
-        """Draw a horizontal-gradient-filled rectangle"""
+        """Draw a horizontal-gradient-filled rectangle."""
         self.handle.get_function[NoneType]("DrawRectangleGradientH")(
             pos_x, pos_y, width, height, left, right
         )
@@ -1679,7 +1679,7 @@ struct Raylib:
     def DrawRectangleGradientEx(
         self, rec: Rectangle, col1: Color, col2: Color, col3: Color, col4: Color
     ) raises:
-        """Draw a gradient-filled rectangle with custom vertex colors, counter-clockwise color order
+        """Draw a gradient-filled rectangle with custom vertex colors, counter-clockwise color order.
         """
         self.handle.get_function[NoneType]("DrawRectangleGradientEx")(
             rec, col1, col2, col3, col4
@@ -1693,7 +1693,7 @@ struct Raylib:
         height: c_int,
         color: Color,
     ) raises:
-        """Draw rectangle outline"""
+        """Draw rectangle outline."""
         self.handle.get_function[NoneType]("DrawRectangleLines")(
             pos_x, pos_y, width, height, color
         )
@@ -1701,7 +1701,7 @@ struct Raylib:
     def DrawRectangleLinesEx(
         self, rec: Rectangle, thick: Float32, color: Color
     ) raises:
-        """Draw rectangle outline with line thickness"""
+        """Draw rectangle outline with line thickness."""
         self.handle.get_function[NoneType]("DrawRectangleLinesEx")(
             rec, thick, color
         )
@@ -1709,7 +1709,7 @@ struct Raylib:
     def DrawRectangleRounded(
         self, rec: Rectangle, roundness: Float32, segments: c_int, color: Color
     ) raises:
-        """Draw rectangle with rounded edges"""
+        """Draw rectangle with rounded edges."""
         self.handle.get_function[NoneType]("DrawRectangleRounded")(
             rec, roundness, segments, color
         )
@@ -1717,7 +1717,7 @@ struct Raylib:
     def DrawRectangleRoundedLines(
         self, rec: Rectangle, roundness: Float32, segments: c_int, color: Color
     ) raises:
-        """Draw rectangle lines with rounded edges"""
+        """Draw rectangle lines with rounded edges."""
         self.handle.get_function[NoneType]("DrawRectangleRoundedLines")(
             rec, roundness, segments, color
         )
@@ -1730,7 +1730,7 @@ struct Raylib:
         thick: Float32,
         color: Color,
     ) raises:
-        """Draw rectangle lines with rounded edges outline and line thickness"""
+        """Draw rectangle lines with rounded edges outline and line thickness."""
         self.handle.get_function[NoneType]("DrawRectangleRoundedLinesEx")(
             rec, roundness, segments, thick, color
         )
@@ -1743,7 +1743,7 @@ struct Raylib:
         rotation: Float32,
         color: Color,
     ) raises:
-        """Draw a polygon of n sides"""
+        """Draw a polygon of n sides."""
         self.handle.get_function[NoneType]("DrawPoly")(
             center, sides, radius, rotation, color
         )
@@ -1756,7 +1756,7 @@ struct Raylib:
         rotation: Float32,
         color: Color,
     ) raises:
-        """Draw a polygon outline of n sides"""
+        """Draw a polygon outline of n sides."""
         self.handle.get_function[NoneType]("DrawPolyLines")(
             center, sides, radius, rotation, color
         )
@@ -1770,7 +1770,7 @@ struct Raylib:
         thick: Float32,
         color: Color,
     ) raises:
-        """Draw a polygon outline of n sides with line thickness"""
+        """Draw a polygon outline of n sides with line thickness."""
         self.handle.get_function[NoneType]("DrawPolyLinesEx")(
             center, sides, radius, rotation, thick, color
         )
@@ -1778,7 +1778,7 @@ struct Raylib:
     def DrawCircle(
         self, center_x: c_int, center_y: c_int, radius: Float32, color: Color
     ) raises:
-        """Draw a color-filled circle"""
+        """Draw a color-filled circle."""
         self.handle.get_function[NoneType]("DrawCircle")(
             center_x, center_y, radius, color
         )
@@ -1786,13 +1786,13 @@ struct Raylib:
     def DrawCircleV(
         self, center: Vector2, radius: Float32, color: Color
     ) raises:
-        """Draw a color-filled circle (Vector version)"""
+        """Draw a color-filled circle (Vector version)."""
         self.handle.get_function[NoneType]("DrawCircleV")(center, radius, color)
 
     def DrawCircleGradient(
         self, center: Vector2, radius: Float32, inner: Color, outer: Color
     ) raises:
-        """Draw a gradient-filled circle"""
+        """Draw a gradient-filled circle."""
         self.handle.get_function[NoneType]("DrawCircleGradient")(
             center, radius, inner, outer
         )
@@ -1806,7 +1806,7 @@ struct Raylib:
         segments: c_int,
         color: Color,
     ) raises:
-        """Draw a piece of a circle"""
+        """Draw a piece of a circle."""
         self.handle.get_function[NoneType]("DrawCircleSector")(
             center, radius, start_angle, end_angle, segments, color
         )
@@ -1820,7 +1820,7 @@ struct Raylib:
         segments: c_int,
         color: Color,
     ) raises:
-        """Draw circle sector outline"""
+        """Draw circle sector outline."""
         self.handle.get_function[NoneType]("DrawCircleSectorLines")(
             center, radius, start_angle, end_angle, segments, color
         )
@@ -1835,7 +1835,7 @@ struct Raylib:
         thick: Float32,
         color: Color,
     ) raises:
-        """Draw circle sector outline with thickness"""
+        """Draw circle sector outline with thickness."""
         self.handle.get_function[NoneType]("DrawCircleSectorLinesEx")(
             center, radius, start_angle, end_angle, segments, thick, color
         )
@@ -1843,7 +1843,7 @@ struct Raylib:
     def DrawCircleLines(
         self, center_x: c_int, center_y: c_int, radius: Float32, color: Color
     ) raises:
-        """Draw circle outline"""
+        """Draw circle outline."""
         self.handle.get_function[NoneType]("DrawCircleLines")(
             center_x, center_y, radius, color
         )
@@ -1851,7 +1851,7 @@ struct Raylib:
     def DrawCircleLinesV(
         self, center: Vector2, radius: Float32, color: Color
     ) raises:
-        """Draw circle outline (Vector version)"""
+        """Draw circle outline (Vector version)."""
         self.handle.get_function[NoneType]("DrawCircleLinesV")(
             center, radius, color
         )
@@ -1859,7 +1859,7 @@ struct Raylib:
     def DrawCircleLinesEx(
         self, center: Vector2, radius: Float32, thick: Float32, color: Color
     ) raises:
-        """Draw circle outline with line thickness"""
+        """Draw circle outline with line thickness."""
         self.handle.get_function[NoneType]("DrawCircleLinesEx")(
             center, radius, thick, color
         )
@@ -1872,7 +1872,7 @@ struct Raylib:
         radius_v: Float32,
         color: Color,
     ) raises:
-        """Draw ellipse"""
+        """Draw ellipse."""
         self.handle.get_function[NoneType]("DrawEllipse")(
             center_x, center_y, radius_h, radius_v, color
         )
@@ -1884,7 +1884,7 @@ struct Raylib:
         radius_v: Float32,
         color: Color,
     ) raises:
-        """Draw ellipse (Vector version)"""
+        """Draw ellipse (Vector version)."""
         self.handle.get_function[NoneType]("DrawEllipseV")(
             center, radius_h, radius_v, color
         )
@@ -1897,7 +1897,7 @@ struct Raylib:
         radius_v: Float32,
         color: Color,
     ) raises:
-        """Draw ellipse outline"""
+        """Draw ellipse outline."""
         self.handle.get_function[NoneType]("DrawEllipseLines")(
             center_x, center_y, radius_h, radius_v, color
         )
@@ -1909,7 +1909,7 @@ struct Raylib:
         radius_v: Float32,
         color: Color,
     ) raises:
-        """Draw ellipse outline (Vector version)"""
+        """Draw ellipse outline (Vector version)."""
         self.handle.get_function[NoneType]("DrawEllipseLinesV")(
             center, radius_h, radius_v, color
         )
@@ -1922,7 +1922,7 @@ struct Raylib:
         thick: Float32,
         color: Color,
     ) raises:
-        """Draw ellipse outline with line thickness"""
+        """Draw ellipse outline with line thickness."""
         self.handle.get_function[NoneType]("DrawEllipseLinesEx")(
             center, radius_h, radius_v, thick, color
         )
@@ -1937,7 +1937,7 @@ struct Raylib:
         segments: c_int,
         color: Color,
     ) raises:
-        """Draw ring"""
+        """Draw ring."""
         self.handle.get_function[NoneType]("DrawRing")(
             center,
             inner_radius,
@@ -1958,7 +1958,7 @@ struct Raylib:
         segments: c_int,
         color: Color,
     ) raises:
-        """Draw ring outline"""
+        """Draw ring outline."""
         self.handle.get_function[NoneType]("DrawRingLines")(
             center,
             inner_radius,
@@ -1980,7 +1980,7 @@ struct Raylib:
         thick: Float32,
         color: Color,
     ) raises:
-        """Draw ring outline with line thickness"""
+        """Draw ring outline with line thickness."""
         self.handle.get_function[NoneType]("DrawRingLinesEx")(
             center,
             inner_radius,
@@ -1995,7 +1995,7 @@ struct Raylib:
     def DrawSplineLinear(
         self, points: UInt, point_count: c_int, thick: Float32, color: Color
     ) raises:
-        """Draw spline: Linear, minimum 2 points"""
+        """Draw spline: Linear, minimum 2 points."""
         self.handle.get_function[NoneType]("DrawSplineLinear")(
             points, point_count, thick, color
         )
@@ -2003,7 +2003,7 @@ struct Raylib:
     def DrawSplineBasis(
         self, points: UInt, point_count: c_int, thick: Float32, color: Color
     ) raises:
-        """Draw spline: B-Spline, minimum 4 points"""
+        """Draw spline: B-Spline, minimum 4 points."""
         self.handle.get_function[NoneType]("DrawSplineBasis")(
             points, point_count, thick, color
         )
@@ -2011,7 +2011,7 @@ struct Raylib:
     def DrawSplineCatmullRom(
         self, points: UInt, point_count: c_int, thick: Float32, color: Color
     ) raises:
-        """Draw spline: Catmull-Rom, minimum 4 points"""
+        """Draw spline: Catmull-Rom, minimum 4 points."""
         self.handle.get_function[NoneType]("DrawSplineCatmullRom")(
             points, point_count, thick, color
         )
@@ -2019,7 +2019,7 @@ struct Raylib:
     def DrawSplineBezierQuadratic(
         self, points: UInt, point_count: c_int, thick: Float32, color: Color
     ) raises:
-        """Draw spline: Quadratic Bezier, minimum 3 points (1 control point): [p1, c2, p3, c4...]
+        """Draw spline: Quadratic Bezier, minimum 3 points (1 control point): [p1, c2, p3, c4...].
         """
         self.handle.get_function[NoneType]("DrawSplineBezierQuadratic")(
             points, point_count, thick, color
@@ -2028,7 +2028,7 @@ struct Raylib:
     def DrawSplineBezierCubic(
         self, points: UInt, point_count: c_int, thick: Float32, color: Color
     ) raises:
-        """Draw spline: Cubic Bezier, minimum 4 points (2 control points): [p1, c2, c3, p4, c5, c6...]
+        """Draw spline: Cubic Bezier, minimum 4 points (2 control points): [p1, c2, c3, p4, c5, c6...].
         """
         self.handle.get_function[NoneType]("DrawSplineBezierCubic")(
             points, point_count, thick, color
@@ -2037,7 +2037,7 @@ struct Raylib:
     def DrawSplineSegmentLinear(
         self, p1: Vector2, p2: Vector2, thick: Float32, color: Color
     ) raises:
-        """Draw spline segment: Linear, 2 points"""
+        """Draw spline segment: Linear, 2 points."""
         self.handle.get_function[NoneType]("DrawSplineSegmentLinear")(
             p1, p2, thick, color
         )
@@ -2051,7 +2051,7 @@ struct Raylib:
         thick: Float32,
         color: Color,
     ) raises:
-        """Draw spline segment: B-Spline, 4 points"""
+        """Draw spline segment: B-Spline, 4 points."""
         self.handle.get_function[NoneType]("DrawSplineSegmentBasis")(
             p1, p2, p3, p4, thick, color
         )
@@ -2065,7 +2065,7 @@ struct Raylib:
         thick: Float32,
         color: Color,
     ) raises:
-        """Draw spline segment: Catmull-Rom, 4 points"""
+        """Draw spline segment: Catmull-Rom, 4 points."""
         self.handle.get_function[NoneType]("DrawSplineSegmentCatmullRom")(
             p1, p2, p3, p4, thick, color
         )
@@ -2078,7 +2078,7 @@ struct Raylib:
         thick: Float32,
         color: Color,
     ) raises:
-        """Draw spline segment: Quadratic Bezier, 2 points, 1 control point"""
+        """Draw spline segment: Quadratic Bezier, 2 points, 1 control point."""
         self.handle.get_function[NoneType]("DrawSplineSegmentBezierQuadratic")(
             p1, c2, p3, thick, color
         )
@@ -2092,7 +2092,7 @@ struct Raylib:
         thick: Float32,
         color: Color,
     ) raises:
-        """Draw spline segment: Cubic Bezier, 2 points, 2 control points"""
+        """Draw spline segment: Cubic Bezier, 2 points, 2 control points."""
         self.handle.get_function[NoneType]("DrawSplineSegmentBezierCubic")(
             p1, c2, c3, p4, thick, color
         )
@@ -2100,7 +2100,7 @@ struct Raylib:
     def GetSplinePointLinear(
         self, start_pos: Vector2, end_pos: Vector2, t: Float32
     ) raises -> Vector2:
-        """Get (evaluate) spline point: Linear"""
+        """Get (evaluate) spline point: Linear."""
         return self.handle.get_function[Vector2]("GetSplinePointLinear")(
             start_pos, end_pos, t
         )
@@ -2108,7 +2108,7 @@ struct Raylib:
     def GetSplinePointBasis(
         self, p1: Vector2, p2: Vector2, p3: Vector2, p4: Vector2, t: Float32
     ) raises -> Vector2:
-        """Get (evaluate) spline point: B-Spline"""
+        """Get (evaluate) spline point: B-Spline."""
         return self.handle.get_function[Vector2]("GetSplinePointBasis")(
             p1, p2, p3, p4, t
         )
@@ -2116,7 +2116,7 @@ struct Raylib:
     def GetSplinePointCatmullRom(
         self, p1: Vector2, p2: Vector2, p3: Vector2, p4: Vector2, t: Float32
     ) raises -> Vector2:
-        """Get (evaluate) spline point: Catmull-Rom"""
+        """Get (evaluate) spline point: Catmull-Rom."""
         return self.handle.get_function[Vector2]("GetSplinePointCatmullRom")(
             p1, p2, p3, p4, t
         )
@@ -2124,7 +2124,7 @@ struct Raylib:
     def GetSplinePointBezierQuadratic(
         self, p1: Vector2, c2: Vector2, p3: Vector2, t: Float32
     ) raises -> Vector2:
-        """Get (evaluate) spline point: Quadratic Bezier"""
+        """Get (evaluate) spline point: Quadratic Bezier."""
         return self.handle.get_function[Vector2](
             "GetSplinePointBezierQuadratic"
         )(p1, c2, p3, t)
@@ -2132,7 +2132,7 @@ struct Raylib:
     def GetSplinePointBezierCubic(
         self, p1: Vector2, c2: Vector2, c3: Vector2, p4: Vector2, t: Float32
     ) raises -> Vector2:
-        """Get (evaluate) spline point: Cubic Bezier"""
+        """Get (evaluate) spline point: Cubic Bezier."""
         return self.handle.get_function[Vector2]("GetSplinePointBezierCubic")(
             p1, c2, c3, p4, t
         )
@@ -2140,7 +2140,7 @@ struct Raylib:
     def CheckCollisionRecs(
         self, rec1: Rectangle, rec2: Rectangle
     ) raises -> Bool:
-        """Check collision between two rectangles"""
+        """Check collision between two rectangles."""
         return self.handle.get_function[Bool]("CheckCollisionRecs")(rec1, rec2)
 
     def CheckCollisionCircles(
@@ -2150,7 +2150,7 @@ struct Raylib:
         center2: Vector2,
         radius2: Float32,
     ) raises -> Bool:
-        """Check collision between two circles"""
+        """Check collision between two circles."""
         return self.handle.get_function[Bool]("CheckCollisionCircles")(
             center1, radius1, center2, radius2
         )
@@ -2158,7 +2158,7 @@ struct Raylib:
     def CheckCollisionCircleRec(
         self, center: Vector2, radius: Float32, rec: Rectangle
     ) raises -> Bool:
-        """Check collision between circle and rectangle"""
+        """Check collision between circle and rectangle."""
         return self.handle.get_function[Bool]("CheckCollisionCircleRec")(
             center, radius, rec
         )
@@ -2166,7 +2166,7 @@ struct Raylib:
     def CheckCollisionCircleLine(
         self, center: Vector2, radius: Float32, p1: Vector2, p2: Vector2
     ) raises -> Bool:
-        """Check if circle collides with a line created between two points [p1] and [p2]
+        """Check if circle collides with a line created between two points [p1] and [p2].
         """
         return self.handle.get_function[Bool]("CheckCollisionCircleLine")(
             center, radius, p1, p2
@@ -2175,7 +2175,7 @@ struct Raylib:
     def CheckCollisionPointRec(
         self, point: Vector2, rec: Rectangle
     ) raises -> Bool:
-        """Check if point is inside rectangle"""
+        """Check if point is inside rectangle."""
         return self.handle.get_function[Bool]("CheckCollisionPointRec")(
             point, rec
         )
@@ -2183,7 +2183,7 @@ struct Raylib:
     def CheckCollisionPointCircle(
         self, point: Vector2, center: Vector2, radius: Float32
     ) raises -> Bool:
-        """Check if point is inside circle"""
+        """Check if point is inside circle."""
         return self.handle.get_function[Bool]("CheckCollisionPointCircle")(
             point, center, radius
         )
@@ -2191,7 +2191,7 @@ struct Raylib:
     def CheckCollisionPointTriangle(
         self, point: Vector2, p1: Vector2, p2: Vector2, p3: Vector2
     ) raises -> Bool:
-        """Check if point is inside a triangle"""
+        """Check if point is inside a triangle."""
         return self.handle.get_function[Bool]("CheckCollisionPointTriangle")(
             point, p1, p2, p3
         )
@@ -2199,7 +2199,7 @@ struct Raylib:
     def CheckCollisionPointLine(
         self, point: Vector2, p1: Vector2, p2: Vector2, threshold: c_int
     ) raises -> Bool:
-        """Check if point belongs to line created between two points [p1] and [p2] with defined margin in pixels [threshold]
+        """Check if point belongs to line created between two points [p1] and [p2] with defined margin in pixels [threshold].
         """
         return self.handle.get_function[Bool]("CheckCollisionPointLine")(
             point, p1, p2, threshold
@@ -2208,7 +2208,7 @@ struct Raylib:
     def CheckCollisionPointPoly(
         self, point: Vector2, points: UInt, point_count: c_int
     ) raises -> Bool:
-        """Check if point is within a polygon described by array of vertices"""
+        """Check if point is within a polygon described by array of vertices."""
         return self.handle.get_function[Bool]("CheckCollisionPointPoly")(
             point, points, point_count
         )
@@ -2221,7 +2221,7 @@ struct Raylib:
         end_pos2: Vector2,
         collision_point: UInt,
     ) raises -> Bool:
-        """Check the collision between two lines defined by two points each, returns collision point by reference
+        """Check the collision between two lines defined by two points each, returns collision point by reference.
         """
         return self.handle.get_function[Bool]("CheckCollisionLines")(
             start_pos1, end_pos1, start_pos2, end_pos2, collision_point
@@ -2230,17 +2230,17 @@ struct Raylib:
     def GetCollisionRec(
         self, rec1: Rectangle, rec2: Rectangle
     ) raises -> Rectangle:
-        """Get collision rectangle for two rectangles collision"""
+        """Get collision rectangle for two rectangles collision."""
         return self.handle.get_function[Rectangle]("GetCollisionRec")(
             rec1, rec2
         )
 
     def LoadImage(self, file_name: UInt) raises -> Image:
-        """Load image from file into CPU memory (RAM)"""
+        """Load image from file into CPU memory (RAM)."""
         return self.handle.get_function[Image]("LoadImage")(file_name)
 
     def LoadImage(self, var file_name: String) raises -> Image:
-        """Load image from file into CPU memory (RAM)"""
+        """Load image from file into CPU memory (RAM)."""
         return self.LoadImage(UInt(Int(file_name.as_c_string_span().ptr())))
 
     def LoadImageRaw(
@@ -2251,7 +2251,7 @@ struct Raylib:
         format: c_int,
         header_size: c_int,
     ) raises -> Image:
-        """Load image from RAW file data"""
+        """Load image from RAW file data."""
         return self.handle.get_function[Image]("LoadImageRaw")(
             file_name, width, height, format, header_size
         )
@@ -2264,7 +2264,7 @@ struct Raylib:
         format: c_int,
         header_size: c_int,
     ) raises -> Image:
-        """Load image from RAW file data"""
+        """Load image from RAW file data."""
         return self.LoadImageRaw(
             UInt(Int(file_name.as_c_string_span().ptr())),
             width,
@@ -2274,7 +2274,7 @@ struct Raylib:
         )
 
     def LoadImageAnim(self, file_name: UInt, frames: UInt) raises -> Image:
-        """Load image sequence from file (frames appended to image.data)"""
+        """Load image sequence from file (frames appended to image.data)."""
         return self.handle.get_function[Image]("LoadImageAnim")(
             file_name, frames
         )
@@ -2282,7 +2282,7 @@ struct Raylib:
     def LoadImageAnim(
         self, var file_name: String, frames: UInt
     ) raises -> Image:
-        """Load image sequence from file (frames appended to image.data)"""
+        """Load image sequence from file (frames appended to image.data)."""
         return self.LoadImageAnim(
             UInt(Int(file_name.as_c_string_span().ptr())), frames
         )
@@ -2290,7 +2290,7 @@ struct Raylib:
     def LoadImageAnimFromMemory(
         self, file_type: UInt, file_data: UInt, data_size: c_int, frames: UInt
     ) raises -> Image:
-        """Load image sequence from memory buffer"""
+        """Load image sequence from memory buffer."""
         return self.handle.get_function[Image]("LoadImageAnimFromMemory")(
             file_type, file_data, data_size, frames
         )
@@ -2302,7 +2302,7 @@ struct Raylib:
         data_size: c_int,
         frames: UInt,
     ) raises -> Image:
-        """Load image sequence from memory buffer"""
+        """Load image sequence from memory buffer."""
         return self.LoadImageAnimFromMemory(
             UInt(Int(file_type.as_c_string_span().ptr())),
             file_data,
@@ -2313,7 +2313,7 @@ struct Raylib:
     def LoadImageFromMemory(
         self, file_type: UInt, file_data: UInt, data_size: c_int
     ) raises -> Image:
-        """Load image from memory buffer, fileType refers to extension: i.e. '.png'
+        """Load image from memory buffer, fileType refers to extension: i.e. '.png'.
         """
         return self.handle.get_function[Image]("LoadImageFromMemory")(
             file_type, file_data, data_size
@@ -2322,34 +2322,34 @@ struct Raylib:
     def LoadImageFromMemory(
         self, var file_type: String, file_data: UInt, data_size: c_int
     ) raises -> Image:
-        """Load image from memory buffer, fileType refers to extension: i.e. '.png'
+        """Load image from memory buffer, fileType refers to extension: i.e. '.png'.
         """
         return self.LoadImageFromMemory(
             UInt(Int(file_type.as_c_string_span().ptr())), file_data, data_size
         )
 
     def LoadImageFromTexture(self, texture: Texture) raises -> Image:
-        """Load image from GPU texture data"""
+        """Load image from GPU texture data."""
         return self.handle.get_function[Image]("LoadImageFromTexture")(texture)
 
     def LoadImageFromScreen(self) raises -> Image:
-        """Load image from screen buffer (screenshot)"""
+        """Load image from screen buffer (screenshot)."""
         return self.handle.get_function[Image]("LoadImageFromScreen")()
 
     def IsImageValid(self, image: Image) raises -> Bool:
-        """Check if an image is valid (data and parameters)"""
+        """Check if an image is valid (data and parameters)."""
         return self.handle.get_function[Bool]("IsImageValid")(image)
 
     def UnloadImage(self, image: Image) raises:
-        """Unload image from CPU memory (RAM)"""
+        """Unload image from CPU memory (RAM)."""
         self.handle.get_function[NoneType]("UnloadImage")(image)
 
     def ExportImage(self, image: Image, file_name: UInt) raises -> Bool:
-        """Export image data to file, returns true on success"""
+        """Export image data to file, returns true on success."""
         return self.handle.get_function[Bool]("ExportImage")(image, file_name)
 
     def ExportImage(self, image: Image, var file_name: String) raises -> Bool:
-        """Export image data to file, returns true on success"""
+        """Export image data to file, returns true on success."""
         return self.ExportImage(
             image, UInt(Int(file_name.as_c_string_span().ptr()))
         )
@@ -2357,7 +2357,7 @@ struct Raylib:
     def ExportImageToMemory(
         self, image: Image, file_type: UInt, file_size: UInt
     ) raises -> UInt:
-        """Export image to memory buffer, memory must be MemFree()"""
+        """Export image to memory buffer, memory must be MemFree()."""
         return self.handle.get_function[UInt]("ExportImageToMemory")(
             image, file_type, file_size
         )
@@ -2365,13 +2365,13 @@ struct Raylib:
     def ExportImageToMemory(
         self, image: Image, var file_type: String, file_size: UInt
     ) raises -> UInt:
-        """Export image to memory buffer, memory must be MemFree()"""
+        """Export image to memory buffer, memory must be MemFree()."""
         return self.ExportImageToMemory(
             image, UInt(Int(file_type.as_c_string_span().ptr())), file_size
         )
 
     def ExportImageAsCode(self, image: Image, file_name: UInt) raises -> Bool:
-        """Export image as code file defining an array of bytes, returns true on success
+        """Export image as code file defining an array of bytes, returns true on success.
         """
         return self.handle.get_function[Bool]("ExportImageAsCode")(
             image, file_name
@@ -2380,7 +2380,7 @@ struct Raylib:
     def ExportImageAsCode(
         self, image: Image, var file_name: String
     ) raises -> Bool:
-        """Export image as code file defining an array of bytes, returns true on success
+        """Export image as code file defining an array of bytes, returns true on success.
         """
         return self.ExportImageAsCode(
             image, UInt(Int(file_name.as_c_string_span().ptr()))
@@ -2389,7 +2389,7 @@ struct Raylib:
     def GenImageColor(
         self, width: c_int, height: c_int, color: Color
     ) raises -> Image:
-        """Generate image: plain color"""
+        """Generate image: plain color."""
         return self.handle.get_function[Image]("GenImageColor")(
             width, height, color
         )
@@ -2402,7 +2402,7 @@ struct Raylib:
         start: Color,
         end: Color,
     ) raises -> Image:
-        """Generate image: linear gradient, direction in degrees [0..360], 0=Vertical gradient
+        """Generate image: linear gradient, direction in degrees [0..360], 0=Vertical gradient.
         """
         return self.handle.get_function[Image]("GenImageGradientLinear")(
             width, height, direction, start, end
@@ -2416,7 +2416,7 @@ struct Raylib:
         inner: Color,
         outer: Color,
     ) raises -> Image:
-        """Generate image: radial gradient"""
+        """Generate image: radial gradient."""
         return self.handle.get_function[Image]("GenImageGradientRadial")(
             width, height, density, inner, outer
         )
@@ -2429,7 +2429,7 @@ struct Raylib:
         inner: Color,
         outer: Color,
     ) raises -> Image:
-        """Generate image: square gradient"""
+        """Generate image: square gradient."""
         return self.handle.get_function[Image]("GenImageGradientSquare")(
             width, height, density, inner, outer
         )
@@ -2443,7 +2443,7 @@ struct Raylib:
         col1: Color,
         col2: Color,
     ) raises -> Image:
-        """Generate image: checked"""
+        """Generate image: checked."""
         return self.handle.get_function[Image]("GenImageChecked")(
             width, height, checks_x, checks_y, col1, col2
         )
@@ -2451,7 +2451,7 @@ struct Raylib:
     def GenImageWhiteNoise(
         self, width: c_int, height: c_int, factor: Float32
     ) raises -> Image:
-        """Generate image: white noise"""
+        """Generate image: white noise."""
         return self.handle.get_function[Image]("GenImageWhiteNoise")(
             width, height, factor
         )
@@ -2464,7 +2464,7 @@ struct Raylib:
         offset_y: c_int,
         scale: Float32,
     ) raises -> Image:
-        """Generate image: perlin noise"""
+        """Generate image: perlin noise."""
         return self.handle.get_function[Image]("GenImagePerlinNoise")(
             width, height, offset_x, offset_y, scale
         )
@@ -2472,7 +2472,7 @@ struct Raylib:
     def GenImageCellular(
         self, width: c_int, height: c_int, tile_size: c_int
     ) raises -> Image:
-        """Generate image: cellular algorithm, bigger tileSize means bigger cells
+        """Generate image: cellular algorithm, bigger tileSize means bigger cells.
         """
         return self.handle.get_function[Image]("GenImageCellular")(
             width, height, tile_size
@@ -2481,7 +2481,7 @@ struct Raylib:
     def GenImageText(
         self, width: c_int, height: c_int, text: UInt
     ) raises -> Image:
-        """Generate image: grayscale image from text data"""
+        """Generate image: grayscale image from text data."""
         return self.handle.get_function[Image]("GenImageText")(
             width, height, text
         )
@@ -2489,23 +2489,23 @@ struct Raylib:
     def GenImageText(
         self, width: c_int, height: c_int, var text: String
     ) raises -> Image:
-        """Generate image: grayscale image from text data"""
+        """Generate image: grayscale image from text data."""
         return self.GenImageText(
             width, height, UInt(Int(text.as_c_string_span().ptr()))
         )
 
     def ImageCopy(self, image: Image) raises -> Image:
-        """Create an image duplicate (useful for transformations)"""
+        """Create an image duplicate (useful for transformations)."""
         return self.handle.get_function[Image]("ImageCopy")(image)
 
     def ImageFromImage(self, image: Image, rec: Rectangle) raises -> Image:
-        """Create an image from another image piece"""
+        """Create an image from another image piece."""
         return self.handle.get_function[Image]("ImageFromImage")(image, rec)
 
     def ImageFromChannel(
         self, image: Image, selected_channel: c_int
     ) raises -> Image:
-        """Create an image from a selected channel of another image (GRAYSCALE)
+        """Create an image from a selected channel of another image (GRAYSCALE).
         """
         return self.handle.get_function[Image]("ImageFromChannel")(
             image, selected_channel
@@ -2514,7 +2514,7 @@ struct Raylib:
     def ImageText(
         self, text: UInt, font_size: c_int, color: Color
     ) raises -> Image:
-        """Create an image from text (default font)"""
+        """Create an image from text (default font)."""
         return self.handle.get_function[Image]("ImageText")(
             text, font_size, color
         )
@@ -2522,7 +2522,7 @@ struct Raylib:
     def ImageText(
         self, var text: String, font_size: c_int, color: Color
     ) raises -> Image:
-        """Create an image from text (default font)"""
+        """Create an image from text (default font)."""
         return self.ImageText(
             UInt(Int(text.as_c_string_span().ptr())), font_size, color
         )
@@ -2535,7 +2535,7 @@ struct Raylib:
         spacing: Float32,
         tint: Color,
     ) raises -> Image:
-        """Create an image from text (custom sprite font)"""
+        """Create an image from text (custom sprite font)."""
         return self.handle.get_function[Image]("ImageTextEx")(
             font, text, font_size, spacing, tint
         )
@@ -2548,7 +2548,7 @@ struct Raylib:
         spacing: Float32,
         tint: Color,
     ) raises -> Image:
-        """Create an image from text (custom sprite font)"""
+        """Create an image from text (custom sprite font)."""
         return self.ImageTextEx(
             font,
             UInt(Int(text.as_c_string_span().ptr())),
@@ -2558,39 +2558,39 @@ struct Raylib:
         )
 
     def ImageFormat(self, image: UInt, new_format: c_int) raises:
-        """Convert image data to desired format"""
+        """Convert image data to desired format."""
         self.handle.get_function[NoneType]("ImageFormat")(image, new_format)
 
     def ImageToPOT(self, image: UInt, fill: Color) raises:
-        """Convert image to POT (power-of-two)"""
+        """Convert image to POT (power-of-two)."""
         self.handle.get_function[NoneType]("ImageToPOT")(image, fill)
 
     def ImageCrop(self, image: UInt, crop: Rectangle) raises:
-        """Crop an image to a defined rectangle"""
+        """Crop an image to a defined rectangle."""
         self.handle.get_function[NoneType]("ImageCrop")(image, crop)
 
     def ImageAlphaCrop(self, image: UInt, threshold: Float32) raises:
-        """Crop image depending on alpha value"""
+        """Crop image depending on alpha value."""
         self.handle.get_function[NoneType]("ImageAlphaCrop")(image, threshold)
 
     def ImageAlphaClear(
         self, image: UInt, color: Color, threshold: Float32
     ) raises:
-        """Clear alpha channel to desired color"""
+        """Clear alpha channel to desired color."""
         self.handle.get_function[NoneType]("ImageAlphaClear")(
             image, color, threshold
         )
 
     def ImageAlphaMask(self, image: UInt, alpha_mask: Image) raises:
-        """Apply alpha mask to image"""
+        """Apply alpha mask to image."""
         self.handle.get_function[NoneType]("ImageAlphaMask")(image, alpha_mask)
 
     def ImageAlphaPremultiply(self, image: UInt) raises:
-        """Premultiply alpha channel"""
+        """Premultiply alpha channel."""
         self.handle.get_function[NoneType]("ImageAlphaPremultiply")(image)
 
     def ImageBlurGaussian(self, image: UInt, blur_size: c_int) raises:
-        """Apply Gaussian blur using a box blur approximation"""
+        """Apply Gaussian blur using a box blur approximation."""
         self.handle.get_function[NoneType]("ImageBlurGaussian")(
             image, blur_size
         )
@@ -2598,7 +2598,7 @@ struct Raylib:
     def ImageKernelConvolution(
         self, image: UInt, kernel: UInt, kernel_size: c_int
     ) raises:
-        """Apply custom square convolution kernel to image"""
+        """Apply custom square convolution kernel to image."""
         self.handle.get_function[NoneType]("ImageKernelConvolution")(
             image, kernel, kernel_size
         )
@@ -2606,7 +2606,7 @@ struct Raylib:
     def ImageResize(
         self, image: UInt, new_width: c_int, new_height: c_int
     ) raises:
-        """Resize image (Bicubic scaling algorithm)"""
+        """Resize image (Bicubic scaling algorithm)."""
         self.handle.get_function[NoneType]("ImageResize")(
             image, new_width, new_height
         )
@@ -2614,7 +2614,7 @@ struct Raylib:
     def ImageResizeNN(
         self, image: UInt, new_width: c_int, new_height: c_int
     ) raises:
-        """Resize image (Nearest-Neighbor scaling algorithm)"""
+        """Resize image (Nearest-Neighbor scaling algorithm)."""
         self.handle.get_function[NoneType]("ImageResizeNN")(
             image, new_width, new_height
         )
@@ -2628,13 +2628,13 @@ struct Raylib:
         offset_y: c_int,
         fill: Color,
     ) raises:
-        """Resize canvas and fill with color"""
+        """Resize canvas and fill with color."""
         self.handle.get_function[NoneType]("ImageResizeCanvas")(
             image, new_width, new_height, offset_x, offset_y, fill
         )
 
     def ImageMipmaps(self, image: UInt) raises:
-        """Compute all mipmap levels for a provided image"""
+        """Compute all mipmap levels for a provided image."""
         self.handle.get_function[NoneType]("ImageMipmaps")(image)
 
     def ImageDither(
@@ -2645,51 +2645,51 @@ struct Raylib:
         b_bpp: c_int,
         a_bpp: c_int,
     ) raises:
-        """Dither image data to 16bpp or lower (Floyd-Steinberg dithering)"""
+        """Dither image data to 16bpp or lower (Floyd-Steinberg dithering)."""
         self.handle.get_function[NoneType]("ImageDither")(
             image, r_bpp, g_bpp, b_bpp, a_bpp
         )
 
     def ImageFlipVertical(self, image: UInt) raises:
-        """Flip image vertically"""
+        """Flip image vertically."""
         self.handle.get_function[NoneType]("ImageFlipVertical")(image)
 
     def ImageFlipHorizontal(self, image: UInt) raises:
-        """Flip image horizontally"""
+        """Flip image horizontally."""
         self.handle.get_function[NoneType]("ImageFlipHorizontal")(image)
 
     def ImageRotate(self, image: UInt, degrees: c_int) raises:
-        """Rotate image by input angle in degrees (-359 to 359)"""
+        """Rotate image by input angle in degrees (-359 to 359)."""
         self.handle.get_function[NoneType]("ImageRotate")(image, degrees)
 
     def ImageRotateCW(self, image: UInt) raises:
-        """Rotate image clockwise 90deg"""
+        """Rotate image clockwise 90deg."""
         self.handle.get_function[NoneType]("ImageRotateCW")(image)
 
     def ImageRotateCCW(self, image: UInt) raises:
-        """Rotate image counter-clockwise 90deg"""
+        """Rotate image counter-clockwise 90deg."""
         self.handle.get_function[NoneType]("ImageRotateCCW")(image)
 
     def ImageColorTint(self, image: UInt, color: Color) raises:
-        """Modify image color: tint"""
+        """Modify image color: tint."""
         self.handle.get_function[NoneType]("ImageColorTint")(image, color)
 
     def ImageColorInvert(self, image: UInt) raises:
-        """Modify image color: invert"""
+        """Modify image color: invert."""
         self.handle.get_function[NoneType]("ImageColorInvert")(image)
 
     def ImageColorGrayscale(self, image: UInt) raises:
-        """Modify image color: grayscale"""
+        """Modify image color: grayscale."""
         self.handle.get_function[NoneType]("ImageColorGrayscale")(image)
 
     def ImageColorContrast(self, image: UInt, contrast: c_int) raises:
-        """Modify image color: contrast (-100 to 100)"""
+        """Modify image color: contrast (-100 to 100)."""
         self.handle.get_function[NoneType]("ImageColorContrast")(
             image, contrast
         )
 
     def ImageColorBrightness(self, image: UInt, brightness: c_int) raises:
-        """Modify image color: brightness (-255 to 255)"""
+        """Modify image color: brightness (-255 to 255)."""
         self.handle.get_function[NoneType]("ImageColorBrightness")(
             image, brightness
         )
@@ -2697,51 +2697,51 @@ struct Raylib:
     def ImageColorReplace(
         self, image: UInt, color: Color, replace: Color
     ) raises:
-        """Modify image color: replace color"""
+        """Modify image color: replace color."""
         self.handle.get_function[NoneType]("ImageColorReplace")(
             image, color, replace
         )
 
     def LoadImageColors(self, image: Image) raises -> UInt:
-        """Load color data from image as a Color array (RGBA - 32bit)"""
+        """Load color data from image as a Color array (RGBA - 32bit)."""
         return self.handle.get_function[UInt]("LoadImageColors")(image)
 
     def LoadImagePalette(
         self, image: Image, max_palette_size: c_int, color_count: UInt
     ) raises -> UInt:
-        """Load colors palette from image as a Color array (RGBA - 32bit)"""
+        """Load colors palette from image as a Color array (RGBA - 32bit)."""
         return self.handle.get_function[UInt]("LoadImagePalette")(
             image, max_palette_size, color_count
         )
 
     def UnloadImageColors(self, colors: UInt) raises:
-        """Unload color data loaded with LoadImageColors()"""
+        """Unload color data loaded with LoadImageColors()."""
         self.handle.get_function[NoneType]("UnloadImageColors")(colors)
 
     def UnloadImagePalette(self, colors: UInt) raises:
-        """Unload colors palette loaded with LoadImagePalette()"""
+        """Unload colors palette loaded with LoadImagePalette()."""
         self.handle.get_function[NoneType]("UnloadImagePalette")(colors)
 
     def GetImageAlphaBorder(
         self, image: Image, threshold: Float32
     ) raises -> Rectangle:
-        """Get image alpha border rectangle"""
+        """Get image alpha border rectangle."""
         return self.handle.get_function[Rectangle]("GetImageAlphaBorder")(
             image, threshold
         )
 
     def GetImageColor(self, image: Image, x: c_int, y: c_int) raises -> Color:
-        """Get image pixel color at (x, y) position"""
+        """Get image pixel color at (x, y) position."""
         return self.handle.get_function[Color]("GetImageColor")(image, x, y)
 
     def ImageClearBackground(self, dst: UInt, color: Color) raises:
-        """Clear image background with provided color"""
+        """Clear image background with provided color."""
         self.handle.get_function[NoneType]("ImageClearBackground")(dst, color)
 
     def ImageDrawPixel(
         self, dst: UInt, pos_x: c_int, pos_y: c_int, color: Color
     ) raises:
-        """Draw pixel within an image"""
+        """Draw pixel within an image."""
         self.handle.get_function[NoneType]("ImageDrawPixel")(
             dst, pos_x, pos_y, color
         )
@@ -2749,7 +2749,7 @@ struct Raylib:
     def ImageDrawPixelV(
         self, dst: UInt, position: Vector2, color: Color
     ) raises:
-        """Draw pixel within an image (Vector version)"""
+        """Draw pixel within an image (Vector version)."""
         self.handle.get_function[NoneType]("ImageDrawPixelV")(
             dst, position, color
         )
@@ -2763,7 +2763,7 @@ struct Raylib:
         end_pos_y: c_int,
         color: Color,
     ) raises:
-        """Draw line within an image"""
+        """Draw line within an image."""
         self.handle.get_function[NoneType]("ImageDrawLine")(
             dst, start_pos_x, start_pos_y, end_pos_x, end_pos_y, color
         )
@@ -2771,7 +2771,7 @@ struct Raylib:
     def ImageDrawLineV(
         self, dst: UInt, start: Vector2, end: Vector2, color: Color
     ) raises:
-        """Draw line within an image (Vector version)"""
+        """Draw line within an image (Vector version)."""
         self.handle.get_function[NoneType]("ImageDrawLineV")(
             dst, start, end, color
         )
@@ -2784,7 +2784,7 @@ struct Raylib:
         thick: c_int,
         color: Color,
     ) raises:
-        """Draw a line defining thickness within an image"""
+        """Draw a line defining thickness within an image."""
         self.handle.get_function[NoneType]("ImageDrawLineEx")(
             dst, start, end, thick, color
         )
@@ -2792,7 +2792,7 @@ struct Raylib:
     def ImageDrawLineStrip(
         self, dst: UInt, points: UInt, point_count: c_int, color: Color
     ) raises:
-        """Draw a lines sequence within an image"""
+        """Draw a lines sequence within an image."""
         self.handle.get_function[NoneType]("ImageDrawLineStrip")(
             dst, points, point_count, color
         )
@@ -2800,7 +2800,7 @@ struct Raylib:
     def ImageDrawTriangle(
         self, dst: UInt, v1: Vector2, v2: Vector2, v3: Vector2, color: Color
     ) raises:
-        """Draw triangle within an image"""
+        """Draw triangle within an image."""
         self.handle.get_function[NoneType]("ImageDrawTriangle")(
             dst, v1, v2, v3, color
         )
@@ -2815,7 +2815,7 @@ struct Raylib:
         c2: Color,
         c3: Color,
     ) raises:
-        """Draw triangle with interpolated colors within an image"""
+        """Draw triangle with interpolated colors within an image."""
         self.handle.get_function[NoneType]("ImageDrawTriangleGradient")(
             dst, v1, v2, v3, c1, c2, c3
         )
@@ -2823,7 +2823,7 @@ struct Raylib:
     def ImageDrawTriangleLines(
         self, dst: UInt, v1: Vector2, v2: Vector2, v3: Vector2, color: Color
     ) raises:
-        """Draw triangle outline within an image"""
+        """Draw triangle outline within an image."""
         self.handle.get_function[NoneType]("ImageDrawTriangleLines")(
             dst, v1, v2, v3, color
         )
@@ -2831,7 +2831,7 @@ struct Raylib:
     def ImageDrawTriangleFan(
         self, dst: UInt, points: UInt, point_count: c_int, color: Color
     ) raises:
-        """Draw a triangle fan defined by points within an image (first vertex is the center)
+        """Draw a triangle fan defined by points within an image (first vertex is the center).
         """
         self.handle.get_function[NoneType]("ImageDrawTriangleFan")(
             dst, points, point_count, color
@@ -2840,7 +2840,7 @@ struct Raylib:
     def ImageDrawTriangleStrip(
         self, dst: UInt, points: UInt, point_count: c_int, color: Color
     ) raises:
-        """Draw a triangle strip defined by points within an image"""
+        """Draw a triangle strip defined by points within an image."""
         self.handle.get_function[NoneType]("ImageDrawTriangleStrip")(
             dst, points, point_count, color
         )
@@ -2854,7 +2854,7 @@ struct Raylib:
         height: c_int,
         color: Color,
     ) raises:
-        """Draw rectangle within an image"""
+        """Draw rectangle within an image."""
         self.handle.get_function[NoneType]("ImageDrawRectangle")(
             dst, pos_x, pos_y, width, height, color
         )
@@ -2862,7 +2862,7 @@ struct Raylib:
     def ImageDrawRectangleV(
         self, dst: UInt, position: Vector2, size: Vector2, color: Color
     ) raises:
-        """Draw rectangle within an image (Vector version)"""
+        """Draw rectangle within an image (Vector version)."""
         self.handle.get_function[NoneType]("ImageDrawRectangleV")(
             dst, position, size, color
         )
@@ -2870,7 +2870,7 @@ struct Raylib:
     def ImageDrawRectangleRec(
         self, dst: UInt, rec: Rectangle, color: Color
     ) raises:
-        """Draw rectangle within an image"""
+        """Draw rectangle within an image."""
         self.handle.get_function[NoneType]("ImageDrawRectangleRec")(
             dst, rec, color
         )
@@ -2883,7 +2883,7 @@ struct Raylib:
         rotation: Float32,
         color: Color,
     ) raises:
-        """Draw a color-filled rectangle with pro parameters within and image"""
+        """Draw a color-filled rectangle with pro parameters within and image."""
         self.handle.get_function[NoneType]("ImageDrawRectanglePro")(
             dst, rec, origin, rotation, color
         )
@@ -2897,7 +2897,7 @@ struct Raylib:
         height: c_int,
         color: Color,
     ) raises:
-        """Draw rectangle lines within an image"""
+        """Draw rectangle lines within an image."""
         self.handle.get_function[NoneType]("ImageDrawRectangleLines")(
             dst, pos_x, pos_y, width, height, color
         )
@@ -2905,7 +2905,7 @@ struct Raylib:
     def ImageDrawRectangleLinesEx(
         self, dst: UInt, rec: Rectangle, thick: c_int, color: Color
     ) raises:
-        """Draw rectangle lines within an image with line thickness"""
+        """Draw rectangle lines within an image with line thickness."""
         self.handle.get_function[NoneType]("ImageDrawRectangleLinesEx")(
             dst, rec, thick, color
         )
@@ -2919,7 +2919,7 @@ struct Raylib:
         col3: Color,
         col4: Color,
     ) raises:
-        """Draw rectangle with gradient colors within an image, counter-clockwise color order
+        """Draw rectangle with gradient colors within an image, counter-clockwise color order.
         """
         self.handle.get_function[NoneType]("ImageDrawRectangleGradientEx")(
             dst, rec, col1, col2, col3, col4
@@ -2933,7 +2933,7 @@ struct Raylib:
         radius: c_int,
         color: Color,
     ) raises:
-        """Draw a filled circle within an image"""
+        """Draw a filled circle within an image."""
         self.handle.get_function[NoneType]("ImageDrawCircle")(
             dst, center_x, center_y, radius, color
         )
@@ -2941,7 +2941,7 @@ struct Raylib:
     def ImageDrawCircleV(
         self, dst: UInt, center: Vector2, radius: c_int, color: Color
     ) raises:
-        """Draw a filled circle within an image (Vector version)"""
+        """Draw a filled circle within an image (Vector version)."""
         self.handle.get_function[NoneType]("ImageDrawCircleV")(
             dst, center, radius, color
         )
@@ -2954,7 +2954,7 @@ struct Raylib:
         radius: c_int,
         color: Color,
     ) raises:
-        """Draw circle outline within an image"""
+        """Draw circle outline within an image."""
         self.handle.get_function[NoneType]("ImageDrawCircleLines")(
             dst, center_x, center_y, radius, color
         )
@@ -2962,7 +2962,7 @@ struct Raylib:
     def ImageDrawCircleLinesV(
         self, dst: UInt, center: Vector2, radius: c_int, color: Color
     ) raises:
-        """Draw circle outline within an image (Vector version)"""
+        """Draw circle outline within an image (Vector version)."""
         self.handle.get_function[NoneType]("ImageDrawCircleLinesV")(
             dst, center, radius, color
         )
@@ -2975,7 +2975,7 @@ struct Raylib:
         inner: Color,
         outer: Color,
     ) raises:
-        """Draw a gradient-filled circle within an image"""
+        """Draw a gradient-filled circle within an image."""
         self.handle.get_function[NoneType]("ImageDrawCircleGradient")(
             dst, center, radius, inner, outer
         )
@@ -2983,7 +2983,7 @@ struct Raylib:
     def ImageDrawImage(
         self, dst: UInt, src: Image, pos_x: c_int, pos_y: c_int, tint: Color
     ) raises:
-        """Draw an image within an image"""
+        """Draw an image within an image."""
         self.handle.get_function[NoneType]("ImageDrawImage")(
             dst, src, pos_x, pos_y, tint
         )
@@ -2997,7 +2997,7 @@ struct Raylib:
         scale: Float32,
         tint: Color,
     ) raises:
-        """Draw an image with scaling and rotation within an image"""
+        """Draw an image with scaling and rotation within an image."""
         self.handle.get_function[NoneType]("ImageDrawImageEx")(
             dst, src, position, rotation, scale, tint
         )
@@ -3010,7 +3010,7 @@ struct Raylib:
         position: Vector2,
         tint: Color,
     ) raises:
-        """Draw a part of an image defined by a rectangle within an image"""
+        """Draw a part of an image defined by a rectangle within an image."""
         self.handle.get_function[NoneType]("ImageDrawImageRec")(
             dst, src, src_rec, position, tint
         )
@@ -3025,7 +3025,7 @@ struct Raylib:
         rotation: Float32,
         tint: Color,
     ) raises:
-        """Draw a part of an image defined by a rectangle into destination rectangle, with scaling and rotation, within an image
+        """Draw a part of an image defined by a rectangle into destination rectangle, with scaling and rotation, within an image.
         """
         self.handle.get_function[NoneType]("ImageDrawImagePro")(
             dst, src, src_rec, dst_rec, origin, rotation, tint
@@ -3040,7 +3040,7 @@ struct Raylib:
         font_size: c_int,
         color: Color,
     ) raises:
-        """Draw text (using default font) within an image (destination)"""
+        """Draw text (using default font) within an image (destination)."""
         self.handle.get_function[NoneType]("ImageDrawText")(
             dst, text, pos_x, pos_y, font_size, color
         )
@@ -3054,7 +3054,7 @@ struct Raylib:
         font_size: c_int,
         color: Color,
     ) raises:
-        """Draw text (using default font) within an image (destination)"""
+        """Draw text (using default font) within an image (destination)."""
         self.ImageDrawText(
             dst,
             UInt(Int(text.as_c_string_span().ptr())),
@@ -3074,7 +3074,7 @@ struct Raylib:
         spacing: Float32,
         tint: Color,
     ) raises:
-        """Draw text (custom sprite font) within an image (destination)"""
+        """Draw text (custom sprite font) within an image (destination)."""
         self.handle.get_function[NoneType]("ImageDrawTextEx")(
             dst, font, text, position, font_size, spacing, tint
         )
@@ -3089,7 +3089,7 @@ struct Raylib:
         spacing: Float32,
         tint: Color,
     ) raises:
-        """Draw text (custom sprite font) within an image (destination)"""
+        """Draw text (custom sprite font) within an image (destination)."""
         self.ImageDrawTextEx(
             dst,
             font,
@@ -3112,7 +3112,7 @@ struct Raylib:
         spacing: Float32,
         tint: Color,
     ) raises:
-        """Draw text using Font and pro parameters (rotation)"""
+        """Draw text using Font and pro parameters (rotation)."""
         self.handle.get_function[NoneType]("ImageDrawTextPro")(
             dst,
             font,
@@ -3137,7 +3137,7 @@ struct Raylib:
         spacing: Float32,
         tint: Color,
     ) raises:
-        """Draw text using Font and pro parameters (rotation)"""
+        """Draw text using Font and pro parameters (rotation)."""
         self.ImageDrawTextPro(
             dst,
             font,
@@ -3151,19 +3151,19 @@ struct Raylib:
         )
 
     def LoadTexture(self, file_name: UInt) raises -> Texture:
-        """Load texture from file into GPU memory (VRAM)"""
+        """Load texture from file into GPU memory (VRAM)."""
         return self.handle.get_function[Texture]("LoadTexture")(file_name)
 
     def LoadTexture(self, var file_name: String) raises -> Texture:
-        """Load texture from file into GPU memory (VRAM)"""
+        """Load texture from file into GPU memory (VRAM)."""
         return self.LoadTexture(UInt(Int(file_name.as_c_string_span().ptr())))
 
     def LoadTextureFromImage(self, image: Image) raises -> Texture:
-        """Load texture from image data"""
+        """Load texture from image data."""
         return self.handle.get_function[Texture]("LoadTextureFromImage")(image)
 
     def LoadTextureCubemap(self, image: Image, layout: c_int) raises -> Texture:
-        """Load cubemap from image, multiple image cubemap layouts supported"""
+        """Load cubemap from image, multiple image cubemap layouts supported."""
         return self.handle.get_function[Texture]("LoadTextureCubemap")(
             image, layout
         )
@@ -3171,7 +3171,7 @@ struct Raylib:
     def LoadRenderTexture(
         self, width: c_int, height: c_int
     ) raises -> RenderTexture:
-        """Load texture for rendering (framebuffer)"""
+        """Load texture for rendering (framebuffer)."""
         return self.handle.get_function[RenderTexture]("LoadRenderTexture")(
             width, height
         )
@@ -3179,57 +3179,57 @@ struct Raylib:
     def LoadRenderTextureEx(
         self, width: c_int, height: c_int, format: c_int
     ) raises -> RenderTexture:
-        """Load texture for rendering (framebuffer), with specific format"""
+        """Load texture for rendering (framebuffer), with specific format."""
         return self.handle.get_function[RenderTexture]("LoadRenderTextureEx")(
             width, height, format
         )
 
     def IsTextureValid(self, texture: Texture) raises -> Bool:
-        """Check if texture is valid (loaded in GPU)"""
+        """Check if texture is valid (loaded in GPU)."""
         return self.handle.get_function[Bool]("IsTextureValid")(texture)
 
     def UnloadTexture(self, texture: Texture) raises:
-        """Unload texture from GPU memory (VRAM)"""
+        """Unload texture from GPU memory (VRAM)."""
         self.handle.get_function[NoneType]("UnloadTexture")(texture)
 
     def IsRenderTextureValid(self, target: RenderTexture) raises -> Bool:
-        """Check if render texture is valid (loaded in GPU)"""
+        """Check if render texture is valid (loaded in GPU)."""
         return self.handle.get_function[Bool]("IsRenderTextureValid")(target)
 
     def UnloadRenderTexture(self, target: RenderTexture) raises:
-        """Unload render texture from GPU memory (VRAM)"""
+        """Unload render texture from GPU memory (VRAM)."""
         self.handle.get_function[NoneType]("UnloadRenderTexture")(target)
 
     def UpdateTexture(self, texture: Texture, pixels: UInt) raises:
-        """Update GPU texture with new data (pixels should be able to fill texture)
+        """Update GPU texture with new data (pixels should be able to fill texture).
         """
         self.handle.get_function[NoneType]("UpdateTexture")(texture, pixels)
 
     def UpdateTextureRec(
         self, texture: Texture, rec: Rectangle, pixels: UInt
     ) raises:
-        """Update GPU texture rectangle with new data (pixels and rec should fit in texture)
+        """Update GPU texture rectangle with new data (pixels and rec should fit in texture).
         """
         self.handle.get_function[NoneType]("UpdateTextureRec")(
             texture, rec, pixels
         )
 
     def GenTextureMipmaps(self, texture: UInt) raises:
-        """Generate GPU mipmaps for a texture"""
+        """Generate GPU mipmaps for a texture."""
         self.handle.get_function[NoneType]("GenTextureMipmaps")(texture)
 
     def SetTextureFilter(self, texture: Texture, filter: c_int) raises:
-        """Set texture scaling filter mode"""
+        """Set texture scaling filter mode."""
         self.handle.get_function[NoneType]("SetTextureFilter")(texture, filter)
 
     def SetTextureWrap(self, texture: Texture, wrap: c_int) raises:
-        """Set texture wrapping mode"""
+        """Set texture wrapping mode."""
         self.handle.get_function[NoneType]("SetTextureWrap")(texture, wrap)
 
     def DrawTexture(
         self, texture: Texture, pos_x: c_int, pos_y: c_int, tint: Color
     ) raises:
-        """Draw a Texture2D"""
+        """Draw a Texture2D."""
         self.handle.get_function[NoneType]("DrawTexture")(
             texture, pos_x, pos_y, tint
         )
@@ -3237,7 +3237,7 @@ struct Raylib:
     def DrawTextureV(
         self, texture: Texture, position: Vector2, tint: Color
     ) raises:
-        """Draw a Texture2D with position defined as Vector2"""
+        """Draw a Texture2D with position defined as Vector2."""
         self.handle.get_function[NoneType]("DrawTextureV")(
             texture, position, tint
         )
@@ -3250,7 +3250,7 @@ struct Raylib:
         scale: Float32,
         tint: Color,
     ) raises:
-        """Draw a Texture2D with rotation and scale"""
+        """Draw a Texture2D with rotation and scale."""
         self.handle.get_function[NoneType]("DrawTextureEx")(
             texture, position, rotation, scale, tint
         )
@@ -3258,7 +3258,7 @@ struct Raylib:
     def DrawTextureRec(
         self, texture: Texture, rec: Rectangle, position: Vector2, tint: Color
     ) raises:
-        """Draw a part of a texture defined by a rectangle"""
+        """Draw a part of a texture defined by a rectangle."""
         self.handle.get_function[NoneType]("DrawTextureRec")(
             texture, rec, position, tint
         )
@@ -3272,7 +3272,7 @@ struct Raylib:
         rotation: Float32,
         tint: Color,
     ) raises:
-        """Draw a part of a texture defined by a source rectangle to destination rectangle, with scaling and rotation
+        """Draw a part of a texture defined by a source rectangle to destination rectangle, with scaling and rotation.
         """
         self.handle.get_function[NoneType]("DrawTexturePro")(
             texture, srcrec, dstrec, origin, rotation, tint
@@ -3287,67 +3287,67 @@ struct Raylib:
         rotation: Float32,
         tint: Color,
     ) raises:
-        """Draw a texture (or part of it) that stretches or shrinks nicely"""
+        """Draw a texture (or part of it) that stretches or shrinks nicely."""
         self.handle.get_function[NoneType]("DrawTextureNPatch")(
             texture, n_patch_info, dstrec, origin, rotation, tint
         )
 
     def ColorIsEqual(self, col1: Color, col2: Color) raises -> Bool:
-        """Check if two colors are equal"""
+        """Check if two colors are equal."""
         return self.handle.get_function[Bool]("ColorIsEqual")(col1, col2)
 
     def Fade(self, color: Color, alpha: Float32) raises -> Color:
-        """Get color with alpha applied, alpha goes from 0.0f to 1.0f"""
+        """Get color with alpha applied, alpha goes from 0.0f to 1.0f."""
         return self.handle.get_function[Color]("Fade")(color, alpha)
 
     def ColorToInt(self, color: Color) raises -> c_int:
-        """Get hexadecimal value for a Color (0xRRGGBBAA)"""
+        """Get hexadecimal value for a Color (0xRRGGBBAA)."""
         return self.handle.get_function[c_int]("ColorToInt")(color)
 
     def ColorNormalize(self, color: Color) raises -> Vector4:
-        """Get Color normalized as float [0..1]"""
+        """Get Color normalized as float [0..1]."""
         return self.handle.get_function[Vector4]("ColorNormalize")(color)
 
     def ColorFromNormalized(self, normalized: Vector4) raises -> Color:
-        """Get Color from normalized values [0..1]"""
+        """Get Color from normalized values [0..1]."""
         return self.handle.get_function[Color]("ColorFromNormalized")(
             normalized
         )
 
     def ColorToHSV(self, color: Color) raises -> Vector3:
-        """Get HSV values for a Color, hue [0..360], saturation/value [0..1]"""
+        """Get HSV values for a Color, hue [0..360], saturation/value [0..1]."""
         return self.handle.get_function[Vector3]("ColorToHSV")(color)
 
     def ColorFromHSV(
         self, hue: Float32, saturation: Float32, value: Float32
     ) raises -> Color:
-        """Get a Color from HSV values, hue [0..360], saturation/value [0..1]"""
+        """Get a Color from HSV values, hue [0..360], saturation/value [0..1]."""
         return self.handle.get_function[Color]("ColorFromHSV")(
             hue, saturation, value
         )
 
     def ColorTint(self, color: Color, tint: Color) raises -> Color:
-        """Get color multiplied with another color"""
+        """Get color multiplied with another color."""
         return self.handle.get_function[Color]("ColorTint")(color, tint)
 
     def ColorBrightness(self, color: Color, factor: Float32) raises -> Color:
-        """Get color with brightness correction, brightness factor goes from -1.0f to 1.0f
+        """Get color with brightness correction, brightness factor goes from -1.0f to 1.0f.
         """
         return self.handle.get_function[Color]("ColorBrightness")(color, factor)
 
     def ColorContrast(self, color: Color, contrast: Float32) raises -> Color:
-        """Get color with contrast correction, contrast values between -1.0f and 1.0f
+        """Get color with contrast correction, contrast values between -1.0f and 1.0f.
         """
         return self.handle.get_function[Color]("ColorContrast")(color, contrast)
 
     def ColorAlpha(self, color: Color, alpha: Float32) raises -> Color:
-        """Get color with alpha applied, alpha goes from 0.0f to 1.0f"""
+        """Get color with alpha applied, alpha goes from 0.0f to 1.0f."""
         return self.handle.get_function[Color]("ColorAlpha")(color, alpha)
 
     def ColorAlphaBlend(
         self, dst: Color, src: Color, tint: Color
     ) raises -> Color:
-        """Get src alpha-blended into dst color with tint"""
+        """Get src alpha-blended into dst color with tint."""
         return self.handle.get_function[Color]("ColorAlphaBlend")(
             dst, src, tint
         )
@@ -3355,22 +3355,22 @@ struct Raylib:
     def ColorLerp(
         self, color1: Color, color2: Color, factor: Float32
     ) raises -> Color:
-        """Get color lerp interpolation between two colors, factor [0.0f..1.0f]
+        """Get color lerp interpolation between two colors, factor [0.0f..1.0f].
         """
         return self.handle.get_function[Color]("ColorLerp")(
             color1, color2, factor
         )
 
     def GetColor(self, hex_value: c_uint) raises -> Color:
-        """Get Color structure from hexadecimal value"""
+        """Get Color structure from hexadecimal value."""
         return self.handle.get_function[Color]("GetColor")(hex_value)
 
     def GetPixelColor(self, src_ptr: UInt, format: c_int) raises -> Color:
-        """Get Color from a source pixel pointer of certain format"""
+        """Get Color from a source pixel pointer of certain format."""
         return self.handle.get_function[Color]("GetPixelColor")(src_ptr, format)
 
     def SetPixelColor(self, dst_ptr: UInt, color: Color, format: c_int) raises:
-        """Set color formatted into destination pixel pointer"""
+        """Set color formatted into destination pixel pointer."""
         self.handle.get_function[NoneType]("SetPixelColor")(
             dst_ptr, color, format
         )
@@ -3378,21 +3378,21 @@ struct Raylib:
     def GetPixelDataSize(
         self, width: c_int, height: c_int, format: c_int
     ) raises -> c_int:
-        """Get pixel data size in bytes for certain format"""
+        """Get pixel data size in bytes for certain format."""
         return self.handle.get_function[c_int]("GetPixelDataSize")(
             width, height, format
         )
 
     def GetFontDefault(self) raises -> Font:
-        """Get the default Font"""
+        """Get the default Font."""
         return self.handle.get_function[Font]("GetFontDefault")()
 
     def LoadFont(self, file_name: UInt) raises -> Font:
-        """Load font from file into GPU memory (VRAM)"""
+        """Load font from file into GPU memory (VRAM)."""
         return self.handle.get_function[Font]("LoadFont")(file_name)
 
     def LoadFont(self, var file_name: String) raises -> Font:
-        """Load font from file into GPU memory (VRAM)"""
+        """Load font from file into GPU memory (VRAM)."""
         return self.LoadFont(UInt(Int(file_name.as_c_string_span().ptr())))
 
     def LoadFontEx(
@@ -3402,7 +3402,7 @@ struct Raylib:
         codepoints: UInt,
         codepoint_count: c_int,
     ) raises -> Font:
-        """Load font from file with defined codepoints and generation size, use NULL for codepoints and 0 for codepointCount to load the default character set, font size is provided in pixels height
+        """Load font from file with defined codepoints and generation size, use NULL for codepoints and 0 for codepointCount to load the default character set, font size is provided in pixels height.
         """
         return self.handle.get_function[Font]("LoadFontEx")(
             file_name, font_size, codepoints, codepoint_count
@@ -3415,7 +3415,7 @@ struct Raylib:
         codepoints: UInt,
         codepoint_count: c_int,
     ) raises -> Font:
-        """Load font from file with defined codepoints and generation size, use NULL for codepoints and 0 for codepointCount to load the default character set, font size is provided in pixels height
+        """Load font from file with defined codepoints and generation size, use NULL for codepoints and 0 for codepointCount to load the default character set, font size is provided in pixels height.
         """
         return self.LoadFontEx(
             UInt(Int(file_name.as_c_string_span().ptr())),
@@ -3427,7 +3427,7 @@ struct Raylib:
     def LoadFontFromImage(
         self, image: Image, key: Color, first_char: c_int
     ) raises -> Font:
-        """Load font from Image (XNA style)"""
+        """Load font from Image (XNA style)."""
         return self.handle.get_function[Font]("LoadFontFromImage")(
             image, key, first_char
         )
@@ -3441,7 +3441,7 @@ struct Raylib:
         codepoints: UInt,
         codepoint_count: c_int,
     ) raises -> Font:
-        """Load font from memory buffer, fileType refers to extension: i.e. '.ttf'
+        """Load font from memory buffer, fileType refers to extension: i.e. '.ttf'.
         """
         return self.handle.get_function[Font]("LoadFontFromMemory")(
             file_type,
@@ -3461,7 +3461,7 @@ struct Raylib:
         codepoints: UInt,
         codepoint_count: c_int,
     ) raises -> Font:
-        """Load font from memory buffer, fileType refers to extension: i.e. '.ttf'
+        """Load font from memory buffer, fileType refers to extension: i.e. '.ttf'.
         """
         return self.LoadFontFromMemory(
             UInt(Int(file_type.as_c_string_span().ptr())),
@@ -3473,7 +3473,7 @@ struct Raylib:
         )
 
     def IsFontValid(self, font: Font) raises -> Bool:
-        """Check if font is valid (font data loaded, WARNING: GPU texture not checked)
+        """Check if font is valid (font data loaded, WARNING: GPU texture not checked).
         """
         return self.handle.get_function[Bool]("IsFontValid")(font)
 
@@ -3487,7 +3487,7 @@ struct Raylib:
         type_: c_int,
         glyph_count: UInt,
     ) raises -> UInt:
-        """Load font data for further use"""
+        """Load font data for further use."""
         return self.handle.get_function[UInt]("LoadFontData")(
             file_data,
             data_size,
@@ -3507,23 +3507,23 @@ struct Raylib:
         padding: c_int,
         pack_method: c_int,
     ) raises -> Image:
-        """Generate image font atlas using chars info"""
+        """Generate image font atlas using chars info."""
         return self.handle.get_function[Image]("GenImageFontAtlas")(
             glyphs, glyph_recs, glyph_count, font_size, padding, pack_method
         )
 
     def UnloadFontData(self, glyphs: UInt, glyph_count: c_int) raises:
-        """Unload font chars info data (RAM)"""
+        """Unload font chars info data (RAM)."""
         self.handle.get_function[NoneType]("UnloadFontData")(
             glyphs, glyph_count
         )
 
     def UnloadFont(self, font: Font) raises:
-        """Unload font from GPU memory (VRAM)"""
+        """Unload font from GPU memory (VRAM)."""
         self.handle.get_function[NoneType]("UnloadFont")(font)
 
     def ExportFontAsCode(self, font: Font, file_name: UInt) raises -> Bool:
-        """Export font as code file, returns true on success"""
+        """Export font as code file, returns true on success."""
         return self.handle.get_function[Bool]("ExportFontAsCode")(
             font, file_name
         )
@@ -3531,13 +3531,13 @@ struct Raylib:
     def ExportFontAsCode(
         self, font: Font, var file_name: String
     ) raises -> Bool:
-        """Export font as code file, returns true on success"""
+        """Export font as code file, returns true on success."""
         return self.ExportFontAsCode(
             font, UInt(Int(file_name.as_c_string_span().ptr()))
         )
 
     def DrawFPS(self, pos_x: c_int, pos_y: c_int) raises:
-        """Draw current FPS"""
+        """Draw current FPS."""
         self.handle.get_function[NoneType]("DrawFPS")(pos_x, pos_y)
 
     def DrawText(
@@ -3548,7 +3548,7 @@ struct Raylib:
         font_size: c_int,
         color: Color,
     ) raises:
-        """Draw text (using default font)"""
+        """Draw text (using default font)."""
         self.handle.get_function[NoneType]("DrawText")(
             text, pos_x, pos_y, font_size, color
         )
@@ -3561,7 +3561,7 @@ struct Raylib:
         font_size: c_int,
         color: Color,
     ) raises:
-        """Draw text (using default font)"""
+        """Draw text (using default font)."""
         self.DrawText(
             UInt(Int(text.as_c_string_span().ptr())),
             pos_x,
@@ -3579,7 +3579,7 @@ struct Raylib:
         spacing: Float32,
         tint: Color,
     ) raises:
-        """Draw text using font and additional parameters"""
+        """Draw text using font and additional parameters."""
         self.handle.get_function[NoneType]("DrawTextEx")(
             font, text, position, font_size, spacing, tint
         )
@@ -3593,7 +3593,7 @@ struct Raylib:
         spacing: Float32,
         tint: Color,
     ) raises:
-        """Draw text using font and additional parameters"""
+        """Draw text using font and additional parameters."""
         self.DrawTextEx(
             font,
             UInt(Int(text.as_c_string_span().ptr())),
@@ -3614,7 +3614,7 @@ struct Raylib:
         spacing: Float32,
         tint: Color,
     ) raises:
-        """Draw text using Font and pro parameters (rotation)"""
+        """Draw text using Font and pro parameters (rotation)."""
         self.handle.get_function[NoneType]("DrawTextPro")(
             font, text, position, origin, rotation, font_size, spacing, tint
         )
@@ -3630,7 +3630,7 @@ struct Raylib:
         spacing: Float32,
         tint: Color,
     ) raises:
-        """Draw text using Font and pro parameters (rotation)"""
+        """Draw text using Font and pro parameters (rotation)."""
         self.DrawTextPro(
             font,
             UInt(Int(text.as_c_string_span().ptr())),
@@ -3650,7 +3650,7 @@ struct Raylib:
         font_size: Float32,
         tint: Color,
     ) raises:
-        """Draw one character (codepoint)"""
+        """Draw one character (codepoint)."""
         self.handle.get_function[NoneType]("DrawTextCodepoint")(
             font, codepoint, position, font_size, tint
         )
@@ -3665,7 +3665,7 @@ struct Raylib:
         spacing: Float32,
         tint: Color,
     ) raises:
-        """Draw multiple characters (codepoint)"""
+        """Draw multiple characters (codepoint)."""
         self.handle.get_function[NoneType]("DrawTextCodepoints")(
             font,
             codepoints,
@@ -3677,15 +3677,15 @@ struct Raylib:
         )
 
     def SetTextLineSpacing(self, spacing: c_int) raises:
-        """Set vertical line spacing when drawing with line-breaks"""
+        """Set vertical line spacing when drawing with line-breaks."""
         self.handle.get_function[NoneType]("SetTextLineSpacing")(spacing)
 
     def MeasureText(self, text: UInt, font_size: c_int) raises -> c_int:
-        """Measure string width for default font"""
+        """Measure string width for default font."""
         return self.handle.get_function[c_int]("MeasureText")(text, font_size)
 
     def MeasureText(self, var text: String, font_size: c_int) raises -> c_int:
-        """Measure string width for default font"""
+        """Measure string width for default font."""
         return self.MeasureText(
             UInt(Int(text.as_c_string_span().ptr())), font_size
         )
@@ -3693,7 +3693,7 @@ struct Raylib:
     def MeasureTextEx(
         self, font: Font, text: UInt, font_size: Float32, spacing: Float32
     ) raises -> Vector2:
-        """Measure string size for Font"""
+        """Measure string size for Font."""
         return self.handle.get_function[Vector2]("MeasureTextEx")(
             font, text, font_size, spacing
         )
@@ -3701,7 +3701,7 @@ struct Raylib:
     def MeasureTextEx(
         self, font: Font, var text: String, font_size: Float32, spacing: Float32
     ) raises -> Vector2:
-        """Measure string size for Font"""
+        """Measure string size for Font."""
         return self.MeasureTextEx(
             font, UInt(Int(text.as_c_string_span().ptr())), font_size, spacing
         )
@@ -3714,18 +3714,18 @@ struct Raylib:
         font_size: Float32,
         spacing: Float32,
     ) raises -> Vector2:
-        """Measure string size for an existing array of codepoints for Font"""
+        """Measure string size for an existing array of codepoints for Font."""
         return self.handle.get_function[Vector2]("MeasureTextCodepoints")(
             font, codepoints, length, font_size, spacing
         )
 
     def GetGlyphIndex(self, font: Font, codepoint: c_int) raises -> c_int:
-        """Get glyph index position in font for a codepoint (unicode character), fallback to '?' if not found
+        """Get glyph index position in font for a codepoint (unicode character), fallback to '?' if not found.
         """
         return self.handle.get_function[c_int]("GetGlyphIndex")(font, codepoint)
 
     def GetGlyphInfo(self, font: Font, codepoint: c_int) raises -> GlyphInfo:
-        """Get glyph font info data for a codepoint (unicode character), fallback to '?' if not found
+        """Get glyph font info data for a codepoint (unicode character), fallback to '?' if not found.
         """
         return self.handle.get_function[GlyphInfo]("GetGlyphInfo")(
             font, codepoint
@@ -3734,46 +3734,46 @@ struct Raylib:
     def GetGlyphAtlasRec(
         self, font: Font, codepoint: c_int
     ) raises -> Rectangle:
-        """Get glyph rectangle in font atlas for a codepoint (unicode character), fallback to '?' if not found
+        """Get glyph rectangle in font atlas for a codepoint (unicode character), fallback to '?' if not found.
         """
         return self.handle.get_function[Rectangle]("GetGlyphAtlasRec")(
             font, codepoint
         )
 
     def LoadUTF8(self, codepoints: UInt, length: c_int) raises -> UInt:
-        """Load UTF-8 text encoded from codepoints array"""
+        """Load UTF-8 text encoded from codepoints array."""
         return self.handle.get_function[UInt]("LoadUTF8")(codepoints, length)
 
     def UnloadUTF8(self, text: UInt) raises:
-        """Unload UTF-8 text encoded from codepoints array"""
+        """Unload UTF-8 text encoded from codepoints array."""
         self.handle.get_function[NoneType]("UnloadUTF8")(text)
 
     def LoadCodepoints(self, text: UInt, count: UInt) raises -> UInt:
-        """Load all codepoints from a UTF-8 text string, codepoints count returned by parameter
+        """Load all codepoints from a UTF-8 text string, codepoints count returned by parameter.
         """
         return self.handle.get_function[UInt]("LoadCodepoints")(text, count)
 
     def LoadCodepoints(self, var text: String, count: UInt) raises -> UInt:
-        """Load all codepoints from a UTF-8 text string, codepoints count returned by parameter
+        """Load all codepoints from a UTF-8 text string, codepoints count returned by parameter.
         """
         return self.LoadCodepoints(
             UInt(Int(text.as_c_string_span().ptr())), count
         )
 
     def UnloadCodepoints(self, codepoints: UInt) raises:
-        """Unload codepoints data from memory"""
+        """Unload codepoints data from memory."""
         self.handle.get_function[NoneType]("UnloadCodepoints")(codepoints)
 
     def GetCodepointCount(self, text: UInt) raises -> c_int:
-        """Get total number of codepoints in a UTF-8 encoded string"""
+        """Get total number of codepoints in a UTF-8 encoded string."""
         return self.handle.get_function[c_int]("GetCodepointCount")(text)
 
     def GetCodepointCount(self, var text: String) raises -> c_int:
-        """Get total number of codepoints in a UTF-8 encoded string"""
+        """Get total number of codepoints in a UTF-8 encoded string."""
         return self.GetCodepointCount(UInt(Int(text.as_c_string_span().ptr())))
 
     def GetCodepoint(self, text: UInt, codepoint_size: UInt) raises -> c_int:
-        """Get next codepoint in a UTF-8 encoded string, 0x3f('?') is returned on failure
+        """Get next codepoint in a UTF-8 encoded string, 0x3f('?') is returned on failure.
         """
         return self.handle.get_function[c_int]("GetCodepoint")(
             text, codepoint_size
@@ -3782,7 +3782,7 @@ struct Raylib:
     def GetCodepoint(
         self, var text: String, codepoint_size: UInt
     ) raises -> c_int:
-        """Get next codepoint in a UTF-8 encoded string, 0x3f('?') is returned on failure
+        """Get next codepoint in a UTF-8 encoded string, 0x3f('?') is returned on failure.
         """
         return self.GetCodepoint(
             UInt(Int(text.as_c_string_span().ptr())), codepoint_size
@@ -3791,7 +3791,7 @@ struct Raylib:
     def GetCodepointNext(
         self, text: UInt, codepoint_size: UInt
     ) raises -> c_int:
-        """Get next codepoint in a UTF-8 encoded string, 0x3f('?') is returned on failure
+        """Get next codepoint in a UTF-8 encoded string, 0x3f('?') is returned on failure.
         """
         return self.handle.get_function[c_int]("GetCodepointNext")(
             text, codepoint_size
@@ -3800,7 +3800,7 @@ struct Raylib:
     def GetCodepointNext(
         self, var text: String, codepoint_size: UInt
     ) raises -> c_int:
-        """Get next codepoint in a UTF-8 encoded string, 0x3f('?') is returned on failure
+        """Get next codepoint in a UTF-8 encoded string, 0x3f('?') is returned on failure.
         """
         return self.GetCodepointNext(
             UInt(Int(text.as_c_string_span().ptr())), codepoint_size
@@ -3809,7 +3809,7 @@ struct Raylib:
     def GetCodepointPrevious(
         self, text: UInt, codepoint_size: UInt
     ) raises -> c_int:
-        """Get previous codepoint in a UTF-8 encoded string, 0x3f('?') is returned on failure
+        """Get previous codepoint in a UTF-8 encoded string, 0x3f('?') is returned on failure.
         """
         return self.handle.get_function[c_int]("GetCodepointPrevious")(
             text, codepoint_size
@@ -3818,64 +3818,64 @@ struct Raylib:
     def GetCodepointPrevious(
         self, var text: String, codepoint_size: UInt
     ) raises -> c_int:
-        """Get previous codepoint in a UTF-8 encoded string, 0x3f('?') is returned on failure
+        """Get previous codepoint in a UTF-8 encoded string, 0x3f('?') is returned on failure.
         """
         return self.GetCodepointPrevious(
             UInt(Int(text.as_c_string_span().ptr())), codepoint_size
         )
 
     def CodepointToUTF8(self, codepoint: c_int, utf8_size: UInt) raises -> UInt:
-        """Encode one codepoint into UTF-8 byte array (array length returned as parameter)
+        """Encode one codepoint into UTF-8 byte array (array length returned as parameter).
         """
         return self.handle.get_function[UInt]("CodepointToUTF8")(
             codepoint, utf8_size
         )
 
     def LoadTextLines(self, text: UInt, count: UInt) raises -> UInt:
-        """Load text as separate lines ('\n')"""
+        """Load text as separate lines ('\n')."""
         return self.handle.get_function[UInt]("LoadTextLines")(text, count)
 
     def LoadTextLines(self, var text: String, count: UInt) raises -> UInt:
-        """Load text as separate lines ('\n')"""
+        """Load text as separate lines ('\n')."""
         return self.LoadTextLines(
             UInt(Int(text.as_c_string_span().ptr())), count
         )
 
     def UnloadTextLines(self, text: UInt, line_count: c_int) raises:
-        """Unload text lines"""
+        """Unload text lines."""
         self.handle.get_function[NoneType]("UnloadTextLines")(text, line_count)
 
     def TextCopy(self, dst: UInt, src: UInt) raises -> c_int:
-        """Copy one string to another, returns bytes copied"""
+        """Copy one string to another, returns bytes copied."""
         return self.handle.get_function[c_int]("TextCopy")(dst, src)
 
     def TextCopy(self, dst: UInt, var src: String) raises -> c_int:
-        """Copy one string to another, returns bytes copied"""
+        """Copy one string to another, returns bytes copied."""
         return self.TextCopy(dst, UInt(Int(src.as_c_string_span().ptr())))
 
     def TextIsEqual(self, text1: UInt, text2: UInt) raises -> Bool:
-        """Check if two text strings are equal"""
+        """Check if two text strings are equal."""
         return self.handle.get_function[Bool]("TextIsEqual")(text1, text2)
 
     def TextIsEqual(self, var text1: String, var text2: String) raises -> Bool:
-        """Check if two text strings are equal"""
+        """Check if two text strings are equal."""
         return self.TextIsEqual(
             UInt(Int(text1.as_c_string_span().ptr())),
             UInt(Int(text2.as_c_string_span().ptr())),
         )
 
     def TextLength(self, text: UInt) raises -> c_uint:
-        """Get text length, checks for '\0' ending"""
+        """Get text length, checks for '\0' ending."""
         return self.handle.get_function[c_uint]("TextLength")(text)
 
     def TextLength(self, var text: String) raises -> c_uint:
-        """Get text length, checks for '\0' ending"""
+        """Get text length, checks for '\0' ending."""
         return self.TextLength(UInt(Int(text.as_c_string_span().ptr())))
 
     def TextFormat[
         *Args: RegisterPassable
     ](self, text: UInt, *args: *Args) raises -> UInt:
-        """Text formatting with variables (sprintf() style)"""
+        """Text formatting with variables (sprintf() style)."""
         var buffer = _format(text, *args)
         var format_string = String("%s")
         return self.handle.get_function[UInt]("TextFormat")(
@@ -3885,7 +3885,7 @@ struct Raylib:
     def TextFormat[
         *Args: RegisterPassable
     ](self, var text: String, *args: *Args) raises -> String:
-        """Text formatting with variables (sprintf() style)"""
+        """Text formatting with variables (sprintf() style)."""
         return _copy_c_string(
             self.TextFormat(UInt(Int(text.as_c_string_span().ptr())), *args)
         )
@@ -3893,7 +3893,7 @@ struct Raylib:
     def TextSubtext(
         self, text: UInt, position: c_int, length: c_int
     ) raises -> UInt:
-        """Get a piece of a text string"""
+        """Get a piece of a text string."""
         return self.handle.get_function[UInt]("TextSubtext")(
             text, position, length
         )
@@ -3901,7 +3901,7 @@ struct Raylib:
     def TextSubtext(
         self, var text: String, position: c_int, length: c_int
     ) raises -> String:
-        """Get a piece of a text string"""
+        """Get a piece of a text string."""
         return _copy_c_string(
             self.TextSubtext(
                 UInt(Int(text.as_c_string_span().ptr())), position, length
@@ -3909,17 +3909,17 @@ struct Raylib:
         )
 
     def TextRemoveSpaces(self, text: UInt) raises -> UInt:
-        """Remove text spaces, concat words"""
+        """Remove text spaces, concat words."""
         return self.handle.get_function[UInt]("TextRemoveSpaces")(text)
 
     def TextRemoveSpaces(self, var text: String) raises -> String:
-        """Remove text spaces, concat words"""
+        """Remove text spaces, concat words."""
         return _copy_c_string(
             self.TextRemoveSpaces(UInt(Int(text.as_c_string_span().ptr())))
         )
 
     def GetTextBetween(self, text: UInt, begin: UInt, end: UInt) raises -> UInt:
-        """Get text between two strings"""
+        """Get text between two strings."""
         return self.handle.get_function[UInt]("GetTextBetween")(
             text, begin, end
         )
@@ -3927,7 +3927,7 @@ struct Raylib:
     def GetTextBetween(
         self, var text: String, var begin: String, var end: String
     ) raises -> UInt:
-        """Get text between two strings"""
+        """Get text between two strings."""
         return self.GetTextBetween(
             UInt(Int(text.as_c_string_span().ptr())),
             UInt(Int(begin.as_c_string_span().ptr())),
@@ -3937,7 +3937,7 @@ struct Raylib:
     def TextReplace(
         self, text: UInt, search: UInt, replacement: UInt
     ) raises -> UInt:
-        """Replace text string with new string"""
+        """Replace text string with new string."""
         return self.handle.get_function[UInt]("TextReplace")(
             text, search, replacement
         )
@@ -3945,7 +3945,7 @@ struct Raylib:
     def TextReplace(
         self, var text: String, var search: String, var replacement: String
     ) raises -> UInt:
-        """Replace text string with new string"""
+        """Replace text string with new string."""
         return self.TextReplace(
             UInt(Int(text.as_c_string_span().ptr())),
             UInt(Int(search.as_c_string_span().ptr())),
@@ -3955,7 +3955,7 @@ struct Raylib:
     def TextReplaceAlloc(
         self, text: UInt, search: UInt, replacement: UInt
     ) raises -> UInt:
-        """Replace text string with new string, memory must be MemFree()"""
+        """Replace text string with new string, memory must be MemFree()."""
         return self.handle.get_function[UInt]("TextReplaceAlloc")(
             text, search, replacement
         )
@@ -3963,7 +3963,7 @@ struct Raylib:
     def TextReplaceAlloc(
         self, var text: String, var search: String, var replacement: String
     ) raises -> UInt:
-        """Replace text string with new string, memory must be MemFree()"""
+        """Replace text string with new string, memory must be MemFree()."""
         return self.TextReplaceAlloc(
             UInt(Int(text.as_c_string_span().ptr())),
             UInt(Int(search.as_c_string_span().ptr())),
@@ -3973,7 +3973,7 @@ struct Raylib:
     def TextReplaceBetween(
         self, text: UInt, begin: UInt, end: UInt, replacement: UInt
     ) raises -> UInt:
-        """Replace text between two specific strings"""
+        """Replace text between two specific strings."""
         return self.handle.get_function[UInt]("TextReplaceBetween")(
             text, begin, end, replacement
         )
@@ -3985,7 +3985,7 @@ struct Raylib:
         var end: String,
         var replacement: String,
     ) raises -> UInt:
-        """Replace text between two specific strings"""
+        """Replace text between two specific strings."""
         return self.TextReplaceBetween(
             UInt(Int(text.as_c_string_span().ptr())),
             UInt(Int(begin.as_c_string_span().ptr())),
@@ -3996,7 +3996,7 @@ struct Raylib:
     def TextReplaceBetweenAlloc(
         self, text: UInt, begin: UInt, end: UInt, replacement: UInt
     ) raises -> UInt:
-        """Replace text between two specific strings, memory must be MemFree()
+        """Replace text between two specific strings, memory must be MemFree().
         """
         return self.handle.get_function[UInt]("TextReplaceBetweenAlloc")(
             text, begin, end, replacement
@@ -4009,7 +4009,7 @@ struct Raylib:
         var end: String,
         var replacement: String,
     ) raises -> UInt:
-        """Replace text between two specific strings, memory must be MemFree()
+        """Replace text between two specific strings, memory must be MemFree().
         """
         return self.TextReplaceBetweenAlloc(
             UInt(Int(text.as_c_string_span().ptr())),
@@ -4021,7 +4021,7 @@ struct Raylib:
     def TextInsert(
         self, text: UInt, insert: UInt, position: c_int
     ) raises -> UInt:
-        """Insert text in a defined byte position"""
+        """Insert text in a defined byte position."""
         return self.handle.get_function[UInt]("TextInsert")(
             text, insert, position
         )
@@ -4029,7 +4029,7 @@ struct Raylib:
     def TextInsert(
         self, var text: String, var insert: String, position: c_int
     ) raises -> UInt:
-        """Insert text in a defined byte position"""
+        """Insert text in a defined byte position."""
         return self.TextInsert(
             UInt(Int(text.as_c_string_span().ptr())),
             UInt(Int(insert.as_c_string_span().ptr())),
@@ -4039,7 +4039,7 @@ struct Raylib:
     def TextInsertAlloc(
         self, text: UInt, insert: UInt, position: c_int
     ) raises -> UInt:
-        """Insert text in a defined byte position, memory must be MemFree()"""
+        """Insert text in a defined byte position, memory must be MemFree()."""
         return self.handle.get_function[UInt]("TextInsertAlloc")(
             text, insert, position
         )
@@ -4047,7 +4047,7 @@ struct Raylib:
     def TextInsertAlloc(
         self, var text: String, var insert: String, position: c_int
     ) raises -> UInt:
-        """Insert text in a defined byte position, memory must be MemFree()"""
+        """Insert text in a defined byte position, memory must be MemFree()."""
         return self.TextInsertAlloc(
             UInt(Int(text.as_c_string_span().ptr())),
             UInt(Int(insert.as_c_string_span().ptr())),
@@ -4057,7 +4057,7 @@ struct Raylib:
     def TextJoin(
         self, text_list: UInt, count: c_int, delimiter: UInt
     ) raises -> UInt:
-        """Join text strings with delimiter"""
+        """Join text strings with delimiter."""
         return self.handle.get_function[UInt]("TextJoin")(
             text_list, count, delimiter
         )
@@ -4065,7 +4065,7 @@ struct Raylib:
     def TextJoin(
         self, text_list: UInt, count: c_int, var delimiter: String
     ) raises -> UInt:
-        """Join text strings with delimiter"""
+        """Join text strings with delimiter."""
         return self.TextJoin(
             text_list, count, UInt(Int(delimiter.as_c_string_span().ptr()))
         )
@@ -4073,7 +4073,7 @@ struct Raylib:
     def TextSplit(
         self, text: UInt, delimiter: c_char, count: UInt
     ) raises -> UInt:
-        """Split text into multiple strings, using MAX_TEXTSPLIT_COUNT static strings
+        """Split text into multiple strings, using MAX_TEXTSPLIT_COUNT static strings.
         """
         return self.handle.get_function[UInt]("TextSplit")(
             text, delimiter, count
@@ -4082,101 +4082,101 @@ struct Raylib:
     def TextSplit(
         self, var text: String, delimiter: c_char, count: UInt
     ) raises -> UInt:
-        """Split text into multiple strings, using MAX_TEXTSPLIT_COUNT static strings
+        """Split text into multiple strings, using MAX_TEXTSPLIT_COUNT static strings.
         """
         return self.TextSplit(
             UInt(Int(text.as_c_string_span().ptr())), delimiter, count
         )
 
     def TextAppend(self, text: UInt, append: UInt, position: UInt) raises:
-        """Append text at specific position and move cursor"""
+        """Append text at specific position and move cursor."""
         self.handle.get_function[NoneType]("TextAppend")(text, append, position)
 
     def TextAppend(self, text: UInt, var append: String, position: UInt) raises:
-        """Append text at specific position and move cursor"""
+        """Append text at specific position and move cursor."""
         self.TextAppend(
             text, UInt(Int(append.as_c_string_span().ptr())), position
         )
 
     def TextFindIndex(self, text: UInt, search: UInt) raises -> c_int:
-        """Find first text occurrence within a string, -1 if not found"""
+        """Find first text occurrence within a string, -1 if not found."""
         return self.handle.get_function[c_int]("TextFindIndex")(text, search)
 
     def TextFindIndex(
         self, var text: String, var search: String
     ) raises -> c_int:
-        """Find first text occurrence within a string, -1 if not found"""
+        """Find first text occurrence within a string, -1 if not found."""
         return self.TextFindIndex(
             UInt(Int(text.as_c_string_span().ptr())),
             UInt(Int(search.as_c_string_span().ptr())),
         )
 
     def TextToUpper(self, text: UInt) raises -> UInt:
-        """Get upper case version of provided string"""
+        """Get upper case version of provided string."""
         return self.handle.get_function[UInt]("TextToUpper")(text)
 
     def TextToUpper(self, var text: String) raises -> UInt:
-        """Get upper case version of provided string"""
+        """Get upper case version of provided string."""
         return self.TextToUpper(UInt(Int(text.as_c_string_span().ptr())))
 
     def TextToLower(self, text: UInt) raises -> UInt:
-        """Get lower case version of provided string"""
+        """Get lower case version of provided string."""
         return self.handle.get_function[UInt]("TextToLower")(text)
 
     def TextToLower(self, var text: String) raises -> UInt:
-        """Get lower case version of provided string"""
+        """Get lower case version of provided string."""
         return self.TextToLower(UInt(Int(text.as_c_string_span().ptr())))
 
     def TextToPascal(self, text: UInt) raises -> UInt:
-        """Get Pascal case notation version of provided string"""
+        """Get Pascal case notation version of provided string."""
         return self.handle.get_function[UInt]("TextToPascal")(text)
 
     def TextToPascal(self, var text: String) raises -> UInt:
-        """Get Pascal case notation version of provided string"""
+        """Get Pascal case notation version of provided string."""
         return self.TextToPascal(UInt(Int(text.as_c_string_span().ptr())))
 
     def TextToSnake(self, text: UInt) raises -> UInt:
-        """Get Snake case notation version of provided string"""
+        """Get Snake case notation version of provided string."""
         return self.handle.get_function[UInt]("TextToSnake")(text)
 
     def TextToSnake(self, var text: String) raises -> UInt:
-        """Get Snake case notation version of provided string"""
+        """Get Snake case notation version of provided string."""
         return self.TextToSnake(UInt(Int(text.as_c_string_span().ptr())))
 
     def TextToCamel(self, text: UInt) raises -> UInt:
-        """Get Camel case notation version of provided string"""
+        """Get Camel case notation version of provided string."""
         return self.handle.get_function[UInt]("TextToCamel")(text)
 
     def TextToCamel(self, var text: String) raises -> UInt:
-        """Get Camel case notation version of provided string"""
+        """Get Camel case notation version of provided string."""
         return self.TextToCamel(UInt(Int(text.as_c_string_span().ptr())))
 
     def TextToInteger(self, text: UInt) raises -> c_int:
-        """Get integer value from text"""
+        """Get integer value from text."""
         return self.handle.get_function[c_int]("TextToInteger")(text)
 
     def TextToInteger(self, var text: String) raises -> c_int:
-        """Get integer value from text"""
+        """Get integer value from text."""
         return self.TextToInteger(UInt(Int(text.as_c_string_span().ptr())))
 
     def TextToFloat(self, text: UInt) raises -> Float32:
-        """Get float value from text"""
+        """Get float value from text."""
         return self.handle.get_function[Float32]("TextToFloat")(text)
 
     def TextToFloat(self, var text: String) raises -> Float32:
-        """Get float value from text"""
+        """Get float value from text."""
         return self.TextToFloat(UInt(Int(text.as_c_string_span().ptr())))
 
     def DrawLine3D(
         self, start_pos: Vector3, end_pos: Vector3, color: Color
     ) raises:
-        """Draw a line in 3D world space"""
+        """Draw a line in 3D world space."""
         self.handle.get_function[NoneType]("DrawLine3D")(
             start_pos, end_pos, color
         )
 
     def DrawPoint3D(self, position: Vector3, color: Color) raises:
-        """Draw a point in 3D space, actually a small line"""
+        """Draw a point in 3D space, actually a small line."""
         self.handle.get_function[NoneType]("DrawPoint3D")(position, color)
 
     def DrawCircle3D(
@@ -4187,7 +4187,7 @@ struct Raylib:
         rotation_angle: Float32,
         color: Color,
     ) raises:
-        """Draw a circle in 3D world space"""
+        """Draw a circle in 3D world space."""
         self.handle.get_function[NoneType]("DrawCircle3D")(
             center, radius, rotation_axis, rotation_angle, color
         )
@@ -4195,13 +4195,13 @@ struct Raylib:
     def DrawTriangle3D(
         self, v1: Vector3, v2: Vector3, v3: Vector3, color: Color
     ) raises:
-        """Draw a color-filled triangle, counter-clockwise vertex order"""
+        """Draw a color-filled triangle, counter-clockwise vertex order."""
         self.handle.get_function[NoneType]("DrawTriangle3D")(v1, v2, v3, color)
 
     def DrawTriangleStrip3D(
         self, points: UInt, point_count: c_int, color: Color
     ) raises:
-        """Draw a triangle strip defined by points"""
+        """Draw a triangle strip defined by points."""
         self.handle.get_function[NoneType]("DrawTriangleStrip3D")(
             points, point_count, color
         )
@@ -4214,13 +4214,13 @@ struct Raylib:
         length: Float32,
         color: Color,
     ) raises:
-        """Draw cube"""
+        """Draw cube."""
         self.handle.get_function[NoneType]("DrawCube")(
             position, width, height, length, color
         )
 
     def DrawCubeV(self, position: Vector3, size: Vector3, color: Color) raises:
-        """Draw cube (Vector version)"""
+        """Draw cube (Vector version)."""
         self.handle.get_function[NoneType]("DrawCubeV")(position, size, color)
 
     def DrawCubeWires(
@@ -4231,7 +4231,7 @@ struct Raylib:
         length: Float32,
         color: Color,
     ) raises:
-        """Draw cube wires"""
+        """Draw cube wires."""
         self.handle.get_function[NoneType]("DrawCubeWires")(
             position, width, height, length, color
         )
@@ -4239,7 +4239,7 @@ struct Raylib:
     def DrawCubeWiresV(
         self, position: Vector3, size: Vector3, color: Color
     ) raises:
-        """Draw cube wires (Vector version)"""
+        """Draw cube wires (Vector version)."""
         self.handle.get_function[NoneType]("DrawCubeWiresV")(
             position, size, color
         )
@@ -4247,7 +4247,7 @@ struct Raylib:
     def DrawSphere(
         self, center_pos: Vector3, radius: Float32, color: Color
     ) raises:
-        """Draw sphere"""
+        """Draw sphere."""
         self.handle.get_function[NoneType]("DrawSphere")(
             center_pos, radius, color
         )
@@ -4260,7 +4260,7 @@ struct Raylib:
         slices: c_int,
         color: Color,
     ) raises:
-        """Draw sphere with defined rings and slices"""
+        """Draw sphere with defined rings and slices."""
         self.handle.get_function[NoneType]("DrawSphereEx")(
             center_pos, radius, rings, slices, color
         )
@@ -4273,7 +4273,7 @@ struct Raylib:
         slices: c_int,
         color: Color,
     ) raises:
-        """Draw sphere wires"""
+        """Draw sphere wires."""
         self.handle.get_function[NoneType]("DrawSphereWires")(
             center_pos, radius, rings, slices, color
         )
@@ -4287,7 +4287,7 @@ struct Raylib:
         sides: c_int,
         color: Color,
     ) raises:
-        """Draw a cylinder/cone"""
+        """Draw a cylinder/cone."""
         self.handle.get_function[NoneType]("DrawCylinder")(
             position, radius_top, radius_bottom, height, sides, color
         )
@@ -4301,7 +4301,7 @@ struct Raylib:
         sides: c_int,
         color: Color,
     ) raises:
-        """Draw a cylinder with base at startPos and top at endPos"""
+        """Draw a cylinder with base at startPos and top at endPos."""
         self.handle.get_function[NoneType]("DrawCylinderEx")(
             start_pos, end_pos, start_radius, end_radius, sides, color
         )
@@ -4315,7 +4315,7 @@ struct Raylib:
         sides: c_int,
         color: Color,
     ) raises:
-        """Draw a cylinder/cone wires"""
+        """Draw a cylinder/cone wires."""
         self.handle.get_function[NoneType]("DrawCylinderWires")(
             position, radius_top, radius_bottom, height, sides, color
         )
@@ -4329,7 +4329,7 @@ struct Raylib:
         sides: c_int,
         color: Color,
     ) raises:
-        """Draw a cylinder wires with base at startPos and top at endPos"""
+        """Draw a cylinder wires with base at startPos and top at endPos."""
         self.handle.get_function[NoneType]("DrawCylinderWiresEx")(
             start_pos, end_pos, start_radius, end_radius, sides, color
         )
@@ -4343,7 +4343,7 @@ struct Raylib:
         slices: c_int,
         color: Color,
     ) raises:
-        """Draw a capsule with the center of its sphere caps at startPos and endPos
+        """Draw a capsule with the center of its sphere caps at startPos and endPos.
         """
         self.handle.get_function[NoneType]("DrawCapsule")(
             start_pos, end_pos, radius, rings, slices, color
@@ -4358,7 +4358,7 @@ struct Raylib:
         slices: c_int,
         color: Color,
     ) raises:
-        """Draw capsule wireframe with the center of its sphere caps at startPos and endPos
+        """Draw capsule wireframe with the center of its sphere caps at startPos and endPos.
         """
         self.handle.get_function[NoneType]("DrawCapsuleWires")(
             start_pos, end_pos, radius, rings, slices, color
@@ -4367,39 +4367,39 @@ struct Raylib:
     def DrawPlane(
         self, center_pos: Vector3, size: Vector2, color: Color
     ) raises:
-        """Draw a plane XZ"""
+        """Draw a plane XZ."""
         self.handle.get_function[NoneType]("DrawPlane")(center_pos, size, color)
 
     def DrawRay(self, ray: Ray, color: Color) raises:
-        """Draw a ray line"""
+        """Draw a ray line."""
         self.handle.get_function[NoneType]("DrawRay")(ray, color)
 
     def DrawGrid(self, slices: c_int, spacing: Float32) raises:
-        """Draw a grid (centered at (0, 0, 0))"""
+        """Draw a grid (centered at (0, 0, 0))."""
         self.handle.get_function[NoneType]("DrawGrid")(slices, spacing)
 
     def LoadModel(self, file_name: UInt) raises -> Model:
-        """Load model from files (meshes and materials)"""
+        """Load model from files (meshes and materials)."""
         return self.handle.get_function[Model]("LoadModel")(file_name)
 
     def LoadModel(self, var file_name: String) raises -> Model:
-        """Load model from files (meshes and materials)"""
+        """Load model from files (meshes and materials)."""
         return self.LoadModel(UInt(Int(file_name.as_c_string_span().ptr())))
 
     def LoadModelFromMesh(self, var mesh: Mesh) raises -> Model:
-        """Load model from generated mesh (default material)"""
+        """Load model from generated mesh (default material)."""
         return mesh^.into_model(self.handle)
 
     def IsModelValid(self, model: Model) raises -> Bool:
-        """Check if model is valid (loaded in GPU, VAO/VBOs)"""
+        """Check if model is valid (loaded in GPU, VAO/VBOs)."""
         return self.handle.get_function[Bool]("IsModelValid")(model)
 
     def UnloadModel(self, var model: Model):
-        """Unload model (including meshes) from memory (RAM and/or VRAM)"""
+        """Unload model (including meshes) from memory (RAM and/or VRAM)."""
         model^.unload(self.handle)
 
     def GetModelBoundingBox(self, model: Model) raises -> BoundingBox:
-        """Compute model bounding box limits (considers all meshes)"""
+        """Compute model bounding box limits (considers all meshes)."""
         return self.handle.get_function[BoundingBox]("GetModelBoundingBox")(
             model
         )
@@ -4407,7 +4407,7 @@ struct Raylib:
     def DrawModel(
         self, model: Model, position: Vector3, scale: Float32, tint: Color
     ) raises:
-        """Draw a model (with texture if set)"""
+        """Draw a model (with texture if set)."""
         self.handle.get_function[NoneType]("DrawModel")(
             model, position, scale, tint
         )
@@ -4421,7 +4421,7 @@ struct Raylib:
         scale: Vector3,
         tint: Color,
     ) raises:
-        """Draw a model with custom transform"""
+        """Draw a model with custom transform."""
         self.handle.get_function[NoneType]("DrawModelEx")(
             model, position, rotation_axis, rotation_angle, scale, tint
         )
@@ -4429,7 +4429,7 @@ struct Raylib:
     def DrawModelWires(
         self, model: Model, position: Vector3, scale: Float32, tint: Color
     ) raises:
-        """Draw a model wires (with texture if set)"""
+        """Draw a model wires (with texture if set)."""
         self.handle.get_function[NoneType]("DrawModelWires")(
             model, position, scale, tint
         )
@@ -4443,13 +4443,13 @@ struct Raylib:
         scale: Vector3,
         tint: Color,
     ) raises:
-        """Draw a model wires with custom transform"""
+        """Draw a model wires with custom transform."""
         self.handle.get_function[NoneType]("DrawModelWiresEx")(
             model, position, rotation_axis, rotation_angle, scale, tint
         )
 
     def DrawBoundingBox(self, box: BoundingBox, color: Color) raises:
-        """Draw bounding box (wires)"""
+        """Draw bounding box (wires)."""
         self.handle.get_function[NoneType]("DrawBoundingBox")(box, color)
 
     def DrawBillboard(
@@ -4460,7 +4460,7 @@ struct Raylib:
         scale: Float32,
         tint: Color,
     ) raises:
-        """Draw a billboard texture"""
+        """Draw a billboard texture."""
         self.handle.get_function[NoneType]("DrawBillboard")(
             camera, texture, position, scale, tint
         )
@@ -4474,7 +4474,7 @@ struct Raylib:
         size: Vector2,
         tint: Color,
     ) raises:
-        """Draw a billboard texture defined by rectangle"""
+        """Draw a billboard texture defined by rectangle."""
         self.handle.get_function[NoneType]("DrawBillboardRec")(
             camera, texture, rec, position, size, tint
         )
@@ -4491,14 +4491,14 @@ struct Raylib:
         rotation: Float32,
         tint: Color,
     ) raises:
-        """Draw a billboard texture defined by source rectangle with scaling and rotation
+        """Draw a billboard texture defined by source rectangle with scaling and rotation.
         """
         self.handle.get_function[NoneType]("DrawBillboardPro")(
             camera, texture, rec, position, up, size, origin, rotation, tint
         )
 
     def UploadMesh(self, mesh: UInt, dynamic: Bool) raises:
-        """Upload mesh vertex data in GPU and provide VAO/VBO ids"""
+        """Upload mesh vertex data in GPU and provide VAO/VBO ids."""
         self.handle.get_function[NoneType]("UploadMesh")(mesh, dynamic)
 
     def UpdateMeshBuffer(
@@ -4509,19 +4509,19 @@ struct Raylib:
         data_size: c_int,
         offset: c_int,
     ) raises:
-        """Update mesh vertex data in GPU for a specific buffer index"""
+        """Update mesh vertex data in GPU for a specific buffer index."""
         self.handle.get_function[NoneType]("UpdateMeshBuffer")(
             mesh, index, data, data_size, offset
         )
 
     def UnloadMesh(self, var mesh: Mesh):
-        """Unload mesh data from CPU and GPU"""
+        """Unload mesh data from CPU and GPU."""
         mesh^.unload(self.handle)
 
     def DrawMesh(
         self, mesh: Mesh, material: Material, transform: Matrix
     ) raises:
-        """Draw a 3d mesh with material and transform"""
+        """Draw a 3d mesh with material and transform."""
         self.handle.get_function[NoneType]("DrawMesh")(
             mesh, material, transform
         )
@@ -4529,32 +4529,32 @@ struct Raylib:
     def DrawMeshInstanced(
         self, mesh: Mesh, material: Material, transforms: UInt, instances: c_int
     ) raises:
-        """Draw multiple mesh instances with material and different transforms
+        """Draw multiple mesh instances with material and different transforms.
         """
         self.handle.get_function[NoneType]("DrawMeshInstanced")(
             mesh, material, transforms, instances
         )
 
     def GetMeshBoundingBox(self, mesh: Mesh) raises -> BoundingBox:
-        """Compute mesh bounding box limits"""
+        """Compute mesh bounding box limits."""
         return self.handle.get_function[BoundingBox]("GetMeshBoundingBox")(mesh)
 
     def GenMeshTangents(self, mesh: UInt) raises:
-        """Compute mesh tangents"""
+        """Compute mesh tangents."""
         self.handle.get_function[NoneType]("GenMeshTangents")(mesh)
 
     def ExportMesh(self, mesh: Mesh, file_name: UInt) raises -> Bool:
-        """Export mesh data to file, returns true on success"""
+        """Export mesh data to file, returns true on success."""
         return self.handle.get_function[Bool]("ExportMesh")(mesh, file_name)
 
     def ExportMesh(self, mesh: Mesh, var file_name: String) raises -> Bool:
-        """Export mesh data to file, returns true on success"""
+        """Export mesh data to file, returns true on success."""
         return self.ExportMesh(
             mesh, UInt(Int(file_name.as_c_string_span().ptr()))
         )
 
     def ExportMeshAsCode(self, mesh: Mesh, file_name: UInt) raises -> Bool:
-        """Export mesh as code file (.h) defining multiple arrays of vertex attributes
+        """Export mesh as code file (.h) defining multiple arrays of vertex attributes.
         """
         return self.handle.get_function[Bool]("ExportMeshAsCode")(
             mesh, file_name
@@ -4563,20 +4563,20 @@ struct Raylib:
     def ExportMeshAsCode(
         self, mesh: Mesh, var file_name: String
     ) raises -> Bool:
-        """Export mesh as code file (.h) defining multiple arrays of vertex attributes
+        """Export mesh as code file (.h) defining multiple arrays of vertex attributes.
         """
         return self.ExportMeshAsCode(
             mesh, UInt(Int(file_name.as_c_string_span().ptr()))
         )
 
     def GenMeshPoly(self, sides: c_int, radius: Float32) raises -> Mesh:
-        """Generate polygonal mesh"""
+        """Generate polygonal mesh."""
         return self.handle.get_function[Mesh]("GenMeshPoly")(sides, radius)
 
     def GenMeshPlane(
         self, width: Float32, length: Float32, res_x: c_int, res_z: c_int
     ) raises -> Mesh:
-        """Generate plane mesh (with subdivisions)"""
+        """Generate plane mesh (with subdivisions)."""
         return self.handle.get_function[Mesh]("GenMeshPlane")(
             width, length, res_x, res_z
         )
@@ -4584,7 +4584,7 @@ struct Raylib:
     def GenMeshCube(
         self, width: Float32, height: Float32, length: Float32
     ) raises -> Mesh:
-        """Generate cuboid mesh"""
+        """Generate cuboid mesh."""
         return self.handle.get_function[Mesh]("GenMeshCube")(
             width, height, length
         )
@@ -4592,7 +4592,7 @@ struct Raylib:
     def GenMeshSphere(
         self, radius: Float32, rings: c_int, slices: c_int
     ) raises -> Mesh:
-        """Generate sphere mesh (standard sphere)"""
+        """Generate sphere mesh (standard sphere)."""
         return self.handle.get_function[Mesh]("GenMeshSphere")(
             radius, rings, slices
         )
@@ -4600,7 +4600,7 @@ struct Raylib:
     def GenMeshHemiSphere(
         self, radius: Float32, rings: c_int, slices: c_int
     ) raises -> Mesh:
-        """Generate half-sphere mesh (no bottom cap)"""
+        """Generate half-sphere mesh (no bottom cap)."""
         return self.handle.get_function[Mesh]("GenMeshHemiSphere")(
             radius, rings, slices
         )
@@ -4608,7 +4608,7 @@ struct Raylib:
     def GenMeshCylinder(
         self, radius: Float32, height: Float32, slices: c_int
     ) raises -> Mesh:
-        """Generate cylinder mesh"""
+        """Generate cylinder mesh."""
         return self.handle.get_function[Mesh]("GenMeshCylinder")(
             radius, height, slices
         )
@@ -4616,7 +4616,7 @@ struct Raylib:
     def GenMeshCone(
         self, radius: Float32, height: Float32, slices: c_int
     ) raises -> Mesh:
-        """Generate cone/pyramid mesh"""
+        """Generate cone/pyramid mesh."""
         return self.handle.get_function[Mesh]("GenMeshCone")(
             radius, height, slices
         )
@@ -4624,7 +4624,7 @@ struct Raylib:
     def GenMeshTorus(
         self, radius: Float32, size: Float32, rad_seg: c_int, sides: c_int
     ) raises -> Mesh:
-        """Generate torus mesh"""
+        """Generate torus mesh."""
         return self.handle.get_function[Mesh]("GenMeshTorus")(
             radius, size, rad_seg, sides
         )
@@ -4632,13 +4632,13 @@ struct Raylib:
     def GenMeshKnot(
         self, radius: Float32, size: Float32, rad_seg: c_int, sides: c_int
     ) raises -> Mesh:
-        """Generate trefoil knot mesh"""
+        """Generate trefoil knot mesh."""
         return self.handle.get_function[Mesh]("GenMeshKnot")(
             radius, size, rad_seg, sides
         )
 
     def GenMeshHeightmap(self, heightmap: Image, size: Vector3) raises -> Mesh:
-        """Generate heightmap mesh from image data"""
+        """Generate heightmap mesh from image data."""
         return self.handle.get_function[Mesh]("GenMeshHeightmap")(
             heightmap, size
         )
@@ -4646,7 +4646,7 @@ struct Raylib:
     def GenMeshCubicmap(
         self, cubicmap: Image, cube_size: Vector3
     ) raises -> Mesh:
-        """Generate cubes-based map mesh from image data"""
+        """Generate cubes-based map mesh from image data."""
         return self.handle.get_function[Mesh]("GenMeshCubicmap")(
             cubicmap, cube_size
         )
@@ -4654,7 +4654,7 @@ struct Raylib:
     def LoadMaterials(
         self, file_name: UInt, material_count: UInt
     ) raises -> UInt:
-        """Load materials from model file"""
+        """Load materials from model file."""
         return self.handle.get_function[UInt]("LoadMaterials")(
             file_name, material_count
         )
@@ -4662,28 +4662,28 @@ struct Raylib:
     def LoadMaterials(
         self, var file_name: String, material_count: UInt
     ) raises -> UInt:
-        """Load materials from model file"""
+        """Load materials from model file."""
         return self.LoadMaterials(
             UInt(Int(file_name.as_c_string_span().ptr())), material_count
         )
 
     def LoadMaterialDefault(self) raises -> Material:
-        """Load default material (Supports: DIFFUSE, SPECULAR, NORMAL maps)"""
+        """Load default material (Supports: DIFFUSE, SPECULAR, NORMAL maps)."""
         return self.handle.get_function[Material]("LoadMaterialDefault")()
 
     def IsMaterialValid(self, material: Material) raises -> Bool:
-        """Check if material is valid (shader assigned, map textures loaded in GPU)
+        """Check if material is valid (shader assigned, map textures loaded in GPU).
         """
         return self.handle.get_function[Bool]("IsMaterialValid")(material)
 
     def UnloadMaterial(self, material: Material) raises:
-        """Unload material from GPU memory (VRAM)"""
+        """Unload material from GPU memory (VRAM)."""
         self.handle.get_function[NoneType]("UnloadMaterial")(material)
 
     def SetMaterialTexture(
         self, material: UInt, map_type: c_int, texture: Texture
     ) raises:
-        """Set texture for a material map type (MATERIAL_MAP_DIFFUSE, MATERIAL_MAP_SPECULAR...)
+        """Set texture for a material map type (MATERIAL_MAP_DIFFUSE, MATERIAL_MAP_SPECULAR...).
         """
         self.handle.get_function[NoneType]("SetMaterialTexture")(
             material, map_type, texture
@@ -4692,7 +4692,7 @@ struct Raylib:
     def SetModelMeshMaterial(
         self, model: UInt, mesh_id: c_int, material_id: c_int
     ) raises:
-        """Set material for a mesh"""
+        """Set material for a mesh."""
         self.handle.get_function[NoneType]("SetModelMeshMaterial")(
             model, mesh_id, material_id
         )
@@ -4700,7 +4700,7 @@ struct Raylib:
     def LoadModelAnimations(
         self, file_name: UInt, anim_count: UInt
     ) raises -> UInt:
-        """Load model animations from file"""
+        """Load model animations from file."""
         return self.handle.get_function[UInt]("LoadModelAnimations")(
             file_name, anim_count
         )
@@ -4708,7 +4708,7 @@ struct Raylib:
     def LoadModelAnimations(
         self, var file_name: String, anim_count: UInt
     ) raises -> UInt:
-        """Load model animations from file"""
+        """Load model animations from file."""
         return self.LoadModelAnimations(
             UInt(Int(file_name.as_c_string_span().ptr())), anim_count
         )
@@ -4716,7 +4716,7 @@ struct Raylib:
     def UpdateModelAnimation(
         self, model: Model, anim: ModelAnimation, frame: Float32
     ) raises:
-        """Update model animation pose (vertex buffers and bone matrices)"""
+        """Update model animation pose (vertex buffers and bone matrices)."""
         self.handle.get_function[NoneType]("UpdateModelAnimation")(
             model, anim, frame
         )
@@ -4730,13 +4730,13 @@ struct Raylib:
         frame_b: Float32,
         blend: Float32,
     ) raises:
-        """Update model animation pose, blending two animations"""
+        """Update model animation pose, blending two animations."""
         self.handle.get_function[NoneType]("UpdateModelAnimationEx")(
             model, anim_a, frame_a, anim_b, frame_b, blend
         )
 
     def UnloadModelAnimations(self, animations: UInt, anim_count: c_int) raises:
-        """Unload animation array data"""
+        """Unload animation array data."""
         self.handle.get_function[NoneType]("UnloadModelAnimations")(
             animations, anim_count
         )
@@ -4744,7 +4744,7 @@ struct Raylib:
     def IsModelAnimationValid(
         self, model: Model, anim: ModelAnimation
     ) raises -> Bool:
-        """Check model animation skeleton match"""
+        """Check model animation skeleton match."""
         return self.handle.get_function[Bool]("IsModelAnimationValid")(
             model, anim
         )
@@ -4756,7 +4756,7 @@ struct Raylib:
         center2: Vector3,
         radius2: Float32,
     ) raises -> Bool:
-        """Check collision between two spheres"""
+        """Check collision between two spheres."""
         return self.handle.get_function[Bool]("CheckCollisionSpheres")(
             center1, radius1, center2, radius2
         )
@@ -4764,13 +4764,13 @@ struct Raylib:
     def CheckCollisionBoxes(
         self, box1: BoundingBox, box2: BoundingBox
     ) raises -> Bool:
-        """Check collision between two bounding boxes"""
+        """Check collision between two bounding boxes."""
         return self.handle.get_function[Bool]("CheckCollisionBoxes")(box1, box2)
 
     def CheckCollisionBoxSphere(
         self, box: BoundingBox, center: Vector3, radius: Float32
     ) raises -> Bool:
-        """Check collision between box and sphere"""
+        """Check collision between box and sphere."""
         return self.handle.get_function[Bool]("CheckCollisionBoxSphere")(
             box, center, radius
         )
@@ -4778,7 +4778,7 @@ struct Raylib:
     def GetRayCollisionSphere(
         self, ray: Ray, center: Vector3, radius: Float32
     ) raises -> RayCollision:
-        """Get collision info between ray and sphere"""
+        """Get collision info between ray and sphere."""
         return self.handle.get_function[RayCollision]("GetRayCollisionSphere")(
             ray, center, radius
         )
@@ -4786,7 +4786,7 @@ struct Raylib:
     def GetRayCollisionBox(
         self, ray: Ray, box: BoundingBox
     ) raises -> RayCollision:
-        """Get collision info between ray and box"""
+        """Get collision info between ray and box."""
         return self.handle.get_function[RayCollision]("GetRayCollisionBox")(
             ray, box
         )
@@ -4794,7 +4794,7 @@ struct Raylib:
     def GetRayCollisionMesh(
         self, ray: Ray, mesh: Mesh, transform: Matrix
     ) raises -> RayCollision:
-        """Get collision info between ray and mesh"""
+        """Get collision info between ray and mesh."""
         return self.handle.get_function[RayCollision]("GetRayCollisionMesh")(
             ray, mesh, transform
         )
@@ -4802,7 +4802,7 @@ struct Raylib:
     def GetRayCollisionTriangle(
         self, ray: Ray, p1: Vector3, p2: Vector3, p3: Vector3
     ) raises -> RayCollision:
-        """Get collision info between ray and triangle"""
+        """Get collision info between ray and triangle."""
         return self.handle.get_function[RayCollision](
             "GetRayCollisionTriangle"
         )(ray, p1, p2, p3)
@@ -4810,43 +4810,43 @@ struct Raylib:
     def GetRayCollisionQuad(
         self, ray: Ray, p1: Vector3, p2: Vector3, p3: Vector3, p4: Vector3
     ) raises -> RayCollision:
-        """Get collision info between ray and quad"""
+        """Get collision info between ray and quad."""
         return self.handle.get_function[RayCollision]("GetRayCollisionQuad")(
             ray, p1, p2, p3, p4
         )
 
     def InitAudioDevice(self) raises:
-        """Initialize audio device and context"""
+        """Initialize audio device and context."""
         self.handle.get_function[NoneType]("InitAudioDevice")()
 
     def CloseAudioDevice(self) raises:
-        """Close the audio device and context"""
+        """Close the audio device and context."""
         self.handle.get_function[NoneType]("CloseAudioDevice")()
 
     def IsAudioDeviceReady(self) raises -> Bool:
-        """Check if audio device has been initialized successfully"""
+        """Check if audio device has been initialized successfully."""
         return self.handle.get_function[Bool]("IsAudioDeviceReady")()
 
     def SetMasterVolume(self, volume: Float32) raises:
-        """Set master volume (listener)"""
+        """Set master volume (listener)."""
         self.handle.get_function[NoneType]("SetMasterVolume")(volume)
 
     def GetMasterVolume(self) raises -> Float32:
-        """Get master volume (listener)"""
+        """Get master volume (listener)."""
         return self.handle.get_function[Float32]("GetMasterVolume")()
 
     def LoadWave(self, file_name: UInt) raises -> Wave:
-        """Load wave data from file"""
+        """Load wave data from file."""
         return self.handle.get_function[Wave]("LoadWave")(file_name)
 
     def LoadWave(self, var file_name: String) raises -> Wave:
-        """Load wave data from file"""
+        """Load wave data from file."""
         return self.LoadWave(UInt(Int(file_name.as_c_string_span().ptr())))
 
     def LoadWaveFromMemory(
         self, file_type: UInt, file_data: UInt, data_size: c_int
     ) raises -> Wave:
-        """Load wave from memory buffer, fileType refers to extension: i.e. '.wav'
+        """Load wave from memory buffer, fileType refers to extension: i.e. '.wav'.
         """
         return self.handle.get_function[Wave]("LoadWaveFromMemory")(
             file_type, file_data, data_size
@@ -4855,68 +4855,68 @@ struct Raylib:
     def LoadWaveFromMemory(
         self, var file_type: String, file_data: UInt, data_size: c_int
     ) raises -> Wave:
-        """Load wave from memory buffer, fileType refers to extension: i.e. '.wav'
+        """Load wave from memory buffer, fileType refers to extension: i.e. '.wav'.
         """
         return self.LoadWaveFromMemory(
             UInt(Int(file_type.as_c_string_span().ptr())), file_data, data_size
         )
 
     def IsWaveValid(self, wave: Wave) raises -> Bool:
-        """Check if wave data is valid (data loaded and parameters)"""
+        """Check if wave data is valid (data loaded and parameters)."""
         return self.handle.get_function[Bool]("IsWaveValid")(wave)
 
     def LoadSound(self, file_name: UInt) raises -> Sound:
-        """Load sound from file"""
+        """Load sound from file."""
         return self.handle.get_function[Sound]("LoadSound")(file_name)
 
     def LoadSound(self, var file_name: String) raises -> Sound:
-        """Load sound from file"""
+        """Load sound from file."""
         return self.LoadSound(UInt(Int(file_name.as_c_string_span().ptr())))
 
     def LoadSoundFromWave(self, wave: Wave) raises -> Sound:
-        """Load sound from wave data"""
+        """Load sound from wave data."""
         return self.handle.get_function[Sound]("LoadSoundFromWave")(wave)
 
     def LoadSoundAlias(self, source: Sound) raises -> Sound:
-        """Load sound alias, new sound that shares the same sample data as the source sound, does not own the sound data
+        """Load sound alias, new sound that shares the same sample data as the source sound, does not own the sound data.
         """
         return self.handle.get_function[Sound]("LoadSoundAlias")(source)
 
     def IsSoundValid(self, sound: Sound) raises -> Bool:
-        """Check if sound is valid (data loaded and buffers initialized)"""
+        """Check if sound is valid (data loaded and buffers initialized)."""
         return self.handle.get_function[Bool]("IsSoundValid")(sound)
 
     def UpdateSound(self, sound: Sound, data: UInt, frame_count: c_int) raises:
-        """Update sound buffer with new data (default data format: 32 bit float, stereo)
+        """Update sound buffer with new data (default data format: 32 bit float, stereo).
         """
         self.handle.get_function[NoneType]("UpdateSound")(
             sound, data, frame_count
         )
 
     def UnloadWave(self, wave: Wave) raises:
-        """Unload wave data"""
+        """Unload wave data."""
         self.handle.get_function[NoneType]("UnloadWave")(wave)
 
     def UnloadSound(self, sound: Sound) raises:
-        """Unload sound"""
+        """Unload sound."""
         self.handle.get_function[NoneType]("UnloadSound")(sound)
 
     def UnloadSoundAlias(self, alias_: Sound) raises:
-        """Unload sound alias (does not deallocate sample data)"""
+        """Unload sound alias (does not deallocate sample data)."""
         self.handle.get_function[NoneType]("UnloadSoundAlias")(alias_)
 
     def ExportWave(self, wave: Wave, file_name: UInt) raises -> Bool:
-        """Export wave data to file, returns true on success"""
+        """Export wave data to file, returns true on success."""
         return self.handle.get_function[Bool]("ExportWave")(wave, file_name)
 
     def ExportWave(self, wave: Wave, var file_name: String) raises -> Bool:
-        """Export wave data to file, returns true on success"""
+        """Export wave data to file, returns true on success."""
         return self.ExportWave(
             wave, UInt(Int(file_name.as_c_string_span().ptr()))
         )
 
     def ExportWaveAsCode(self, wave: Wave, file_name: UInt) raises -> Bool:
-        """Export wave sample data to code (.h), returns true on success"""
+        """Export wave sample data to code (.h), returns true on success."""
         return self.handle.get_function[Bool]("ExportWaveAsCode")(
             wave, file_name
         )
@@ -4924,51 +4924,51 @@ struct Raylib:
     def ExportWaveAsCode(
         self, wave: Wave, var file_name: String
     ) raises -> Bool:
-        """Export wave sample data to code (.h), returns true on success"""
+        """Export wave sample data to code (.h), returns true on success."""
         return self.ExportWaveAsCode(
             wave, UInt(Int(file_name.as_c_string_span().ptr()))
         )
 
     def PlaySound(self, sound: Sound) raises:
-        """Play a sound"""
+        """Play a sound."""
         self.handle.get_function[NoneType]("PlaySound")(sound)
 
     def StopSound(self, sound: Sound) raises:
-        """Stop playing a sound"""
+        """Stop playing a sound."""
         self.handle.get_function[NoneType]("StopSound")(sound)
 
     def PauseSound(self, sound: Sound) raises:
-        """Pause a sound"""
+        """Pause a sound."""
         self.handle.get_function[NoneType]("PauseSound")(sound)
 
     def ResumeSound(self, sound: Sound) raises:
-        """Resume a paused sound"""
+        """Resume a paused sound."""
         self.handle.get_function[NoneType]("ResumeSound")(sound)
 
     def IsSoundPlaying(self, sound: Sound) raises -> Bool:
-        """Check if sound is currently playing"""
+        """Check if sound is currently playing."""
         return self.handle.get_function[Bool]("IsSoundPlaying")(sound)
 
     def SetSoundVolume(self, sound: Sound, volume: Float32) raises:
-        """Set volume for a sound (1.0 is max level)"""
+        """Set volume for a sound (1.0 is max level)."""
         self.handle.get_function[NoneType]("SetSoundVolume")(sound, volume)
 
     def SetSoundPitch(self, sound: Sound, pitch: Float32) raises:
-        """Set pitch for a sound (1.0 is base level)"""
+        """Set pitch for a sound (1.0 is base level)."""
         self.handle.get_function[NoneType]("SetSoundPitch")(sound, pitch)
 
     def SetSoundPan(self, sound: Sound, pan: Float32) raises:
-        """Set pan for a sound (-1.0 left, 0.0 center, 1.0 right)"""
+        """Set pan for a sound (-1.0 left, 0.0 center, 1.0 right)."""
         self.handle.get_function[NoneType]("SetSoundPan")(sound, pan)
 
     def WaveCopy(self, wave: Wave) raises -> Wave:
-        """Copy a wave to a new wave"""
+        """Copy a wave to a new wave."""
         return self.handle.get_function[Wave]("WaveCopy")(wave)
 
     def WaveCrop(
         self, wave: UInt, init_frame: c_int, final_frame: c_int
     ) raises:
-        """Crop a wave to defined frames range"""
+        """Crop a wave to defined frames range."""
         self.handle.get_function[NoneType]("WaveCrop")(
             wave, init_frame, final_frame
         )
@@ -4980,25 +4980,25 @@ struct Raylib:
         sample_size: c_int,
         channels: c_int,
     ) raises:
-        """Convert wave data to desired format"""
+        """Convert wave data to desired format."""
         self.handle.get_function[NoneType]("WaveFormat")(
             wave, sample_rate, sample_size, channels
         )
 
     def LoadWaveSamples(self, wave: Wave) raises -> UInt:
-        """Load samples data from wave as a 32bit float data array"""
+        """Load samples data from wave as a 32bit float data array."""
         return self.handle.get_function[UInt]("LoadWaveSamples")(wave)
 
     def UnloadWaveSamples(self, samples: UInt) raises:
-        """Unload samples data loaded with LoadWaveSamples()"""
+        """Unload samples data loaded with LoadWaveSamples()."""
         self.handle.get_function[NoneType]("UnloadWaveSamples")(samples)
 
     def LoadMusicStream(self, file_name: UInt) raises -> Music:
-        """Load music stream from file"""
+        """Load music stream from file."""
         return self.handle.get_function[Music]("LoadMusicStream")(file_name)
 
     def LoadMusicStream(self, var file_name: String) raises -> Music:
-        """Load music stream from file"""
+        """Load music stream from file."""
         return self.LoadMusicStream(
             UInt(Int(file_name.as_c_string_span().ptr()))
         )
@@ -5006,7 +5006,7 @@ struct Raylib:
     def LoadMusicStreamFromMemory(
         self, file_type: UInt, data: UInt, data_size: c_int
     ) raises -> Music:
-        """Load music stream from data"""
+        """Load music stream from data."""
         return self.handle.get_function[Music]("LoadMusicStreamFromMemory")(
             file_type, data, data_size
         )
@@ -5014,131 +5014,131 @@ struct Raylib:
     def LoadMusicStreamFromMemory(
         self, var file_type: String, data: UInt, data_size: c_int
     ) raises -> Music:
-        """Load music stream from data"""
+        """Load music stream from data."""
         return self.LoadMusicStreamFromMemory(
             UInt(Int(file_type.as_c_string_span().ptr())), data, data_size
         )
 
     def IsMusicValid(self, music: Music) raises -> Bool:
-        """Check if music stream is valid (context and buffers initialized)"""
+        """Check if music stream is valid (context and buffers initialized)."""
         return self.handle.get_function[Bool]("IsMusicValid")(music)
 
     def UnloadMusicStream(self, music: Music) raises:
-        """Unload music stream"""
+        """Unload music stream."""
         self.handle.get_function[NoneType]("UnloadMusicStream")(music)
 
     def PlayMusicStream(self, music: Music) raises:
-        """Start music playing"""
+        """Start music playing."""
         self.handle.get_function[NoneType]("PlayMusicStream")(music)
 
     def IsMusicStreamPlaying(self, music: Music) raises -> Bool:
-        """Check if music is playing"""
+        """Check if music is playing."""
         return self.handle.get_function[Bool]("IsMusicStreamPlaying")(music)
 
     def UpdateMusicStream(self, music: Music) raises:
-        """Update buffers for music streaming"""
+        """Update buffers for music streaming."""
         self.handle.get_function[NoneType]("UpdateMusicStream")(music)
 
     def StopMusicStream(self, music: Music) raises:
-        """Stop music playing"""
+        """Stop music playing."""
         self.handle.get_function[NoneType]("StopMusicStream")(music)
 
     def PauseMusicStream(self, music: Music) raises:
-        """Pause music playing"""
+        """Pause music playing."""
         self.handle.get_function[NoneType]("PauseMusicStream")(music)
 
     def ResumeMusicStream(self, music: Music) raises:
-        """Resume playing paused music"""
+        """Resume playing paused music."""
         self.handle.get_function[NoneType]("ResumeMusicStream")(music)
 
     def SeekMusicStream(self, music: Music, position: Float32) raises:
-        """Seek music to a position (in seconds)"""
+        """Seek music to a position (in seconds)."""
         self.handle.get_function[NoneType]("SeekMusicStream")(music, position)
 
     def SetMusicVolume(self, music: Music, volume: Float32) raises:
-        """Set volume for music (1.0 is max level)"""
+        """Set volume for music (1.0 is max level)."""
         self.handle.get_function[NoneType]("SetMusicVolume")(music, volume)
 
     def SetMusicPitch(self, music: Music, pitch: Float32) raises:
-        """Set pitch for music (1.0 is base level)"""
+        """Set pitch for music (1.0 is base level)."""
         self.handle.get_function[NoneType]("SetMusicPitch")(music, pitch)
 
     def SetMusicPan(self, music: Music, pan: Float32) raises:
-        """Set pan for music (-1.0 left, 0.0 center, 1.0 right)"""
+        """Set pan for music (-1.0 left, 0.0 center, 1.0 right)."""
         self.handle.get_function[NoneType]("SetMusicPan")(music, pan)
 
     def GetMusicTimeLength(self, music: Music) raises -> Float32:
-        """Get music time length (in seconds)"""
+        """Get music time length (in seconds)."""
         return self.handle.get_function[Float32]("GetMusicTimeLength")(music)
 
     def GetMusicTimePlayed(self, music: Music) raises -> Float32:
-        """Get current music time played (in seconds)"""
+        """Get current music time played (in seconds)."""
         return self.handle.get_function[Float32]("GetMusicTimePlayed")(music)
 
     def LoadAudioStream(
         self, sample_rate: c_uint, sample_size: c_uint, channels: c_uint
     ) raises -> AudioStream:
-        """Load audio stream (to stream raw audio pcm data)"""
+        """Load audio stream (to stream raw audio pcm data)."""
         return self.handle.get_function[AudioStream]("LoadAudioStream")(
             sample_rate, sample_size, channels
         )
 
     def IsAudioStreamValid(self, stream: AudioStream) raises -> Bool:
-        """Check if an audio stream is valid (buffers initialized)"""
+        """Check if an audio stream is valid (buffers initialized)."""
         return self.handle.get_function[Bool]("IsAudioStreamValid")(stream)
 
     def UnloadAudioStream(self, stream: AudioStream) raises:
-        """Unload audio stream and free memory"""
+        """Unload audio stream and free memory."""
         self.handle.get_function[NoneType]("UnloadAudioStream")(stream)
 
     def UpdateAudioStream(
         self, stream: AudioStream, data: UInt, frame_count: c_int
     ) raises:
-        """Update audio stream buffers with data"""
+        """Update audio stream buffers with data."""
         self.handle.get_function[NoneType]("UpdateAudioStream")(
             stream, data, frame_count
         )
 
     def IsAudioStreamProcessed(self, stream: AudioStream) raises -> Bool:
-        """Check if any audio stream buffers requires refill"""
+        """Check if any audio stream buffers requires refill."""
         return self.handle.get_function[Bool]("IsAudioStreamProcessed")(stream)
 
     def PlayAudioStream(self, stream: AudioStream) raises:
-        """Play audio stream"""
+        """Play audio stream."""
         self.handle.get_function[NoneType]("PlayAudioStream")(stream)
 
     def PauseAudioStream(self, stream: AudioStream) raises:
-        """Pause audio stream"""
+        """Pause audio stream."""
         self.handle.get_function[NoneType]("PauseAudioStream")(stream)
 
     def ResumeAudioStream(self, stream: AudioStream) raises:
-        """Resume audio stream"""
+        """Resume audio stream."""
         self.handle.get_function[NoneType]("ResumeAudioStream")(stream)
 
     def IsAudioStreamPlaying(self, stream: AudioStream) raises -> Bool:
-        """Check if audio stream is playing"""
+        """Check if audio stream is playing."""
         return self.handle.get_function[Bool]("IsAudioStreamPlaying")(stream)
 
     def StopAudioStream(self, stream: AudioStream) raises:
-        """Stop audio stream"""
+        """Stop audio stream."""
         self.handle.get_function[NoneType]("StopAudioStream")(stream)
 
     def SetAudioStreamVolume(self, stream: AudioStream, volume: Float32) raises:
-        """Set volume for audio stream (1.0 is max level)"""
+        """Set volume for audio stream (1.0 is max level)."""
         self.handle.get_function[NoneType]("SetAudioStreamVolume")(
             stream, volume
         )
 
     def SetAudioStreamPitch(self, stream: AudioStream, pitch: Float32) raises:
-        """Set pitch for audio stream (1.0 is base level)"""
+        """Set pitch for audio stream (1.0 is base level)."""
         self.handle.get_function[NoneType]("SetAudioStreamPitch")(stream, pitch)
 
     def SetAudioStreamPan(self, stream: AudioStream, pan: Float32) raises:
-        """Set pan for audio stream (-1.0 left, 0.0 center, 1.0 right)"""
+        """Set pan for audio stream (-1.0 left, 0.0 center, 1.0 right)."""
         self.handle.get_function[NoneType]("SetAudioStreamPan")(stream, pan)
 
     def SetAudioStreamBufferSizeDefault(self, size: c_int) raises:
-        """Default size for new audio streams"""
+        """Default size for new audio streams."""
         self.handle.get_function[NoneType]("SetAudioStreamBufferSizeDefault")(
             size
         )
@@ -5146,7 +5146,7 @@ struct Raylib:
     def SetAudioStreamCallback(
         self, stream: AudioStream, callback: UInt
     ) raises:
-        """Audio thread callback to request new data"""
+        """Audio thread callback to request new data."""
         self.handle.get_function[NoneType]("SetAudioStreamCallback")(
             stream, callback
         )
@@ -5154,7 +5154,7 @@ struct Raylib:
     def AttachAudioStreamProcessor(
         self, stream: AudioStream, processor: UInt
     ) raises:
-        """Attach audio stream processor to stream, receives frames x 2 samples as 'float' (stereo)
+        """Attach audio stream processor to stream, receives frames x 2 samples as 'float' (stereo).
         """
         self.handle.get_function[NoneType]("AttachAudioStreamProcessor")(
             stream, processor
@@ -5163,20 +5163,20 @@ struct Raylib:
     def DetachAudioStreamProcessor(
         self, stream: AudioStream, processor: UInt
     ) raises:
-        """Detach audio stream processor from stream"""
+        """Detach audio stream processor from stream."""
         self.handle.get_function[NoneType]("DetachAudioStreamProcessor")(
             stream, processor
         )
 
     def AttachAudioMixedProcessor(self, processor: UInt) raises:
-        """Attach audio stream processor to the entire audio pipeline, receives frames x 2 samples as 'float' (stereo)
+        """Attach audio stream processor to the entire audio pipeline, receives frames x 2 samples as 'float' (stereo).
         """
         self.handle.get_function[NoneType]("AttachAudioMixedProcessor")(
             processor
         )
 
     def DetachAudioMixedProcessor(self, processor: UInt) raises:
-        """Detach audio stream processor from the entire audio pipeline"""
+        """Detach audio stream processor from the entire audio pipeline."""
         self.handle.get_function[NoneType]("DetachAudioMixedProcessor")(
             processor
         )

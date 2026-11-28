@@ -145,7 +145,7 @@ class Header:
 
     def field_type(self, field):
         scalar = self.mojo_type(field.ctype)
-        return 'Tuple[' + ', '.join([scalar] * field.count) + ']' if field.count else scalar
+        return f'StaticTuple[{scalar}, {field.count}]' if field.count else scalar
 
     def field_name(self, struct, name):
         return {('Font', 'recs'): 'rectangles', ('BoundingBox', 'min'): 'minimum',
@@ -166,13 +166,14 @@ class Header:
 
 
 def render(header):
-    abi = [BANNER, '"""Raylib C ABI types. Mesh/Model are linear; fixed arrays use tuples."""',
+    abi = [BANNER, '"""Raylib C ABI types. Mesh/Model are linear; fixed arrays use StaticTuple."""',
            'from std.ffi import c_char, c_int, c_uint',
+           'from std.utils import StaticTuple',
            'from .types import ' + ', '.join(sorted(EXISTING)), '']
     for name, fields in header.structs.items():
         if name in EXISTING:
             continue
-        abi += ['@fieldwise_init', f'struct {name}(ImplicitlyCopyable, RegisterPassable):']
+        abi += ['@fieldwise_init', f'struct {name}(TrivialRegisterPassable):']
         abi += [f'    var {header.field_name(name, f.name)}: {header.field_type(f)}' for f in fields]
         abi += ['', '']
     for name, ctype in header.aliases.items():

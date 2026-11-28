@@ -1,8 +1,9 @@
 """Exercise linear sessions and native resource transfers without a display."""
 
-from std.ffi import OwnedDLHandle, c_int
+from std.ffi import OwnedDLHandle, c_char, c_int
 from std.sys import size_of
 from std.testing import TestSuite, assert_equal, assert_true
+from std.utils import StaticTuple
 from test.helpers import ScratchDirectory
 from test.raylib.fixtures import native_libraries
 from raylib import (
@@ -20,6 +21,13 @@ from raylib import (
     BoundingBox,
 )
 from raylib.abi import Mesh as ABIMesh, Model as ABIModel
+from raylib.abi import (
+    BoneInfo,
+    ModelAnimation,
+    VrDeviceInfo,
+    VrStereoConfig,
+    AutomationEvent,
+)
 
 
 def camera() -> Camera3D:
@@ -158,6 +166,82 @@ def test_native_abi() raises:
         assert_equal(
             size_of[Model](), Int(inspect.call["TestModelSize", c_int]())
         )
+        # Instantiate fixed-array layouts too: unused types can hide trait errors.
+        assert_equal(
+            size_of[BoneInfo](), Int(inspect.call["TestBoneInfoSize", c_int]())
+        )
+        assert_equal(
+            size_of[ModelAnimation](),
+            Int(inspect.call["TestModelAnimationSize", c_int]()),
+        )
+        assert_equal(
+            size_of[VrDeviceInfo](),
+            Int(inspect.call["TestVrDeviceInfoSize", c_int]()),
+        )
+        assert_equal(
+            size_of[VrStereoConfig](),
+            Int(inspect.call["TestVrStereoConfigSize", c_int]()),
+        )
+        assert_equal(
+            size_of[AutomationEvent](),
+            Int(inspect.call["TestAutomationEventSize", c_int]()),
+        )
+
+
+def test_static_tuple_abi() raises:
+    comptime assert conforms_to(BoneInfo, TrivialRegisterPassable)
+    comptime assert conforms_to(ModelAnimation, TrivialRegisterPassable)
+    comptime assert conforms_to(VrDeviceInfo, TrivialRegisterPassable)
+    comptime assert conforms_to(VrStereoConfig, TrivialRegisterPassable)
+    comptime assert conforms_to(AutomationEvent, TrivialRegisterPassable)
+    var bone = BoneInfo(StaticTuple[c_char, 32](fill=0), 37)
+    var animation = ModelAnimation(StaticTuple[c_char, 32](fill=0), 2, 3, 0)
+    for i in range(32):
+        bone.name[i] = c_char(i)
+        animation.name[i] = c_char(31 - i)
+    var device = VrDeviceInfo(
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        StaticTuple[Float32, 4](fill=0),
+        StaticTuple[Float32, 4](fill=0),
+    )
+    var event = AutomationEvent(20, 21, StaticTuple[c_int, 4](fill=0))
+    for i in range(4):
+        device.lens_distortion_values[i] = Float32(8 + i)
+        device.chroma_ab_correction[i] = Float32(12 + i)
+        event.params[i] = c_int(22 + i)
+    var stereo = VrStereoConfig(
+        StaticTuple[Matrix, 2](fill=identity()),
+        StaticTuple[Matrix, 2](fill=identity()),
+        StaticTuple[Float32, 2](fill=10),
+        StaticTuple[Float32, 2](fill=11),
+        StaticTuple[Float32, 2](fill=12),
+        StaticTuple[Float32, 2](fill=13),
+        StaticTuple[Float32, 2](fill=14),
+        StaticTuple[Float32, 2](fill=15),
+    )
+    for i in range(2):
+        var projection = identity()
+        projection.m0 = Float32(1 + i)
+        stereo.projection[i] = projection
+        var offset = identity()
+        offset.m15 = Float32(3 + i)
+        stereo.view_offset[i] = offset
+    with ScratchDirectory(prefix="raylib-arrays-") as directory:
+        var libraries = native_libraries(directory)
+        var inspect = OwnedDLHandle(libraries[0])
+        var result = inspect.call["TestStaticTupleABI", VrStereoConfig](
+            bone, animation, device, stereo, event
+        )
+        for i in range(2):
+            assert_equal(result.projection[i].m0, Float32(101 + i))
+            assert_equal(result.view_offset[i].m15, Float32(3 + i))
+            assert_equal(result.scale_in[i], Float32(15 + i))
 
 
 def test_sessions() raises:

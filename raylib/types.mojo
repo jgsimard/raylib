@@ -4,7 +4,7 @@ from std.ffi import OwnedDLHandle, c_int, c_uint
 
 
 @fieldwise_init
-struct Color(ImplicitlyCopyable, RegisterPassable):
+struct Color(TrivialRegisterPassable):
     """Raylib Color: four unsigned bytes, passed by value."""
 
     var r: UInt8
@@ -14,7 +14,7 @@ struct Color(ImplicitlyCopyable, RegisterPassable):
 
 
 @fieldwise_init
-struct Vector2(ImplicitlyCopyable, RegisterPassable):
+struct Vector2(TrivialRegisterPassable):
     """Raylib Vector2: two C floats, passed by value."""
 
     var x: Float32
@@ -22,14 +22,14 @@ struct Vector2(ImplicitlyCopyable, RegisterPassable):
 
 
 @fieldwise_init
-struct Vector3(ImplicitlyCopyable, RegisterPassable):
+struct Vector3(TrivialRegisterPassable):
     var x: Float32
     var y: Float32
     var z: Float32
 
 
 @fieldwise_init
-struct Camera3D(ImplicitlyCopyable, RegisterPassable):
+struct Camera3D(TrivialRegisterPassable):
     var position: Vector3
     var target: Vector3
     var up: Vector3
@@ -38,7 +38,7 @@ struct Camera3D(ImplicitlyCopyable, RegisterPassable):
 
 
 @fieldwise_init
-struct Matrix(ImplicitlyCopyable, RegisterPassable):
+struct Matrix(TrivialRegisterPassable):
     # raylib stores its column-numbered fields in row order in the C struct.
     var m0: Float32
     var m4: Float32
@@ -59,7 +59,7 @@ struct Matrix(ImplicitlyCopyable, RegisterPassable):
 
 
 @fieldwise_init
-struct Rectangle(ImplicitlyCopyable, RegisterPassable):
+struct Rectangle(TrivialRegisterPassable):
     var x: Float32
     var y: Float32
     var width: Float32
@@ -67,19 +67,19 @@ struct Rectangle(ImplicitlyCopyable, RegisterPassable):
 
 
 @fieldwise_init
-struct FilePathList(ImplicitlyCopyable, RegisterPassable):
+struct FilePathList(TrivialRegisterPassable):
     var count: c_uint
     var paths: UInt
 
 
 @fieldwise_init
-struct BoundingBox(ImplicitlyCopyable, RegisterPassable):
+struct BoundingBox(TrivialRegisterPassable):
     var minimum: Vector3
     var maximum: Vector3
 
 
 @fieldwise_init
-struct Image(ImplicitlyCopyable, RegisterPassable):
+struct Image(TrivialRegisterPassable):
     var data: UInt
     var width: c_int
     var height: c_int
@@ -88,7 +88,7 @@ struct Image(ImplicitlyCopyable, RegisterPassable):
 
 
 @fieldwise_init
-struct Texture(ImplicitlyCopyable, RegisterPassable):
+struct Texture(TrivialRegisterPassable):
     var id: c_uint
     var width: c_int
     var height: c_int
@@ -97,7 +97,7 @@ struct Texture(ImplicitlyCopyable, RegisterPassable):
 
 
 @fieldwise_init
-struct Font(ImplicitlyCopyable, RegisterPassable):
+struct Font(TrivialRegisterPassable):
     """Raylib Font ABI; glyph data remains owned by TextFont."""
 
     var base_size: c_int
@@ -109,20 +109,20 @@ struct Font(ImplicitlyCopyable, RegisterPassable):
 
 
 @fieldwise_init
-struct Shader(ImplicitlyCopyable, RegisterPassable):
+struct Shader(TrivialRegisterPassable):
     var id: c_uint
     var locs: UInt
 
 
 @fieldwise_init
-struct MaterialMap(ImplicitlyCopyable, RegisterPassable):
+struct MaterialMap(TrivialRegisterPassable):
     var texture: Texture
     var color: Color
     var value: Float32
 
 
 @fieldwise_init
-struct Material(ImplicitlyCopyable, RegisterPassable):
+struct Material(TrivialRegisterPassable):
     var shader: Shader
     var maps: UInt
     var p0: Float32
@@ -191,7 +191,7 @@ struct Mesh(
 
 
 @fieldwise_init
-struct ModelSkeleton(ImplicitlyCopyable, RegisterPassable):
+struct ModelSkeleton(TrivialRegisterPassable):
     var bone_count: c_uint
     var bones: UInt
     var bind_pose: UInt

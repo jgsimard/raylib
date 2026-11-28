@@ -13,6 +13,47 @@ int TestEvent(int index) { return events[index]; }
 int TestOutstanding(void) { return outstanding; }
 int TestMeshSize(void) { return sizeof(Mesh); }
 int TestModelSize(void) { return sizeof(Model); }
+int TestBoneInfoSize(void) { return sizeof(BoneInfo); }
+int TestModelAnimationSize(void) { return sizeof(ModelAnimation); }
+int TestVrDeviceInfoSize(void) { return sizeof(VrDeviceInfo); }
+int TestVrStereoConfigSize(void) { return sizeof(VrStereoConfig); }
+int TestAutomationEventSize(void) { return sizeof(AutomationEvent); }
+
+VrStereoConfig TestStaticTupleABI(BoneInfo bone, ModelAnimation animation,
+                                 VrDeviceInfo device, VrStereoConfig stereo,
+                                 AutomationEvent event) {
+    for (int i = 0; i < 32; ++i) {
+        assert(bone.name[i] == i);
+        assert(animation.name[i] == 31 - i);
+    }
+    assert(bone.parent == 37);
+    assert(animation.boneCount == 2 && animation.keyframeCount == 3);
+    assert(animation.keyframePoses == NULL);
+    assert(device.hResolution == 1 && device.vResolution == 2);
+    assert(device.hScreenSize == 3 && device.vScreenSize == 4);
+    assert(device.eyeToScreenDistance == 5 && device.lensSeparationDistance == 6);
+    assert(device.interpupillaryDistance == 7);
+    assert(event.frame == 20 && event.type == 21);
+    for (int i = 0; i < 4; ++i) {
+        assert(device.lensDistortionValues[i] == 8 + i);
+        assert(device.chromaAbCorrection[i] == 12 + i);
+        assert(event.params[i] == 22 + i);
+    }
+    for (int i = 0; i < 2; ++i) {
+        assert(stereo.projection[i].m0 == 1 + i);
+        assert(stereo.viewOffset[i].m15 == 3 + i);
+        assert(stereo.leftLensCenter[i] == 10);
+        assert(stereo.rightLensCenter[i] == 11);
+        assert(stereo.leftScreenCenter[i] == 12);
+        assert(stereo.rightScreenCenter[i] == 13);
+        assert(stereo.scale[i] == 14);
+        assert(stereo.scaleIn[i] == 15);
+        stereo.projection[i].m0 += 100;
+        stereo.scaleIn[i] += i;
+    }
+    return stereo;
+}
+
 void TestReset(void) { event_count = 0; }
 void TestFailAllocAfter(int count) { fail_after = count; }
 

@@ -248,7 +248,7 @@ struct Window(
         self.library.call["TakeScreenshot"](path.as_c_string_span())
 
     def allocate(self, size: Int) raises -> UInt:
-        if size <= 0 or UInt64(size) > UInt64(UInt32.MAX):
+        if size <= 0 or UInt64(size) > UInt64(UInt32.max):
             raise Error("raylib allocation exceeds its 32-bit size limit")
         var address = self.library.call["MemAlloc", UInt](c_uint(size))
         if address == 0:

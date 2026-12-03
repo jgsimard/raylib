@@ -4,7 +4,7 @@ comptime RAYLIB_VERSION_MAJOR = 6
 comptime RAYLIB_VERSION_MINOR = 2
 comptime RAYLIB_VERSION_PATCH = 0
 comptime RAYLIB_VERSION = "6.2"
-comptime PI = Float32(3.14159265358979323846)
+comptime PI = 3.14159265358979323846
 comptime DEG2RAD = PI / 180
 comptime RAD2DEG = 180 / PI
 
